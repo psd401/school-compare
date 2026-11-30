@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:526646215d295e9a4221ed81fba440ab9b28c23b80ce01b0c9d4e8ffbdb6579b",
+  "claims": [
+    {
+      "id": "claim_028d38214aeb4d1298a9ac2935a51381",
+      "statement": "Comparison caps the selection at 5 entities: a new entity is appended to st.session_state.selected_entities only while fewer than 5 are present, and an exact duplicate dict is rejected with an 'Already added!' warning.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L79-L93",
+          "version": "repo-lines-v1:sha256:b8644e237e5e22af0411bc61647b6b22ade813de158d1a895b3c1db7c5cfc7f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZjRhMDliMGMwOGI3YTkyOWQ3MzQ4YWJhOGQyODNlMjMzOGU1NmUyOTNiY2YwNGViZTE2Y2U2MjUxY2JhMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMDg3MzMzNDVkYWQwZTAxMmIxOWMzY2ZmY2JiMGEzYzYyNWI3NDc1MmY5NWJiYjM2MmQ0Y2ZmNWUyMzk3YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZjM5MTU1NzNlNzc0MDFiYWI1NzY3ZGE2YTQ1MDRmNDk1ODk5OGVmYjg3Zjc5OTM4MGVlOTJjZDNlZjA3YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NGJkYjVmNTlkYTNjZTVhMTY3MjI1YzFjYTU3NDMwZjk2NDBjOWE5MmZlYzFhZmY4MmFhM2M0Zjg0ZTAyMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d0e31f8c3a840ad9980f48002a8b41d",
+      "statement": "Comparison stores each selected entity as a {id, name, type} dict in st.session_state.selected_entities, where type is 'District' or 'School'.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L80-L85",
+          "version": "repo-lines-v1:sha256:fa8e2abbac9633b4b71c05d2ca80d2701b0edaa7c2ec6d6a0dad1e1d6b64140b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU3NDNhZWY5MTQ0ZDUyZTUzYmVkNWE4YjdjYjgwNDk5N2E1NDAwZGE4ODUxMWQ3YjhlZjAwYjA1MzkxNDZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiMzM5YzE3ZDRjYzU0ZTcwYzRmY2ZlY2I2MTFiYjllN2QzNjNmMjViMThlMDkyM2ExZDMwNmNjOTU5MjRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk3YzMxZjYzNGQ3YWMwNDFiOWYxOWIwYzMxYzE5NjVmOTk1MjA2MjJhM2NlZWRiM2JiNDY2NTdlODI5MDkyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIxZjRiM2QwMDk2YjNjNWFmYjUxZDQ3NzcxZDcwNjkwNzJiOTBmY2YzMjIyNjA5OTg2NjRmMTViNDkwODRjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_588712577d694bd2b0982cda05e99715",
+      "statement": "Comparison loads assessment, demographics, graduation and staffing data for every selected entity inside one st.status block, and calls the spending, spending trend, enrollment trend and spending category methods only for entities whose type is District.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L168-L218",
+          "version": "repo-lines-v1:sha256:1f3955a94ff3fc7b20b9c1cdcba3b19a7cca428ea1ad1951311348879315b7af:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NGZjYmJjMGRiYzFhOGZiMjk4ZTg4OTE2ZDBlYzk1NDk5MDMzMWUzOWI2ZTVkMDNhNjdiNTg4MThkNTQyNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTE1ODNjNDVlZDU5ODc2MWJmODZlYTY0YWZmYjVlMWRmZmE5Yjg4NDY3Yzk2NjZhMTZmNjg2OTU3NmZhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmN2I0YTA2NTIwODYyYzhmMWFhNmI3MDhkN2NlYjQyNjBmYmI1OGI3YzMwZTE2Y2ZlYjNhZWMzZDU1N2VlMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NGY4MTY0Y2MzNzdmZTEzZjRhZjc1MDA0Y2E1NGRiOTAxZTQ2NzNjY2RkZjcyNThlZjdkZGE2YjYwYmU1ODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_909025e0ac224b09a47c3ead0bb1157f",
+      "statement": "When no entities are selected, Comparison shows an info message in the main area and returns before any data is loaded.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L122-L124",
+          "version": "repo-lines-v1:sha256:3089f4458f3a5d8fbc54ae3139a38317105ae96bd78aba4c1dd8509c6ddef0a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1ODhmOWIxNDZlOTU1MTZmYjQwOWM1OWJkMzA5YmJmYTkwZTQ3MjgzNjQwMTQxOWY4N2FkYjM5ODBkNDY5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1YzgyNjMyZmM4MmQ0YjJjMzQwZjQyNTU4YmEzZGZhMzFjNzY1NWRmNmZjYzE2OGI0ZmRjZTU3ZmFjNjA0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc2OTNjMTQyNDA1MWFmYjEzNWU1Zjg1Yjk3ZTllY2U5YmUwZWY4NTdlMDMwNzUxNTc4Yjk3Y2ZmM2NlOTA0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VlNDZmNjQzZDVkMzc0ZDBmNmVhY2NiNDE0YjZhNDBiY2M3MmY5MDZiYTRjOTEwZWY5OGM2ZmZhM2ExMjc1MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11159a6c3e1e4635aaa63c7aefbcf6fc",
+      "statement": "Comparison's Spending tab shows a notice that spending exists only at the district level when a school is selected, and it renders spending charts and tables only from district spending data.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L378-L381",
+          "version": "repo-lines-v1:sha256:43e0b9d4b404555c148880bf4fff7fa6cd899815f75316123bcdbb39b6f7c841:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjkwM2VmNjRmNDBlY2VmZDdiZTI0MTcwOWFmOTdjMTdjNzg0NDYxZjc4YzAwMDA0OWIxNDVkNzUzYTMzOGNjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNkMWJiNzc0ZGQxM2I0ZWRjNTBjYWNjZGM1ZDUyMDQ2NzhmYWE5ZjM3ZDJmMjQ5MDhjZjJmZWU3MGNkMmZiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAyNDFkMjc3MjllZDU5NmVmMjIxOTA5YTFmMTc4MDQwNzkyMDkxZTA5ZWE2ZWMyMTE0YjY3MDExMzkzYzJiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM1ZmVhODgzMjUwYTM5ZjQ0ZGVhMWE1ZjY2NWMyNDM4MTNlNmYyYjAyZGQ5NDVjZmM4NTIyNDczZjY3ZDQzMyJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L383-L454",
+          "version": "repo-lines-v1:sha256:f7ae6aeb8a0aacb6ef86dad19fe6fcec0a18fc980af46280cb52f12067ed11b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTUxY2JhMWRiNDY0MjVhNWM4ZTUzM2Y4YWFhYjEwZjRkM2I5NDgzYTI4OGExYWVhMWU5OWEyNTBmOTVlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YmYwOGI1OTA1OWZmNGNhZjA1M2JkMmYwN2IyYzZkODUzOGU3M2U1OTk5Y2FlMzIwZDU4OWNhMWI4NGQzM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5ZGVkMGMwNzljN2I5NDkzMzIwOWQ3Yjk1NjRjMjdiZjM3MzM5NmYzODM3ZDRjNGI5OWJhMzM4Y2Y2MzFlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzY2RhYWU5Mzg5M2ZhZjQ0MDI0Mjg0MjgxMWFmMGM0YWMwNDc5OTdjNjliMGNjYzQ2NDgxMzJiZTdiMDM3YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54a8f4526bb248809c610e2f88f4ee2c",
+      "statement": "Comparison's Subgroup Analysis expander and Trends tab run their assessment loops on every rerun with no toggle, because Streamlit executes expander and tab bodies eagerly; the Trends tab loads up to the five most recent years per entity and needs at least two years.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L235-L276",
+          "version": "repo-lines-v1:sha256:7fc56f2b125085929b73a57ff8d3855ae3c51a58c7f7490e4719aa89185d628a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NzcxZWJjMTQwN2U3NjlmYTRkMGFlMTUxM2UzNGU0N2U4YzRjNzU4YzEwNzM2NzBhNDZlZjRmZjFmNzM4ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMDFjYzIyNjk4MmE4YTgzNTMwYjkyMTU2ZDc1NjFlOTE2YTI2MjM3YmVkNmUyYzlkMTFjODJiODlkM2ZmZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMjJmM2Y0MGY0YmZlYzJhMmY4N2RlOWRmZmNjMmU2ZWExM2M4MzExMDQ1NjYwNGM1NTg0NWM2OTlhNWQ1MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMTJiZWI5MjNkODdmZWNiMTI4MGQzOWZmMzJlMzkyOTZlN2IxN2M2OWIwYjEwYmE0ZTQxNDYxODdmZmZhN2MifQ"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L456-L469",
+          "version": "repo-lines-v1:sha256:c9bceadae757a2460f6ab5ab20b4dadf8a4100790fb04ef47a5f34569d35401d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNGI3MWRkMThmNDMxNGY1YTZhZGExMTNmOGY1YmJlYzliODYwMWI1NWU5YjRlOTIxZGQwNTAxNjg0NzNmMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5M2NhOTdmNjY5ZWFhOTgwZjk1Nzk5Zjc4MTQyMjNjNjU2OTI0MWZkZTViZTkwNGJjNTZjNjZiN2Q3YjhhNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYWU5ZmVmYzgzNjVmYTkxMjMyMWFmYzhlZDc4NmQ2MGE0NDY3NDA5ZDA4MWM3MWUxOTNjOWEzNzZlMGM0ZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a779e78461040dfb7f9edbd859e5fe0",
+      "statement": "Explorer reads the type, id and year query params on load; when no search text of at least two characters is active and id is set, it loads the entity through get_district_by_code or get_school_by_code, and type selects the default organization radio option.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L37-L47",
+          "version": "repo-lines-v1:sha256:c91c4e81ce4c10dbd92196ae3edbe70e19c1b73701628d69a7e0e833f862a3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZTIzYWRjYzhiYzA4YzAzOTBmYmIyNTlkNWMzYTBlOTI0ZmIwYjE3NWUxYTQ0MTViYTAxYzE2NDk5YjYwZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MWZmMjM1YTE2OWExYTZkMDFhMzVjMTBiNzFhZWE2NjQ3NWRiOTNjMWE0YmU5ZDU4ZTA1ZDc2ZjUxZTZlMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkY2VlYjAzMTA4ODgwZGU3ODAyOGY4ZjhkMGIyNGJiOGE3MDRiMWZhNzFjNmMyN2VkNzdlNzczMzg2ZjQzN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYzE2NDJjNjM2MjhiOGMxMTZiMzdiOTc2ZjEwYjgwNTZmNmQzMjMwNTJkY2E3NWI4YjhlYjU0MGEzNDkzZjgifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L81-L86",
+          "version": "repo-lines-v1:sha256:b5560f4a32f9972939dc00c3f45459014a580755b6ffc808942c32b5115f5e74:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc0NWZjYWQwYTI1MTViZDhiYTIyYzM0MzU2OWViMWM3NmJmODkyYjUwMjI4MzgxNWM1MTE4YWE5YThlOWVmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ1N2UzYjQxMTMyYTljMTFjNTMxN2Y4ZDNhZDk2NTk0YzNiY2UxZDljNjM1MjU2MmYwOGRiOGQ0YjVjYjM2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM1ZWE2ZGJmNmI4NzM4MjdkOWRlOWE3YTZjZDNmZjYyNWI0NmEzNzc2YjY0OGZjNThmMDYwMGRhZDZkOTllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NjZjJmMTVlZGFjYWU4ZjIxNGUxYzYwYzUzNzJlY2RhYjgzNzRlZTExMzM4MGNjODcwMGY2YTM3OWY4MWRmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_128d6c43889d48c480113f9c1a7a40ed",
+      "statement": "Explorer defaults the school year from the year query param only when that year is present in the available years, and otherwise uses the first available year.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L105-L117",
+          "version": "repo-lines-v1:sha256:51ef997749f64240a3b6f4d6c0e97c8e81a5f713b3b627054f70949a01271a3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxZmUyOTNjZjBkMTQ5MGRkNTI3ZGNhMzZkYmY1YTZjYmY1NzY3ODA1ZDkzMTdhMGQwNjI1NWEzZmNmMDQ2NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDdkYWE4N2NmODIzNmRlOTk4NTJkNTliMWU3ZGZjOTVmZmQ2MjQ1NzU3MTc0MGNhODg0OWFmYzU3YTY0NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlOTI3ZGI0OGY5MTM3YTNlNzBkNDA2YjdjM2Y4MzcxNGJjZmJkYTFmZDAzMDU4MGZiNTRmM2QyNDI4YWY1MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmUwMzNiNzA4MjhiMTIzZmI3MGU0YWY0MjBlNTc5N2U5NTM2YmQwYzQ5ODBkOTJkNDM5ZDY1NTU5NjFmMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8114bc7f8ab94d0a94380773acf65a10",
+      "statement": "Explorer writes the type and id query params after an entity is selected, and writes the year query param after the year selector renders; an empty selection returns before any write, leaving the URL unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L117-L117",
+          "version": "repo-lines-v1:sha256:7c07daa87cf8236de99852d59b1e7dfc95ffd62457571740ca8849afc57a6460:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwN2RhYTg3Y2Y4MjM2ZGU5OTg1MmQ1OWIxZTdkZmM5NWZmZDYyNDU3NTcxNzQwY2E4ODQ5YWZjNTdhNjQ2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwN2RhYTg3Y2Y4MjM2ZGU5OTg1MmQ1OWIxZTdkZmM5NWZmZDYyNDU3NTcxNzQwY2E4ODQ5YWZjNTdhNjQ2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzg4OTA3MWE2ZjNkZTA3NjE5ODQ3MmE4NzJlMzg0ZjQ4NWFhZDZlMjQ5MGQ5YzBkY2RhNzU1M2NmMWZhNjc4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJiZTAzM2I3MDgyOGIxMjNmYjcwZTRhZjQyMGU1Nzk3ZTk1MzZiZDBjNDk4MGQ5MmQ0MzlkNjU1NTk2MWYxNiJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L88-L94",
+          "version": "repo-lines-v1:sha256:708e497920fb4ace3e4fbf78159cf9423d19356875c0b6ce0c4235f350247085:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI0YmFkOTYwNzY5NjU3NzJlZGQzNTI4Mjc1Y2IwYzhiN2NmYWJkZDdhYzEwZjE1ZTYxNDZjODljYjY5NTE3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ3OGE4N2Q5ZDUxZDU1MjQ5ZTgzZWVjOWQ0OTc5NTliMDA1ZjRiNTM0ZmQyZTcyYjI0YzE0N2QyYzczN2I2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdlMTJmYjViZjk0ZjViNTMzMjQzOTE4YjhiNTlmMDA0NmEzNjZmNjZiMDI5MWQyOWM0OTRiMmY5MGJlNDAzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDlhY2Y5MjhhYmY4N2NkMzM3ZmIyODUxNjY4OGEwYjMyYWY0OWRkNTYyZWI5MTI5NTlhYTJiNDk3ZGFlMGE0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fa96df2310046f997ee346eec3459ec",
+      "statement": "Chat builds its [SESSION CONTEXT] from the names in st.session_state.selected_entities and from the type, id and year query params, so renaming those params or keys silently removes that context.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L11-L32",
+          "version": "repo-lines-v1:sha256:5f6d206407d73116033d96824977a3a5dda0e821ae172b41d86f175e55f71822:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNzU3YjA4OGIwYTg4MmMwNGU4ZWVkNGRmZTIyNjcwNTViZDM2N2EwYjJiZDcyM2I3YWM2ZWI2YWI5NGZjNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYTM1OGI3ZTM5NTA2M2I0NjM0OGFhODQ5MDE0ZDk1MDMzZjNmZmFhYWYwM2ViNTRkMmM4MTQ3YTNhMTVhMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1Yzc5ZmUxYjZmMGExZjE0YmFhMGZiMWM5Yjk4YjJjOWY4MzkwNDQ4ZTFkYzJiNDBjZmJkMGNjMGVjZmQ2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMmU1YmM5ZjVlNTEzNjFkNzZkNWE5Zjc4Y2VjM2NkMmIyY2E1N2VlZWE4NjBmMmFmMTYwMDU4ZDRlMGEyNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd671770c7af498c83014f2967329659",
+      "statement": "Explorer always loads assessment, demographics, graduation and staffing data for the selected entity, and for districts it also always loads spending, spending trend and enrollment trend data; these spending calls are not behind a toggle.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L146-L187",
+          "version": "repo-lines-v1:sha256:cbda9bfe1f410339c29ddfe6e0bb4bf6b46e0204e2cfdd01c9a42f4cc77a7237:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZTYwNWYyMjkzMmRlOWEzODJlYWY4ZGY1MTQ2MTgxMTQ3MjlhYzFkMzIxNWQwZWY1MzBkMTZhM2JlZjI4MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZDhhZGQ5MWM2N2IxZjkyYWE4ZDdiOTkyN2UzMTA4MTY0MzBiODIyZGJiNWMxZjI4YmEyNWUzYmNkMmU0NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ODk3Zjk5OWU4Mzc4ZWY4NTE4ODRmMzRmZWFmMmU4N2FlZDRmYzg1N2QyOTJkYTIzMmFlNDk4OTQ0YTJjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NTFlZWQ0MzQ5ZTBhZTczOTc5ZGEzMTcwZmQzOWQ5ODYwMzQ3NTZjMDZlYzYzMjQ4OTlmOWE4ZWNhODllYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_653d52182ff74569b83c7f80fe56eafd",
+      "statement": "Explorer's four expensive sections are gated by st.toggle switches: Show Subgroup Analysis, Show Grade-Level Breakdown, Show Assessment Trend and Show Graduation Trend, and their loops run only when the toggle is on.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L290-L340",
+          "version": "repo-lines-v1:sha256:201ac67399953ece4a9ab4d1ef343ae5c5b3564a0ff6865818484be599451ca8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZjllNTE1YzMzODIxYTBkMTYxZWNkNWJjN2NhNGY0NGYyYjJkYTc3ZWNjZWE4OGM3MTY1ZTAyZTU2YmZjOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlODU5YjQyNjBmNDEyMjNkNWQ0YzkxNDU4ZTU4ZDJkYzgxZjhlYjFhNjkzNDM3YjdiY2ZiNTY4OTM3ZWQ4YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NzhlZjhhNDBmZjA2MmZhMDk1NDRiNGU1OGViYTczZjk2MTU5MWU2YzM0NGI4MTViYTVmMzc5M2U3N2RlNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwMmMyYmRlZWQ5ZTc5Y2Q1ZDRmM2FkYjI5MDI4NTU3ZDYwZWFiZmRkMDZlMTM3MDRkZTk0YTc5ZjgxYWRiNWMifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L376-L376",
+          "version": "repo-lines-v1:sha256:db6e9271db04cb53d07a50c89f7849d003bb45e9a25d082475f8eb3bd0beb0ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI2ZTkyNzFkYjA0Y2I1M2QwN2E1MGM4OWY3ODQ5ZDAwM2JiNDVlOWEyNWQwODI0NzVmOGViM2JkMGJlYjBlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI2ZTkyNzFkYjA0Y2I1M2QwN2E1MGM4OWY3ODQ5ZDAwM2JiNDVlOWEyNWQwODI0NzVmOGViM2JkMGJlYjBlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U1NzVkMzAzMWE5MmFkN2IwNDlkYTg4YjYzNmUwNmNlZTI3M2ZhZGQ2NjUwOWQ2ZTJmMzIxMWJkMzliNmVmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFjY2JjNzJlMTVlNTAzODEwZGI3YmZlMDIyM2FlZWNjM2NhMTk0NmRjODI3NjFkNTg4NDAxYTY0MTc5ZTRmNSJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L471-L471",
+          "version": "repo-lines-v1:sha256:f9eaa8a11e87280c3958ad7cfd022f997b0b5899a2f0cec9867bed5a378280dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjllYWE4YTExZTg3MjgwYzM5NThhZDdjZmQwMjJmOTk3YjBiNTg5OWEyZjBjZWM5ODY3YmVkNWEzNzgyODBkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjllYWE4YTExZTg3MjgwYzM5NThhZDdjZmQwMjJmOTk3YjBiNTg5OWEyZjBjZWM5ODY3YmVkNWEzNzgyODBkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU1N2RiNGE3MzM5MWIzMjA2Y2JkZDJjNjk5ZGQxZjFiODYwZjhiNWI3ZjhjN2VkZDM1NTgwMmVlNWE3N2NiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZhOTdlZDE3ZmFjOTZiZTkxOTQzNTUxYWQ2YmI4NDBlZjc2MTlhMDVhMGNlZDk2N2VmYTBhMDFhNDk3YTE0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d660907d62b479ea411138496f84201",
+      "statement": "Explorer's overview cards take ELA and Math proficiency from rows matching the selected grade, graduation from the Four Year cohort row for All Students, and the student-teacher ratio from the first staffing row.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L196-L238",
+          "version": "repo-lines-v1:sha256:b0145a0ef44b7957c8a7834c6b0447ef84515a7824a9498fbca6d73995da925a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjMxMTFkNzQ4OTRhZTE5YTBiZDFmZWJjNmZhNTE3N2I2NDY4ZDQ3OTAyNzEyZGU2YmIwZjQ0ODcyZWMwMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhOTJiMzJkYjc4YWYwNjA4N2MwMWMzM2I4MWNjMjZmNjQxOTBlMTFkYmMyYmUwZjM3ZDVhMTlhZjI4MjI4N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NWY3YWYyNDMzYWY4NjJlMzllZjYzMWM2NDkxZTZkMmRmMzk2ZmU1NTgxZmRjZDZjOTdlMGU0MzhjMjZkNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmM2JjMTc0MDA0ZGM1YjQ3NDVkYTU5OTMyZWUyNDIxOTc1Yjc3NzljZTgwMmVmYjUzMjgxYjY4YWQ1Mjk4MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3efd41cc55ea48319b7c2fe9e0503d89",
+      "statement": "Explorer's Spending section appears only for District entities and shows per-pupil expenditure, total expenditure and F-196 enrollment cards, plus spending and enrollment trend charts and a program category breakdown.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L527-L580",
+          "version": "repo-lines-v1:sha256:ced32b201ac15ec95cb42c1f0e2a7260b3d0d229ef0729378e4962a4ceb0ffb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMTIwMzMwODI5ZmMzMWQ3OWQ5YmZkYWJiNGM3ZGZjZGI5ZWI5MTc3YThlOTkzZDNmMDgxOWU4Yjk5NjliYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MGM0NTBjOGRmYTlmMzgzZTc4ZDg5MDFmM2VkODczNjYxNTQzZjIyNjkwYTkzOThjYThmNGI3MDAzYmNiZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNTE3MzA5OWI1YzBjNjYwZjMxZTRmM2ZjZDZiNWE4OTRkNTMyOGQ1ODg4Nzg3MDZmMDExYWJhZWM0ZDhmNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ef72a60164a47da9f1187f37d4245c7",
+      "statement": "The Correlations analysis-level radio help text says the District level includes 12 metrics, but the registry tests assert 19 entries in METRICS and 10 in SCHOOL_METRICS, so the help text is stale.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L30-L36",
+          "version": "repo-lines-v1:sha256:85ae1994898fd1fc770f6aedd1b3dff01855541c59b4bba0e49262fd5e7f229b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU4YjY3YTYxM2VjMDJlNzZjZWNkYjVkZWRiNGNlMjU5MmNjZDYwNTI5NmVhNGZkNWQ4OWU0ODlkZjdhNTJmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMyYThhNmMxMGY0NTY2NWNhMDczNWUyMmQ2YzVhZjEyNjk1MzM0OTMxODk5NWNhYzUwNmEyZDMzZTFlNjQ1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRmZmEzODI2YWI2Y2E4NDUzNDhhMmExZThhNWJhYjNhN2IxNmY3YzE3ZmI0ODgyOWM2NDNiZDljNmIxYjE2YiJ9"
+        },
+        {
+          "resource": "repo://tests/test_combined.py#L40-L52",
+          "version": "repo-lines-v1:sha256:3c87c9fb7d3aa6dbec5bde116aeb9a52ca50653f3ce60b0e9ffa23dea4616f84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZjIwMGE1NTAyNzA3ZjY1M2ZhOTYwMDA2YjE0OWQ1MWVlYTY3YzQ0YWUyOGI3NTBmNjFhYTlmNDEwZmRmZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNWQxY2Q2NDBmNTI0ZmMwYTQ2ZWY1MGIzNmJmOTc4NjFhMjg4YjAwZTBmODI5ZGUzOGQ0N2JlODQ1M2ZlOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNzk1NjM1YWFkMmYwNTFkM2QxNjM4NDM3MDM5MjliOTU5ZGJhMzY5MWEyOTA5MDllNDFjYTJkMTJlM2JiMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ODg2MWUzYjMxMWExMDRiZGEzZTZiYWJkYzBhZGE2MDQ1OGRjZjVkOTVhYjEzNDM5ODA1YjlhYjc0NGIwNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f79cb3305394ce8bb7e9b45f78104d4",
+      "statement": "Correlations builds axis dropdowns from the metric registry grouped in a fixed category order (Spending, Achievement, Graduation, Demographics, Staffing, Size), so any metric whose category is outside that list is omitted from both dropdowns.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L59-L77",
+          "version": "repo-lines-v1:sha256:bd21371202bd3a06b5e451579c04d5b0a2f5726d984f160b740dd4ec7fc1d3c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1OTU0YmI5Y2NhYjAwOThjZGM0ZjFlZTczNGYwODVhNGEzNDhkZjIyMDUzMGFjMjU5NGZiY2YwNGY5ZTcyZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMWIyNThjMTc5MGE2NzFhNjk1MDIyNWYxMTE1ZmQwOTI4MzdkZDc0MGE2OGNiYjEyYTEzYTRhN2YzY2NmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjFiZWEwZTZjYzc2NDNjMjg4MDM1NmNiMGVlMTVhYmQzZjgyMWIyYzFiZDI5ZTMyYWQ5OGY1ODA2YzUyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5ZWY0OGEzMDcwMzMyNDRmODA3MzVlMTA3NDgyMDUzMGE1MGEyOTcxNzJjZTFlYWVkZjdmMTEwOTRlNDM0OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2f2c125fd124de2bf4c33bd244059c7",
+      "statement": "Correlations defaults the X axis to per_pupil_expenditure at the district level and pct_low_income at the school level, the Y axis to ela_proficiency, and resets any stored x_metric or y_metric that is not in the current options.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L79-L93",
+          "version": "repo-lines-v1:sha256:25a4901d44a7813ab1d3d95bd0242d0f5dd6a0f7517b15f3f31b39b2668c7fbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNGQxOGMzNjBiZWU4Y2Q5ZTcyY2ZlODVkMDk3MzY4NGZhOWEyM2I1YzM3MGM2ZWIxYTM3MjcyZGYwNzdlMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZmYwYjkzNDE4MDg3NzJjMzdhZmQ0YmUwMTFjYzliZmU0NzBmYzc3ZWNjNjgyY2NhZTdjNjg1NzFmNWMwNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMDZhOGRmZDAxYWFjM2E4N2EyYmU0MTAxYjVmNDBkZTc5MDc4NDFjNmEzN2MzMjM0NDJmYjJhNjY0YmJjMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmYmNlYmNjNWQzZDZiZTUwOGNjYmMyNTQ3YWU4YWVmOWE1YWFhYmU5OGM0NWJiMjcyMTJlM2MyODBlYTMzMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bffdd615931d43e095c6191d6cd9e95a",
+      "statement": "Correlations loads the district or school batch matching the analysis level and stops the page with an error when that batch is empty.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L41-L57",
+          "version": "repo-lines-v1:sha256:0b449d247c813d64fbad0b375592eb70620c3b3201532fde2223493f08cc6a3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTAwYTUzYTg4NzE3MzhlMThhN2Y5ZTEwMjAxODA3ZjQ5MGMyZDM0M2ZiZDFkMTVlZjhmYzBkNDI0YmIwOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOTBlOWQwYjJkM2QzODA1ZjQ0OWE2NDVkMzI3MTcwYzlhYTM3NTYzZmVhYzRlNDA3Y2I4N2ZkNDUyNGVjMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZjkyZTNlN2JjYmM2MWY3M2E2ODljNDJjMWFkMGJkYzYwZTM2MDQ1YzYyMDJmYzI1NzExMGQxM2YzYzk2YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OGEyMGNjMTFkODRmMTdjZDQyODAyN2Y2NGU4MTY3MDU0MzAzYmY5ZmU2YTFjOTljMTY0M2E4YmY3ZWEwZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_285bf352485c45668189604a64f43139",
+      "statement": "Correlations' suggested-analysis buttons render only when both metrics of the pair exist at the current analysis level; clicking one writes x_metric and y_metric in session state and calls st.rerun().",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L279-L295",
+          "version": "repo-lines-v1:sha256:2a964bd66c5718302e8af9cea73581dbcaa5b703d07344841a43e781ad1eed9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDcxMGFhNmY4NmE5M2FkY2NmMDQxOGU4ZmQ3NjgwMDI0MmVkMzI3NDhhNDc0NzJiNzBiN2ZkM2Y0NjZjZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNmRlYjYyODQwNGE5OTUyYjI0ZGQwZWExODY0NzU3NGMwMjMzZTBlZmJjZjAzMWFlNjcxMzIxZTQ3YTQ1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5Zjk5NzA5MGQyNzExZDcwNjk3YmNhNWY4NmRmZDQ5NDI0ODcxZDdlMGVmYTZkM2RlODJkMTkwMGRlYjU1NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4N2MyNmIyOTI3OGVlMTg1YmE2MDFiOGIyYjNkY2I3NDcxZjgzMTcxMTJmOWYyZDdhYTI3MWVmMjAyMTQ2ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea3946513b5c4e1e87b2ced8d60886d4",
+      "statement": "Correlations filters by ESD, then County (whose options follow the ESD filter), then an enrollment range that keeps rows with missing enrollment; the school view adds a District filter, and highlighting is a district multiselect capped at 10 in the district view or a single district whose schools are highlighted in the school view.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L114-L197",
+          "version": "repo-lines-v1:sha256:98ae9171ca4a6a170538ad7933e33ea40f19cfbe466013f847cea8afef80604b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODZiOGJkZDEyMGQ3NDczYTBjZWFkMTY4Mjk1NzBjNTRhMTFhNmE1MzBkZjQ0YmNkNTM0NDBkYjc2YmZhNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMWE0YmRkNzQyZGM1YmM1NWFmZjkwYWMxODQxZDM5Y2IyMDg1NDBkNTVhOTY0YTM4YzdlOGNmNzQ2MzhkMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OTQ0ZmQ5MjI4YTFiN2E3MWI1ZDE3NDE1Nzk1NWIxZWQ4ZjhiNGY5NGI5OTJjZTBhYmRjYWZmMDc5ZjhkNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViZWM1M2M5Y2IwZWZlOGIwYmMxNDI3NWQ1NTFhY2Q5MjUzYmFiYzMwNzM5YmE2OWI0ODUzZGM2MjcyYzk2N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c967b990675847aa999252dd88ad5bca",
+      "statement": "Correlations computes r with pandas Series.corr on the rows where both selected metrics are non-null, and its CSV download exports the full filtered frame rather than only the valid metric pairs.",
+      "evidence": [
+        {
+          "resource": "repo://pages/4_correlations.py#L221-L248",
+          "version": "repo-lines-v1:sha256:d348f175fee5e0900d466ff5eb22539e43867193316484e49ebbf61913b65f1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YzhmZjlhOGZlYzhlNGU0NmFhOGUyNTRhYjhiZGYzMWNiODQ4OTFhMTNjZjlmYjZlY2FmMzY2NTUzZmZlNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NDA3NzA1YjgyNzEyNGZjODMzMDA3YmU2MDkxNjNhNDdmZjkyNTBiOTZhNWM2OGVmNjEzMThhZWE5MDk1NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZDQ3NTI5NmI0ZGJhYWVkMTA0YTM0NDRmNTYzNDZmYWM1MTNkMWFhMDhmZWY3YmU1MGYxYTBlOWNkZDc4NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2Nzk1M2NmN2E0ZmViMDY5ZWFkNjE2ZjRiNmU2Y2JiODNkNjgxMjNlMTI3YjU0Njg2YmRjYTNlMTJjNDYxMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bf771656a4d45f0a5a1330a8ab10644",
+      "statement": "create_correlation_scatter drops rows missing either metric, returns an empty-state chart when required columns are absent or no rows remain, and draws a dashed linear trend with R² in its legend only when more than two points remain.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L800-L819",
+          "version": "repo-lines-v1:sha256:5b5ab84fb1c2c1c002f7b91aa478172bb4d432b356ec4be93063879c60fe9a98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMTA0NTNjNWExOWEzMmQ0NWM5ODk3NzBhNzZhZTk5Y2M2MGQyMTkwMzBlY2U2Njc2ZjQ2MDI3ODlmOTk1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZDQxMmNiOTZkZDE4MjA0ZGFjY2QzYTM0NTgzMTRjYzM1MDVhZTkyZmQxMjA2NDA2MDYyNjA1MDZlNThlODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MmEyNjczMmU1ZGU3YWI1MmUzNTM4NmY3MTYzYTZlZjM5NmZkMTgxYzJlMTJjMjhlYzRkMWQyZmI1M2Y0ODYifQ"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L890-L912",
+          "version": "repo-lines-v1:sha256:af61a0d45683d36b2b3df6dd47e8f5f11b9f8dbaf527749497d797a3749d732a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMGExYjBmN2QyZGU3Zjg2OTk1MTczZGI1MDRhMjJmMDNhMmVjOWFjNGQ1MWM1MTNmZTdjMzFmMTQ1NGZmYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YjhkNGVlY2FmNGQ2NzA3NWRlZDRiMzZhNjA1ZDhiZTU4OTBjNWVlZjQ3M2MzNGMxOWI1NWQxNmMyM2UyYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyMGJkY2Y4YmMyZmM3Njk3NTA0NjZiMmUwYWM3YjlmZDMwZjAwN2E1MzhmMTdkZmYxYmI1NzY5M2JlOTMwMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMzA3NjhhOGFmMmZkMGU5Y2Q5OTIyM2I5ZjEwNzkyZDM2ODBmMTQ3NTg2ZGQxNWM1NjkxYzc1YTYzZjc1NmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e41ed6a3136e4b96a072a4fc714cb66c",
+      "statement": "The achievement comparison and score distribution chart helpers keep only rows whose grade_level is All Grades, so a page that requests a specific grade shows their empty-state chart unless the client returns All Grades rows (the client is in the excluded src/data package and is unverified).",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L105-L108",
+          "version": "repo-lines-v1:sha256:ec3770301f65aab5ff376de0ba993a215d475b9bab95e57c09ac14b2d018d62d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzljM2U1ODQ3NjQ2ZjU4NmM3ZWU5Y2Q2YmIyZDg3MDlhMmFjZWFlYWRjZjViZjY4OWVhMThhZmUxOWZmYWYxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyM2ZhMTE3YzFmNzY2ZGExODc5NTliZjcwNjY5OWY0NTAxZDJiMTE5OTA3YTY4MGI1OWU5YzUyNTQ0NjJiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNmNTVhMmYyNTM1MDA4YTUzYTgwZDhkYmEzNGQ2NWUzODBjMjg5OGJiMDdkYzgyYmFiNThiYjAzNDZjMDUxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY2YzlmNDc5ZGFjMGMzZTIzMDQwZDljM2NiNjUzOWI0ZmRmYTU0MmJjYmUwYzBlNGJmN2NmMGJhMTRlMzY2NiJ9"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L43-L47",
+          "version": "repo-lines-v1:sha256:0fc2a357541dd34a2fd6d1dc1152c850830c19c120f2c7eb0994a0a57da80e73:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM0YjNjMWRiYWJkMjkxN2JhNGU0MGE1ZWYzNjRjYjI3OTQ4MTAyOGYxMmM3ZTJhZTZlM2FmODgzMTNhYWIxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg4NjI1Mzg3Yjg5MDY0NWFlNDIyZWQwZDQ1ZGRhYWE2ODc0ZDA2NTYzZmE0NzQzYjNhNmU5ZGMwN2MzZWMxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAwMmIxNGNjZWU3YjQzYzNjMWZiZThhYWE3ODhhZDNlNDZkMWVjNjJiODIzYjRjMWVjYTYwY2YyM2M5MDQ2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY2YzlmNDc5ZGFjMGMzZTIzMDQwZDljM2NiNjUzOWI0ZmRmYTU0MmJjYmUwYzBlNGJmN2NmMGJhMTRlMzY2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c74ee5fb76f74fc69c40a6bcaac89ede",
+      "statement": "The achievement comparison and score distribution chart helpers treat a null proficiency or level percentage as zero, and the achievement chart marks suppressed rows with an asterisk annotation.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L112-L116",
+          "version": "repo-lines-v1:sha256:83069b6356ea9145cc317481b034052b4bf7a1ab6ff79aa873ef2bb3d1fefa14:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQxZjdkOWNmMGMzOWUwYjg2Y2EyNzc1MDRiMzI3Y2RhZjExNGIyZGFmOWVjNGNmNzVkYTE0YmE1NDE0M2RlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg4MTFkYTc5ZDYxYzM3ZTEyODk1MTU1NDY1NGU2ZDY2OWM1YjJlOTE5OGE2OGIxZmY5ODYyMmRlODM1MDNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWY2YzlmNDc5ZGFjMGMzZTIzMDQwZDljM2NiNjUzOWI0ZmRmYTU0MmJjYmUwYzBlNGJmN2NmMGJhMTRlMzY2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRiMGQ5MjUzYzUyYzFhYzExNGZiMzExOWQ5YjI2NzA1OTg1ZmNhOGE3M2Q5MTQwNDBlOTAzMmVjM2YyN2UxNSJ9"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L47-L82",
+          "version": "repo-lines-v1:sha256:c7cd3e6c4866c00258002660225ca19520a91eea16db54076bf9ff4423ce5296:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ODYyNTM4N2I4OTA2NDVhZTQyMmVkMGQ0NWRkYWFhNjg3NGQwNjU2M2ZhNDc0M2IzYTZlOWRjMDdjM2VjMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTE1YTU2ZTU4ZGNmNjY2ZmZjZTg5NjEyNTFmMWQwMTE2NmJhYTk3Mjg4ODAxMzgwMmNmYWJiZDBhMmZlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMTA5ZGIwN2NlODc4ZGNjNWQ5OGY3ODYzNWVjNWYzY2E5N2E1MjkxOTY4Nzk3NzQxMDFmNGVkMWQ3NTY3YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ea59859412f4fb5848abe7f976f93bd",
+      "statement": "create_equity_gap_chart measures each group against the All Students reference by default, and if the reference group is missing it uses 0 as the reference, so each gap equals the raw group value.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L505-L517",
+          "version": "repo-lines-v1:sha256:37ac4f465a0bd1ab91313c9c2749c391bcb4cf92c47e6aa536b17fd12755acc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YzNlNTg0NzY0NmY1ODZjN2VlOWNkNmJiMmQ4NzA5YTJhY2VhZWFkY2Y1YmY2ODllYTE4YWZlMTlmZmFmMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyODkyNjE1OWI0ZTEyMDg5ZDMzN2UwOWVhYjQ4NmJiYTNkMzI2NjNkYjliYjdlZGU1ZjdjYTYzN2RjZDY1M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYjVkM2YwOGM2ZjE3N2NhODk3NTQ2MGVkMzM4ODE5YjRiYWJmMzIyMDRlZGU5ZTZiZGRjZGM0MDZkMDgzMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54a96f19d97a4a0cbc23fab715c48acf",
+      "statement": "create_subgroup_proficiency_chart drops suppressed (null) subgroups, colors All Students as the primary color, colors other groups green when at or above the All Students rate and red when below it, and adds a dashed reference line at the All Students rate.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L661-L705",
+          "version": "repo-lines-v1:sha256:60d7c2be2d6e3d61cea57d3cddc27cdc34390148a3fa8265512800f3617f8f21:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiM2Y4MGM1NzYyN2QyODJlMzNiMjllMzJkMmU3ZTY4ODZhMjg2ZGFkYjhmYjFmZWVkOWYxMDkwZmQ5NzQyZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNjM4Nzc3MzBjMTY4ZWY4MWY0MzFhMjBjYWRiNGJiMWMwYTYzMjhhYWE2NjE1NjdiZjQyZjk0MWFiZGI0N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyM2E4ZmE2OGY5ZmI3NWMzZTI5MTQ3YTNhMjM2ZTk4ZTNlZmM1MzE5MmY4N2Y5ZGJmMmVkNDkyYzhjY2VjNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed85ef87d8384bc6aff7d48e7e445483",
+      "statement": "The create_staffing_chart docstring says it draws a radar chart, but the implementation draws one grouped-bar subplot per staffing metric.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L349-L381",
+          "version": "repo-lines-v1:sha256:ff2740d9e824a314003344c4822f7742e7e2d68ebe3df959daedd4eaf6707ce0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmM2JhZWU4OTc2NjNmZDM4MzlhNDQzZGI3N2ZhNzk3NmJmMzVlN2I4MWYyNzFkODU4OTZiY2JhN2Y1ZGEyNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNDdlMWEzYWZhMDk0ZDI1NjU5YjNkOWQxZjZhYTIyMmRlZDgyOGQ1NzEzMjIzZjlmY2RlZjE4NjUzYTI2ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTQwYjdiZTE0NGQ4ZGNkNWY4NTU3NGRhMjJkNjRkZWM5MzNmNTU4MWY0NjIxZWMyMjA0MzhhNjJjOTRhNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMDFkMDJlY2U4MjkxNDkxMWI1ZDE1ZTc2YjhmMGQ5NjYyYzhkY2E5MzcyOTYwYjFlYjVjODRlMDY5OGVlN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_148c2230b5544221a4f74589a1969f10",
+      "statement": "Chart helpers that can run out of rows return a 300-pixel figure with a centered message through _empty_chart instead of raising.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L988-L1005",
+          "version": "repo-lines-v1:sha256:b74dd7a3d42116893053eec5fe4d139281772080900e5de9cf3438e5801fc656:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YWZmODVlOTcwMThhYzlhOGRmZjY4MjUyYTJiYTEzYTYzOWE3MmI2NmVhM2RjOTE4MTRiZGJiZWZjYWM5OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ODMzOTI5ODFhNGYzYzJlMTk5NTJhMmE0MjUxNjNhYTJiNTUwODA5OGMyYTE4MGNmZjIyMWI5NzExM2VkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYTQwYjdiZTE0NGQ4ZGNkNWY4NTU3NGRhMjJkNjRkZWM5MzNmNTU4MWY0NjIxZWMyMjA0MzhhNjJjOTRhNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOTk4Y2NlYTBjY2JmN2U3Y2RjMzYzNzJkMDJhNjMzMTlmMjUzZjkyZWZjMTljNjdkNjI5YmVlOWUwMjRlYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_690fe4bd0e884d0ba0d77c1ecd6426eb",
+      "statement": "The home page shows districts, schools and students metric cards from a 24-hour cached enrollment query, and falls back to hardcoded values of 295 districts, 2,400 schools and 1.1 million students when the query fails.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L113-L126",
+          "version": "repo-lines-v1:sha256:d77c48ce6a31c993a7dc5c1f6db5bbf226e8d9799f464255da887ee088a04a03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNWE3NDM0MTI1NjJmMzY3MDdhODgxYTU0YmI0MGRkODA3ZWQ2ZGM5MTM0MWM0ZWM2N2IxY2Q1MWI2OTQ1ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2VjM2E5MWY2OGJlM2FmNTBjMzNlNjVhN2YzODM2YmQ2Y2JhNmUyZjM4N2QwZWJmMTU2MzNiNDRjOGQyNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZWZkYzgwNjdmM2UyYjg1NzYwYjQ1NWJhNDNkNzgyZmI5ZjUwYWViYmJhNmNlOWRjZWU0Mjc2MTQ3ZjBhMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmJmZGY4ZDliMzI2ZjlhM2Q1NjRmOGNlZGNiM2FlOWRiMWVjZTc1YTFlNTkyNTE3NGE4M2MwZGZhMjZkYzcifQ"
+        },
+        {
+          "resource": "repo://app.py#L27-L59",
+          "version": "repo-lines-v1:sha256:f1fe3565189bd15b2b94d1ea1f9f682b2105093fc70da7fe3e8acad10794d6ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExN2EzN2I0MTQ4MzVlNjQ5MWM5YmY3OWQyNzQyN2Y2MmE2YmZkMzBhYWQzMDk3ZDJhNDNmYzVhMThjM2I0MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZTU0YzlmMzE2NGQxODY0ZjEyMzFiNzY4Nzc2YjhkMWMyMjg0YjA0ODhjZmVjYTkzZmRiMjExNTNiM2M4ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4af82ff7d6f64386bd325583c459dcc1",
+      "statement": "On its first run in a browser session, the home page starts a daemon thread that warms the Correlations batch caches by calling get_all_district_data and get_all_school_data, and logs any failure without surfacing it.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L62-L74",
+          "version": "repo-lines-v1:sha256:d554562c58cbe171a8762083b09365b609ff2b5eb1e49b0da755669f75b88ef0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTMxMjU3ZGMwYWUxZDU5MzAzN2MyODBjOWFkNTA4MTliOGE2YzhjZjcyOGJlMDcxNmQwMGEzZWVjYzA0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YWRmMDEzYzY3YmFiNzE3NWEwY2E0NDlkM2VhMTE1YTZkMTBkMmVmYTZkYWY2OWNmZWY1YThjMTkzZmNiNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzYTdjYmFhN2E3NWNmNDk1YmI3ZDQ2OGU2OWY2M2Q1MTEwZjk1Y2QwMDc3ZDJiNGMxYWM5ZmQ1ZmJhOTdmY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MTA5YmUyM2ZkYTY2ZjRlMWNhYjM0NzZmOGYwNTdjNGU4YzI2MWQyZTliMWY0ZmYzZDg3MjFiZTcxOGI2NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbc7e8daceed489f96cacbc0c518b4ee",
+      "statement": "The home page shows a sidebar warning naming every dataset that fails validation, and it logs but does not display a failure of the validation check itself.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L76-L84",
+          "version": "repo-lines-v1:sha256:5d6d3837eb89d93d800858824ddc598aa163a741836e93938b4ea63d7ee1afde:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM5MjcyZDQ0NjU5OGI2ZWIxY2IzN2FlOTdkYzUyOGFiNmEyZTE3MDAzMzAxNWQ4ZDBkZDNhYWVhMTU4NWI1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QxMjIyMzAyNDY2ZDUzNTE1YjMyM2E0NGJlMjY0ZTA2NGZjZWRhZDZkMDQzOGYwMjc2ODE3OGExYjhlZTI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYzMzNmYjUzNzVmNjZjOTU5ZWRkNTM1OTEzZDYzYmVlNzUwZTg1MDlkMDRjZDRlNmU4NTIyMjg5ZTAxYjM2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWViOGNlMzUzYmI4ODcyMzI4Njc2NGFhOWI2MDFlZTVkZmU5YzE1MmYwOGI1MDBhMzNlMGNjZWRiNmI0ZWFlNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1a5250fe95644818fec5293204e109a",
+      "statement": "The home page's in-app intro lists only the Comparison, Explorer and Chat pages and omits Correlations, while the README Pages section lists five pages including Correlations.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L9-L15",
+          "version": "repo-lines-v1:sha256:a908279cb7caaacc6fe7ed09b19f33933849ed8a44b7be1a50a1a7ea1c330f95:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q2MjM4ZjJmNjAxOTZkZDkwNTU4MDdmN2Q3OTU2MzYzNWQxMGU5ZjNjNzc1ZDUyNDUwNzRlOWQxNDlkOTFkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q0ZjA4NjA2YmIzYTAwN2U5NzE1NTM0NDU2Mzc1YjM2M2NmZDJmNGY4MWI1MjViMDU3MmFmNWJjZjVhNDg3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE5NzQ0NGY5ZGI4YTUwOWNlNDljZGFkOGU1ZDQ3MDFiMjZkZmU2MzdlZTJiNjlkYzY1NWU3MzgzNWE1MTc2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY4MTczMjY0YTFiODZjMmUxZWZjZmIxNmE1OTY5NGI0Yjg5ZTE1YmE4YmQ4OGY5MjQ2YzNlNTVlN2Y1MzlkZiJ9"
+        },
+        {
+          "resource": "repo://app.py#L97-L103",
+          "version": "repo-lines-v1:sha256:39bba36e34edfa9c4f4d70c36fc69b51575288f780a211b9028900f130a47820:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ2YmZhYjhjMzVmYjQyYTkyZDI4ODlmMzdlZmI3YzNiZDAxNDYwNGExMTEyNTA3ODQ4YmEyMjkwZDA1ODhmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNlYmZhMTVhNzQxOWJjNjNiOGIzODllNDc4ODcwYzA0N2Q0NDJhNGViYWZlNjhhMzQyNzFlZmM0NGJhN2MwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE0NDM4ZTI1MmZhODhlY2Y1ZmJlM2M0MjhjYTFjNWMxNzMzZDc1YWEzYjg4ZjRmZGFlYTlhZTE4NGMxMjY0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q3YzAwZDFiNzQxMzY4ODliNDkwMDc3NWRiNTA4YzViYWQ5NGExZDVkZGJkYWY3OTMwOTM0MGU2MWNhYTIwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_411f29f8fe1b4d16b543dc1a1c10e2f6",
+      "statement": "The Chat page owns the messages and agent session keys: it initializes messages as an empty list and agent as one ChatAgent per session, appends user and assistant turns to messages, and clears messages with the Clear Chat History button.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L127-L129",
+          "version": "repo-lines-v1:sha256:040b60f3a1aef85433d9ccb485cd9bbb4d24e593d4cd402fae249d4c01120cca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0MTAxMWJkNWEzZjUzOGI5Nzg2NWJhMzU1YmM2NGE3M2RmMTlhMmQ0YzY5OGU2NTcxNzVlN2RmZTAyM2E3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFkMjE5ZWZiMDU4M2I4OTdjY2YwMTY3ZWVlYzJhYWMyYmNmODQwOTNjZTgwMTA5ZGU1OTYyNzhlNjYwOGVlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NlN2I0OGJlYWZjZmU2NWJjNGZiOWNlMTM5ZmIyMjlmNmIyYzYwZDBkNjI0OGEzNzEyZmVlYmFiMWNjOThiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM4MTAwYWYyN2YyYjg1N2Y0MmRiMzMzYTQxOGQ2MzcwYTA4MjQ1OGMzZGYxMzQ1NTM2YjU3NGMwNjc0MDA3OCJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L61-L66",
+          "version": "repo-lines-v1:sha256:faaec942e6b18bd1256e7e7ff43c64794939bd4c1aa8489bf69be4405d99393f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQwZWZkZTUzZWZjMzkyODMyNTQ5MGFjNzI0MjhjNTFiZTRlZTBjN2ZjMzk3NzlkOGRhMmNiM2M2NTcwMTEwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAwYTAzMzM4MWNmMWM5YzllNjQxY2RmODAzMGE1ZDVjOTFhNTUwMzc1ODMyN2I1YzhmZWYzOThmYTc2ZjYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhkMWFjNzMxMjU1MTRmMzkzM2UyNTk2NzVlN2NmZWJmMzQ2ZWIyMzNhMzk2YjNjODg0Y2VjMDM3MjU4MmQyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVkNjk2OWVmMjMwNjgyZDFkM2IxZTVhNjg4YTJiZjBhNmVmMWVkNjk4YzJkNjQzZjY3MjhjZmFlMjA2OGExOSJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L87-L121",
+          "version": "repo-lines-v1:sha256:54cad43c748d1ebaf9cc641b54e6c63243cb824f2561b768ca4f24a7cd9e6217:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZGVmZTFiNTcwY2JhZDY1MTYxZTQwODJiMTUyZTdlZTM0OWNlOWNhZTA0NTEwY2Y0YzAyMTE3ZDkzNmNjN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4Yjc5YjYyMGRlYTEyNjc0OTFjZTUwOTQ4ODRkYjJiNmYxNzQ4NmFkMTQ4MDIxMGI4YWU0Njk1NjU1NTRlZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjN2ZhNGU5YTRmOGIzMDFkZGRiZDc3ZjBlYzY0NWRmMjgxNDU4NWFjYjU2NDM5MDM1YjNmNWZhNGM3ZjkyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNmJjMmU3MGNkMzFkYWI0NjAyNTdiYjVlZDBhZjRlMzNlOTkxMTcyNjYxMDY2M2UwMGM2YzlmMjM1ZWMzNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efc9e3649e9348d980dde91831d9dfe2",
+      "statement": "Each assessment subject selector on Comparison and Explorer is a separate literal st.selectbox offering exactly ELA, Math and Science, not a shared list.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L237-L241",
+          "version": "repo-lines-v1:sha256:42abf3b276e1e813fb9555419952f4d1c83b184c79c1b06a4a21880d97530c88:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMzMDNmYzM5MzUyOTA4NWFmYWJjOWViMTI1Njc4MjI5NzU1Mjg5NTY3M2I5YTFhMjE1N2M4OGEyNTk1ZTEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwMzQ4MWM1N2QwZjBkYzBmNzZjZDJjYzhiMzYwNGM0ZTgyOTZkYTQxMjJhZGQxOWU4MTc0NWRjN2UzMzFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYwNjA3ZTdlMmZmNGZlYmUzNDNkNGM2ZTk2NTRkMGUzZTg2NTQ5MzJiNzQ1ZmJiMWViZmM3Y2QwYTRmMjNiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU3Y2IyNWM2ODUyYWY2NmI0MGIwNmFlMDU0MWU0MTY5NjAzMTgwMTdmMzQ4MzkyOTgyNjNiYzE5NGY4ZDRmYyJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L284-L288",
+          "version": "repo-lines-v1:sha256:56cb5c124ecb10b7547a1f508c07e7d2b7ea54683699c448e439f133ed2151d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwNzgwZmEyOTNmMWIwOWRkNTdlNzdlMjlkMzQ4Y2QxN2ZhNjA4YzVlMmYyMjY2NzMzOGI2NjkxMDA2MzIwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EyYTExOWM2NDgxZDA1YmI3NTc2ZjViZTMyMTlkMWFmYjVhMTAzOGYyMTkwNzFiNjUyMWNhYzY3NDhhZDYyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ2NjBjMmJiMTIzOTk3Y2Y4Mzc4YTM5ZjZhMjYwMTVkNjI5NGQwODEyNTU4OTkxYmUxZDMzOTFjODlmZDgyYyJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L460-L464",
+          "version": "repo-lines-v1:sha256:12a9379f8bc03c93d2afe1b0d070e66934670a35d3d91d2d253b2f95993f2f64:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwZDg1YjY5YzM2YWQ4OWUwMjMyNDZiN2MxZjM2ZDQ2MzI3MWEyN2FlNGQzN2YyMjJmMWY1MTc4Yzc0OTk1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDZiYjUzOWMzYWY5ZTBiZjViNmE0YWJjMmEyMmE0ZDhjMWJhNWVmY2Y3YTg4NDU0NGYzMGI3MjRkNmM3MDdjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzAxMDk4ZTE3OTgyYzkxYzAxYzQ0MjcxNWJiNmI4MmJiOGFmZDZlNzczYmM3OWI2OGIxYWIwZTQ5NzhhZmFiYyJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L277-L281",
+          "version": "repo-lines-v1:sha256:75239f1e458f7880bdb7b5fda0da448c5fc870c7a80a25243f601f64f98c2e11:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwNzgwZmEyOTNmMWIwOWRkNTdlNzdlMjlkMzQ4Y2QxN2ZhNjA4YzVlMmYyMjY2NzMzOGI2NjkxMDA2MzIwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA3NjNhOTNlNjUwM2Y1NzNiMTJlYzYwNTIwNmEyOTIzYjI4ZGZjOWI4YjdlMzQ1MzFmODI3NThjYTZjY2JlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRlYTc0YmM5ZjQ2NWYwMjEwMTUxZDUyOWFkZDEzMDJkODYwYzk0YjY5MzM0NjUzZDk2MGY2ZTkyYjM5YzhkNyJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L292-L296",
+          "version": "repo-lines-v1:sha256:aea7eabebad258e03195a1cbaa29c0208eea05644184b3af40918a1470004e83:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODg3ZjkwNDE4ZDMxYTRjZmQ3NWVkNjBmZDJjN2RkMDkxMzdhZjA5ZTcxOTYwYjc0Njg2NTViYTIwZGE1MDljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY2NjY0OTJjZmNhZWQ4ZGJhNjZmZmVhYmU1ZDI0NDBiOTU0N2U5ZmQ5OTE5ZGZmZDI3YzZkZmM1NDA4NWVjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJmODNhMDkxNjZmNWE1ZGFlZGFjODg2NWUzNjBmYzdhMWIzNDcyZTBhNjEyOWU2Mzg3NDNkOGU5ZDMyYWQ4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5693a4fd966b4c348b99a953aed3a000",
+      "statement": "The only automated test file covering this page's data layer, tests/test_combined.py, asserts the metric registry keys, the 19-entry METRICS count, the 10-entry SCHOOL_METRICS count, and the label and format helpers; no test renders a Streamlit page or calls a chart function.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_combined.py#L15-L60",
+          "version": "repo-lines-v1:sha256:542aeed1f09a695812112792c6674f44130d2d03626537540ea0e88a56e7b1f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NGMzNjZiYWEzNTQ0NjJkOTI4N2Q2Njc1Y2ZjY2U4Y2U5ZDVkNmRiMjI3ZGRkZjM2ODczNTFiM2Y1ZmM4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MGQ1YzA1MTQxMGUzYjhlY2IyZTYyYjg5MzQxNDViOWRhNTQxYmUxNzZmNDc5NGI2MzJhNzM1OWU1NzM1NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZmMxYmJlYjlmMWE1YzQyOWI4NjIxMGZmZGY4YWZjNTU4NzRhYjcyOWIwMWZhYzY5MjNjZTJhZmQ3ZDNhNzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:14:53.212Z"
+  }
+}
