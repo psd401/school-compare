@@ -1,14 +1,15 @@
 ---
-okf_version: "0.1"
+okf_version: "0.2"
 ---
 
 # Files
 
-- [WA School Compare wiki quickstart](quickstart.md) - Entry point to the OpenWiki for the WA School Compare Streamlit app - overview, page map, task-routing table with source entry points, tests and validation commands, and the backlog of undocumented areas.
+- [WA School Compare wiki quickstart](quickstart.md) - Entry point to the OpenWiki for the WA School Compare Streamlit app - what the app is, the wiki map, a task-routing table with source entry points, tests and validation commands, key facts, and the backlog of areas the wiki does not cover (src/data/).
 
 # Directories
 
 - [architecture](architecture/)
+- [concepts](concepts/)
 - [domain](domain/)
 - [operations](operations/)
 - [testing](testing/)

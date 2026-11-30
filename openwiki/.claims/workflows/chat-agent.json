@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b18c4d291bb6ea5b3df6b9cf657bed38294e7c2fffcf84fee670c3db011b6582",
+  "claims": [
+    {
+      "id": "claim_c70e75b572ba4ebfbb9850fca647de37",
+      "statement": "The Chat page refuses to run without a Google key: it checks Settings.has_google_key (GOOGLE_API_KEY being non-empty) before creating any agent, shows a fixed error and an info link, and returns early; it never displays or records key values.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L113-L115",
+          "version": "repo-lines-v1:sha256:ee9187bf85813cc57da7f5185ebc75904229acd6f6ff6fa979e54fb606bfdd52:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMDBjZjI3MDk2NGQ0NGExM2RmYWM4NzUyYjA5ZmNjNDM1YjBmMTliMzE2YWJjZjgxYTdhYTY0YmIxMjJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI4YTE0ZGUxNGE0NjFkNWM4NzQyZjdkMmFkOTRjYTdiODYwNzQ4NzlhODE4ZDU1MWRlZTllYmMyMWI4ZmViYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZlMTFkMmNiMDMzM2M3YzhhOWUzZTdjYjVkZjU3M2Q4YzA4ZGY0NmEwYmRhY2FhYjNmNzllYTJjYmU2MTY1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI4MGM2OTEyNTE0NDc3Y2FhOWEyYWFlNzA3MDUxMTJlOGQxMWFiOWQxNTg0NmQ1MjYyZDhjOTIzMjg1Mjg2MSJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L48-L59",
+          "version": "repo-lines-v1:sha256:4d60f4505f440254a2d1ff340c5dc73c3cacb5970553ec05ae0117092cedf2a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMDRlM2RhODg0YzZiOGVmOGMyZmMzN2E1ODI1MTZhY2IwMGMwNGI4M2ZkYmYxNGY0YzZiNDg3NDVhZTVhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYmIzYjg5NTQxMGZkMjY1NDc5MjczNGQwOGFkYTk0YTliN2E1NWFmNWU1OTkzMTE0ZTQ5NTVjYTdhN2ZhNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0ZWNmZmQ5ZWQxYTliNDhlNWUzZDBhZTIzYTY2MjYwZTE2MGVhZDI2M2M2YmM5NDRlYmYxODUwNGIxMzg0ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfc06b6a590c494c9b741a1b7edae9a6",
+      "statement": "The Chat page keeps one ChatAgent per Streamlit session in st.session_state.agent and a messages list; 'Clear Chat History' empties messages and reruns, but does not discard the cached agent.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L127-L129",
+          "version": "repo-lines-v1:sha256:040b60f3a1aef85433d9ccb485cd9bbb4d24e593d4cd402fae249d4c01120cca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0MTAxMWJkNWEzZjUzOGI5Nzg2NWJhMzU1YmM2NGE3M2RmMTlhMmQ0YzY5OGU2NTcxNzVlN2RmZTAyM2E3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFkMjE5ZWZiMDU4M2I4OTdjY2YwMTY3ZWVlYzJhYWMyYmNmODQwOTNjZTgwMTA5ZGU1OTYyNzhlNjYwOGVlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NlN2I0OGJlYWZjZmU2NWJjNGZiOWNlMTM5ZmIyMjlmNmIyYzYwZDBkNjI0OGEzNzEyZmVlYmFiMWNjOThiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM4MTAwYWYyN2YyYjg1N2Y0MmRiMzMzYTQxOGQ2MzcwYTA4MjQ1OGMzZGYxMzQ1NTM2YjU3NGMwNjc0MDA3OCJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L61-L66",
+          "version": "repo-lines-v1:sha256:faaec942e6b18bd1256e7e7ff43c64794939bd4c1aa8489bf69be4405d99393f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQwZWZkZTUzZWZjMzkyODMyNTQ5MGFjNzI0MjhjNTFiZTRlZTBjN2ZjMzk3NzlkOGRhMmNiM2M2NTcwMTEwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAwYTAzMzM4MWNmMWM5YzllNjQxY2RmODAzMGE1ZDVjOTFhNTUwMzc1ODMyN2I1YzhmZWYzOThmYTc2ZjYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhkMWFjNzMxMjU1MTRmMzkzM2UyNTk2NzVlN2NmZWJmMzQ2ZWIyMzNhMzk2YjNjODg0Y2VjMDM3MjU4MmQyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVkNjk2OWVmMjMwNjgyZDFkM2IxZTVhNjg4YTJiZjBhNmVmMWVkNjk4YzJkNjQzZjY3MjhjZmFlMjA2OGExOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95cf49996c6b41a19666f6e8ad2283c4",
+      "statement": "ChatAgent.__init__ creates the google-genai client with the configured API key and reads the model name, max output tokens and temperature from Settings once at construction; the defaults are gemini-3-flash-preview, 4096 tokens and temperature 0.3.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L80-L83",
+          "version": "repo-lines-v1:sha256:72f9d06c110a0c9cc4edb4c3c0812137bda227c4f4ce0e74c4ec8c07517fb68d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk0ZWNjYjNlOGZjYjMwYWZjY2EwZmU1YTliMDE1ZTQ2ZTBlYTMyMTU4YzcxNDNiOWY3ZTY2OGI0NDUxMTBiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIyZDYyMGVjZmZiOTI0NjU3ZTgxM2YyZDcxMjA2N2Q4NGEzOTMyMTFhYmIyOTlhYmRjOWE3YjM5NDMyOGIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5ZWQ4ZDM4MmM2ZTEwYWMxZjdiMDFjMjI3NTdmNWJhMTcwNjIxMGUzNjE0ZjNlMjQ1OWY1YWVjNzExMDM3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVkMTBkMTI1YjI2OWIyMmI5YTM5NjRmMjI2YWI1NjMxOGQ3NDQ3NDFjNWIxMTRjOTMwOGI1MDgwMjBkYjhhNSJ9"
+        },
+        {
+          "resource": "repo://src/chat/agent.py#L15-L25",
+          "version": "repo-lines-v1:sha256:73c77d60f8821378ddd491736872bef40b97160644538b26654a1bc52637e973:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNmI0YjliMWMzMzAxNDQ0MWZjMGU3OWUzMjQ1MTAyZDIzNDVkNjQ4MWVjMTVkOWYzM2M4NjM2MDVkOTAwOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMzgzOTJhNTg1Zjg1OGFmZjdmNzE5ZDdlYWJhZDdiNmYxNTYyMjIxMzFlNjg2YjkyYzY1OGIyOWJhMGY4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZjIwMDAxMThiMTJjYWNiM2QzYTlkZjVlNjJjNWY2NzMwMDQ2ZjRlNjY4Njg5ODAyYTJkZjY1ZmI0ODFiYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f444c8c68d744afb37a2a5f563d558c",
+      "statement": "Each user turn rebuilds the Gemini chat from scratch: the page passes its stored messages (excluding the current prompt) as history, and ChatAgent.chat creates a new chats session with that history, so the agent holds no conversation state between turns and the page's messages list is the only memory.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L100-L104",
+          "version": "repo-lines-v1:sha256:1f6f86a85b298bdbeef6cf6c4b0b61a940352316061c460a90ef906cb15e25d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4ZDk1NTg1ZTQwYWYwYjJlZjhkZThlYTE5NDIxNDYxOWRlMDYzYzVlZmQwZDI2NmVjM2U5MTk2MzI1YTBiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmMjM0MjQ3Yjc5OGE5MTdmMjgyYzlhZTg2NTYxZjExMDBiYmFhY2FhZDkzN2M5ZjJjZWY4ZTA3N2VjMDc3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYwMjdkODIxYzRiNTNkNDYyN2NmY2FhYTVhMjM4YTAyZjI2ZGM4YTgwN2NiM2JjZDAwN2ZmYzM1NzIzN2QzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzEyY2M1OTEyMzE2NzM3MjViMTFjZjFmMzlmZjZlZGQ3OWNmODQ0ZTViNWZlNTVmZjJlOTc1YzZhODY4MjhmYyJ9"
+        },
+        {
+          "resource": "repo://src/chat/agent.py#L55-L68",
+          "version": "repo-lines-v1:sha256:1875513de2518a01439160fd587dc29e0b335ce8f3e2e073e3422f09752d0332:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNmEwMTI0NDQ4ZmM5MmFhMDIzODZjZGI5ZDk4MzJiZjE1YTMzMWM0MDBmZmJkODliMzBhZGMxOTYxYTEzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNGNhY2ZiOTQyZTgzM2VkYWEzODM3YTczZWRhYmM5OWFiZWQ2ZjRhODdjYjljMzUyMzc5YTNkNDMxMmJjMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMWE3YTliYWQ1NTE3M2Y4NTQ1ODk0OWYyZDU1MmQyZWEyMzM5MjU2NTQxZTA5MmI1NTc0YzM1OGI5MjNlN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12071666999f4f02ae04c41b903d70a4",
+      "statement": "ChatAgent.chat maps history roles so that 'user' stays 'user' and every other role becomes 'model' before building the chat history.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/agent.py#L55-L61",
+          "version": "repo-lines-v1:sha256:fd0561b40524507356d01eb2223160a64d3694c172924eac7dc552cddc521151:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM2YTAxMjQ0NDhmYzkyYWEwMjM4NmNkYjlkOTgzMmJmMTVhMzMxYzQwMGZmYmQ4OWIzMGFkYzE5NjFhMTMxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU0Y2FjZmI5NDJlODMzZWRhYTM4MzdhNzNlZGFiYzk5YWJlZDZmNGE4N2NiOWMzNTIzNzlhM2Q0MzEyYmMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk4OTUxNzQ1OGFkN2NiYjE0YjcwZDQxZmUzYWE1Y2UwYWY5YzIzOTliODBiYmQwNTFlNTc0MjY5NTlmNjBlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_335547295483454bac8675ab4c2230e1",
+      "statement": "_build_page_context emits a [SESSION CONTEXT] block listing the entity names in st.session_state.selected_entities and the Explorer's type, id and year query params, or an empty string when neither is set; ChatAgent.chat appends it to SYSTEM_PROMPT for that turn only by building a new GenerateContentConfig.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L11-L32",
+          "version": "repo-lines-v1:sha256:5f6d206407d73116033d96824977a3a5dda0e821ae172b41d86f175e55f71822:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNzU3YjA4OGIwYTg4MmMwNGU4ZWVkNGRmZTIyNjcwNTViZDM2N2EwYjJiZDcyM2I3YWM2ZWI2YWI5NGZjNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYTM1OGI3ZTM5NTA2M2I0NjM0OGFhODQ5MDE0ZDk1MDMzZjNmZmFhYWYwM2ViNTRkMmM4MTQ3YTNhMTVhMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1Yzc5ZmUxYjZmMGExZjE0YmFhMGZiMWM5Yjk4YjJjOWY4MzkwNDQ4ZTFkYzJiNDBjZmJkMGNjMGVjZmQ2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMmU1YmM5ZjVlNTEzNjFkNzZkNWE5Zjc4Y2VjM2NkMmIyY2E1N2VlZWE4NjBmMmFmMTYwMDU4ZDRlMGEyNmQifQ"
+        },
+        {
+          "resource": "repo://src/chat/agent.py#L44-L53",
+          "version": "repo-lines-v1:sha256:37f7d485624dc8c96c4f46a064bc6259331e778aac77792811350ddabf44d1dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1Y2I4ZDhhMjAyNTdkMWNhNGJjNGVjNzg2ZTYwYzQ3N2ZiMTNlOTQ2NDFjMjAyNjc2MWQ2YjAxMmZlNmM0YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNzcyMGI1ODA0OTNiNjJjYzUwNjkyMzQyMzEwYTAyZTc1NjE4ODliMGJkYWE3ZmMyZjY1ZjY3NTc3YmY4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNjY0ZWY4MmEyNGRmZDE0ZDZiNGYzYWFmNGFhZjNkZmIzMTIyYjg2NWZiM2VmMWRlNmI3YmM1ZjY2Y2UyYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMWQzNDMzYzljNjk4NDllMzQ2ZDdjMTY4YmU3NzQyYWM3NGNiODVhNWY3ZDBjMGY0ZTdiMzA5ZTExNjY0Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3450170b11a14881b169350535a8949a",
+      "statement": "The tool loop executes only response.function_calls[0] per model response; other function calls in the same response are neither executed nor answered, and the loop has no iteration cap.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/agent.py#L74-L79",
+          "version": "repo-lines-v1:sha256:ab096e46f668a32fe71ef47c55f4c64480e17cd8e39c3808e341a4105a1c4e88:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNlMGRiM2I4NzZjZjk4MDQzYTI0N2U1MWUwYjlhZjdkMmVlMzNlOGZhNGJhYTBjYzc2M2ZlY2ExZmRjMWNlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwYmNiOGM5NjY1ZTEzNzM4ZWYxYjEzYWEyNGNiNzBkNjRkNDJmM2QyNjE5MzJmYjEwN2E2OGI4OTk5NDJkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE1OGQ1Njk3OGE5NTY2MjI3ZTZiMGU1YzIxNjc1NTRhMTJmNmE3MzcxMTNlOTg3Y2Y4YmNkMWU1NTljYjE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3OTQ2NDFkMDRmNDIwYTY4NzgyOTc3MmFhOTFiOWQ4ZWM5MjIyOTU2OGEwZDQzNzE2ODg5NmM2NDU0NTYyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13f32adb141a46dc98b22c5d413f793f",
+      "statement": "Before each tool execution ChatAgent.chat yields the '*Fetching data...*' marker, and the page appends every yielded chunk to the stored assistant message, so the marker persists in the saved history.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L109-L113",
+          "version": "repo-lines-v1:sha256:d51ae5333e8b83babe75c774525e27b40a76dc06b2920ca0b051b1b17eea4611:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2MDRhNmNkMmVmY2Y3M2VkOWRmNDY4YzM4YTkxYjc1N2Q4ZTY2MTA1NzBmZWQwY2Q2MDkwYjgwODU2YmZkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4NjU4ZTdiOWQ4YzYxMTIzMGZmMjdiOGI1ZWQwZjMwMjE0ZTc3ZDVjZTc3YTgyNDU3ZWFmOTRlOWU2YmE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjljMmEyODExMjA4MTZkY2NhYmY4MTU5MjBiM2FkZGFjOTVkZmU0N2I0ODgwY2Q3YzA1MDQ5M2Y1ZjY2NmQ1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRkYzI4ODQ1NWMzYTk2Zjg3ZDE3YmZiN2NkOTc5ZDRkNzAwZjY4OTgxZDY4NjJhM2IwOGY4ZWY4NzY0MTVkNSJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L120-L121",
+          "version": "repo-lines-v1:sha256:23bcb223abb877d7dc5c8d57765579eee3df2e73c5828cf3079d3b3460c1cd43:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ3YTljNGNkMDBmYWI0MDcyZjYzYzEzYjk0MTBjMjdmN2U0MWE3YmQ0ZWFjMTcxYjI1OTEyNDcxMDg2OWU5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhiNzliNjIwZGVhMTI2NzQ5MWNlNTA5NDg4NGRiMmI2ZjE3NDg2YWQxNDgwMjEwYjhhZTQ2OTU2NTU1NGVlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY2NmIyYTFlZDJiZjY4ODIwMGFiMjRjZGYzZWJmODI4ZTZkMzhkNzdjZmMzMmFjMzU1MzE4NjJiNzgyMjYzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM2YmMyZTcwY2QzMWRhYjQ2MDI1N2JiNWVkMGFmNGUzM2U5OTExNzI2NjEwNjYzZTAwYzZjOWYyMzVlYzM1MyJ9"
+        },
+        {
+          "resource": "repo://src/chat/agent.py#L81-L81",
+          "version": "repo-lines-v1:sha256:10c6f3d064d3a4bb42ec8e3a8c1ac4b12e139a27182b5e6e55a03b21bf4cf76d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBjNmYzZDA2NGQzYTRiYjQyZWM4ZTNhOGMxYWM0YjEyZTEzOWEyNzE4MmI1ZTZlNTVhMDNiMjFiZjRjZjc2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBjNmYzZDA2NGQzYTRiYjQyZWM4ZTNhOGMxYWM0YjEyZTEzOWEyNzE4MmI1ZTZlNTVhMDNiMjFiZjRjZjc2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE2YTY3M2U3MTMwYWYxOTU5N2E5NTZjYmJjMGVhYzc5MzE1ODU0MjYyZjdmZjEzMWQ1ZjQ4YjI2YzJlZjcwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBhNGI0ZDIyOGFkMjc4Y2JlYmVhYjMzYWVmMzk1NmNiZjJjMTE4OTBmNWMzMTU0MzY0ZTRlMzA5M2ViYjY4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_101ab87e6d6e459aa7abda9e22395298",
+      "statement": "Each tool result is returned to Gemini as a function response part containing {'result': <markdown string>} sent through the same chat session, and the loop ends when a response has no function calls, yielding response.text only if it is non-empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/agent.py#L86-L96",
+          "version": "repo-lines-v1:sha256:e6ba7606f629ad7b9f1cf6c4893327497e16d2d3a1c9214ec421d514a0f5a3f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmN2YwZTVjOTQ4ZjgyNWZhYTczNmMyYzIzOTZhODVlNjFiOWE3MGMyOTczMDgyY2JjMjE5NGJjNDIzZGM1YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYmQ1OWJhZjEwOThhZTk2ZmQ3ODY0ZjM2ZTg4MjJjNTExMWFlMGZkNzBmNmFiODI2MzZmZWUyZTg1ZjRhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NTM2ZWZiMTNjNjVhNWExNjgzZGFlMzQ2Y2RlMGI5MDRhNjZhZTVjYzA0ZGUzZDQ4ZWQ3ODBhOGVjOWVjYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzOWU5MjljY2UzNWM1YTc0MzEyMTg1ZWZmMTNlMTllNDgxYTcxZDQyYzUzZDAwYjliODJmOTExYWJkNzNmOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2630d229889e479086ee2371b695b821",
+      "statement": "ChatAgent.get_response is a non-streaming wrapper that joins chat() output into one string; the Chat page does not call it and iterates chat() directly.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L109-L109",
+          "version": "repo-lines-v1:sha256:d9604a6cd2efcf73ed9df468c38a91b757d8e6610570fed0cd6090b80856bfdc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2MDRhNmNkMmVmY2Y3M2VkOWRmNDY4YzM4YTkxYjc1N2Q4ZTY2MTA1NzBmZWQwY2Q2MDkwYjgwODU2YmZkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2MDRhNmNkMmVmY2Y3M2VkOWRmNDY4YzM4YTkxYjc1N2Q4ZTY2MTA1NzBmZWQwY2Q2MDkwYjgwODU2YmZkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjljMmEyODExMjA4MTZkY2NhYmY4MTU5MjBiM2FkZGFjOTVkZmU0N2I0ODgwY2Q3YzA1MDQ5M2Y1ZjY2NmQ1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMzMGNmN2FkNTUyZTFhNTE1YzlhYzE2ZjM5NDUxMTliZTdhY2JiMDdiZDYyN2VmNmMyZDA5MGQwYjVmMDk3MCJ9"
+        },
+        {
+          "resource": "repo://src/chat/agent.py#L98-L115",
+          "version": "repo-lines-v1:sha256:b74ed825519c4d8fdc3b2f1c6ea50850180a0f23c0e6e58294bab0a25027ade6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyY2VmNGYyYjk5YzYyZTYxNTI4N2NkNDU5ZWI0NzRlYTYwYTY5Y2MwOTQwMjE4MTFkYjlhZGRjZTU3NjNkOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZjM3MTYzMWUxZGYxNGU2YzAxNzU3NGU0ZWU5YzI3YjJmMjk0YzI2NDljMzRiNzdkMzkyMzZhMGZlYjUyNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMDYyNDAwNzVmNWMxYWFhN2ZhYzJlOTQyZmRlNDBiNWFhMGNhMjM4NDI3NDYzNjk4MWYyMTJiZGQ1Mzc2MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65552b493d2044d7b5ca16be4d3bf8a6",
+      "statement": "TOOL_SCHEMAS defines exactly eight tools (search_schools, search_districts, get_assessment_data, get_demographics, get_graduation_data, get_staffing_data, get_spending_data, analyze_correlation), and GEMINI_TOOLS is built once at import from TOOL_SCHEMAS by mapping each input_schema to parameters_json_schema.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L10-L244",
+          "version": "repo-lines-v1:sha256:d5e3558d7a7a0dd5bbc53a045ff0cbdd1d2038541e6cad267f1b843132c175e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMmVjOTcwNWU3NjNlZmJlZDE0N2I3NmVhZjRlNjQ3NzgxNjZjZDAwYWQ2ODU0NWUxOTA0NTM3MmMxMTc5ZDJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmOTQxNmUwOWY3OGJhMzE2YzAzMjU2ODIxM2I4NTVlZTc1NmU0MTU2NWQ5MThmMDk1MTljODFmZDYyMGY0MDYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyOGQzZWFhOTIxMDNlMTljZTY0N2VhYTJhOTZkMWEzNzhhN2QwNTZjNThkYzhkMjAxMzE4NGE4MTM5OWZkZWNkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjMDdhM2Q3MGMyZDdmNWZkYjVmYzcwYTRiYTdlNGRiYmFiZGQ2MDEzZDA5MWE3YWY5Yjc3ODY5OWIzOTU0MDc0In0"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L525-L537",
+          "version": "repo-lines-v1:sha256:ebdb1a3edf35a8dcfccbcea4156dc7f1a42af5626f3c2ffc3299b051e0722ed4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNmVkY2Y1MTliZGNkMjNkOTY0ZjcwN2QwMzYwZTk0N2Q0N2YyY2RlNWIyZWQzMGI0MWE5Y2E3NjQ1MDI1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NTk1ZGUyZDA2OTQzNmY1MDE4OWE5NDY1MGYzZjI4NTM3YjVhYzU1NTg0MTQ1ODg1ZGE1MGZlNWVhMmQ4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd0a833c5a5f4ce1b5eb22c4a7260a74",
+      "statement": "execute_tool dispatches by an if/elif chain on tool_name with a branch for each of the eight TOOL_SCHEMAS names; an unrecognized name returns the string 'Unknown tool: <name>' instead of raising, so the model receives it as a tool result.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L247-L518",
+          "version": "repo-lines-v1:sha256:d8aa229b8fa06d42fd2ec2f5b19b6c33187a961c13c087cde370a6c738ea1cc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNzNhYzI4YWU4NzViZTljMzhmZThmYjM1M2ZiNmU4YTRmOWI1NTcyY2I5N2M5MDM4NWNiZmVkOTQyYzQxMjMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3ZjYzYWU2OWFhYzMzNDQyZjBkMmI5YzFhNjY3ZjI0YTdmZTVmYzliMDNhNzAxNzA2NzE1NGMxZDFlNTRjYzJjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkM2QxNzFkZTc1NDMxYTAyMWEwZDk0ZmE3NmZhYmYwZDcxMzljODk4YzFhMGI0NGI0M2NhNjA5MDNmYTFiODQ1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzMWZjNTM0Y2JhZjFiNzIyZmYxMGNiMDJmZThhMWQ2YjRhOWMxYTBjZTU4YzAwZDk0NDI3YjhhMmE1YTY5YjVhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8004e6c01194d22904bf3a5789bab68",
+      "statement": "execute_tool calls get_client() on every invocation and has no try/except, so exceptions from missing required arguments or client calls propagate out of ChatAgent.chat and are caught and displayed by the Chat page's generic error handler.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L107-L118",
+          "version": "repo-lines-v1:sha256:ea9f55f34b7a94a7f66e4f85a741299202b54bb2de9e257f25828930e15270c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NjM4OGU2ZjgxZGU1OTA0NDJiOTE0NDQzMmZlOWJiODU5ZTYxOGUxOWYxNjU1OTRkYTU4ZTBkNTJmYmI0MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZjJiNDMxZWU0ZjA5NzMwZGZiYjdkZDE2NTQ4ZjcyNDI4N2JjZGMyMDYzNTY4NmM5NDE0OTcyYzhhNDg0Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkOThjMTBjYTUyZjgxNThkZjhlYjU0N2JiYjRmNmRhOTU5ZTMwNzU2NzA4YjA4Mjg2NmZkYjJmMDY1MjFhOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYTQ1MWU3OTM2MTAyN2I2MjFlNzNlNGEwNGI0MTRmNzNlYzA3ZTNmNDU4ZDdmNGI1MzhmMzc1Mjk2NzNhOWMifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L247-L249",
+          "version": "repo-lines-v1:sha256:f27bd6cd30dd8016a5a3479dddfd7f8c6a069c5c9772692befb3dae091920548:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjczYWMyOGFlODc1YmU5YzM4ZmU4ZmIzNTNmYjZlOGE0ZjliNTU3MmNiOTdjOTAzODVjYmZlZDk0MmM0MTIzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk5MmU4NzAyODk3OWY3YjY0MzhiMTE2YjUxZmY5YjQ4MWVhMzNkMDZjMmQxMzViYWVlZjU1ZjliMjVjOWE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkMTcxZGU3NTQzMWEwMjFhMGQ5NGZhNzZmYWJmMGQ3MTM5Yzg5OGMxYTBiNDRiNDNjYTYwOTAzZmExYjg0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdiNjIwNjgwMjNjZWFlNzk0OWE2NzIyOWNlYTExZDVjMWQ1OTZlYmM0MWYwMzAwMGUwNmM5YTY4MzdhYmQwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95ac06aabf2644d7a608916b182cbb97",
+      "statement": "AVAILABLE_TOOLS is an alias of TOOL_SCHEMAS, and src/chat/__init__.py re-exports ChatAgent and AVAILABLE_TOOLS; the Chat page imports ChatAgent from src.chat.agent directly.",
+      "evidence": [
+        {
+          "resource": "repo://pages/3_chat.py#L8-L8",
+          "version": "repo-lines-v1:sha256:7bb81aba415ecf41333d5ddd7c0709d6d8abe8db54ab76507ee7cfa055ae018b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JiODFhYmE0MTVlY2Y0MTMzM2Q1ZGRkN2MwNzA5ZDZkOGFiZThkYjU0YWI3NjUwN2VlN2NmYTA1NWFlMDE4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JiODFhYmE0MTVlY2Y0MTMzM2Q1ZGRkN2MwNzA5ZDZkOGFiZThkYjU0YWI3NjUwN2VlN2NmYTA1NWFlMDE4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJhZDMwMGYyNGMyOTM4ODNjMmI0MjRhZjcwNTdhMDFkYTdhNDUyMzZiNjEyOGY3NmE4YjdkYTliNWU4OWZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNlOGM4MmJmN2FhNTFhNGY5OTU2MTkwMmJlMzNmNzFkZDgxZTRmYjQ2Mzc4NWYzMTUyMzQ0NzlkMjUxMGJmNSJ9"
+        },
+        {
+          "resource": "repo://src/chat/__init__.py#L1-L4",
+          "version": "repo-lines-v1:sha256:a1e8f368a0bf39a01f2f6bd5605a32709b2fd25b2ff8487bdf68c2257d87ccca:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwMGVjZjk2NmFiNTVjMmNiNDU4MmFiMTU0OGUxMmJhMzY2OWIyZDgyMmM1NTQzNjBmZjQ1Y2Q1NDljMGE3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU5OTA1YWQ3YmYxNzEzOTY2MTc2MDA5OGJmZmE2ZWUzNGI1ZGE4MGE5ZjdlYjllNjM1Y2MwOWMxNjQ1MzIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L521-L522",
+          "version": "repo-lines-v1:sha256:60026d721968b7f876769373d4c6a7d3e683b6651afaf90c923ce4c95f42b4ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE1OTUwYjhhMDM5MjE1MDkwZjVmNzdmMDU4OTIyMWM2MTYxODk4NzBhZTJlNTQwZGUxMDdjMGVjMWY4YzU0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFhMzk5OGRjYmNlYjUyNmQyMjM0MmZhZWIyY2M2YzJiNjZkZTQ4ZmVlMDY3OTJhOWYwMThlOTU2YTVhOGU2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODMwZTE0MGYyMTI2YWQ0MTk1M2U4OTM4OWI3NTNjZDVjYmY1NGRmODk0Y2UxMGJkMmM2NGEwNWNmYWY5MTZmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI0N2Q4NjVlYWU2NzU5NzMyYjQwNjZjZGMwNWY5MTk5NGRkN2M5MWU1Zjc0YmVhNzVhOGJmZjk0NjU3NzIwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddcd90c2d86d40df81c9913b8e049b8d",
+      "statement": "get_spending_data accepts only a district_code (no school identifier), and the system prompt tells the model that spending data exists only at the district level, with years 2014-15 through 2024-25.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/prompts.py#L14-L18",
+          "version": "repo-lines-v1:sha256:be9dca7d35f2123495dbd17616c0f5f6039e6b8e8a142743c3049bc5a5c5d899:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA5ODFjYTYwYTJmYjg3YWEzNWE2NGJhZWQwMmI4NWI1MjU1YTNkZGJlNGI3OTdmYWNjNjc0YzIxNWNlODhiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlhOTMzNDIyZGVkNTY5YjU1N2M4NDVlZGI2MzJhY2I5Y2IwM2U4Mjg2MDZhNWY1YWY0Y2M0NDVjYmU4ZThlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRhMTk1MDFjYjljZDA2YzdkYzc5M2FkYWQxMjA1ZDlhN2Y1NzVjYjE0Mzg4MmJjMTU2MjNmNWVjMjk1Y2Q0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTkxZDMxNzZmNjJmZDFlZWI3MWNjYzU2YTQ2NTVlMWM3MWQxNGMyNDhiZmEzOWJjNDA4ZjViMGM4Mjk5MTBiNyJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L152-L178",
+          "version": "repo-lines-v1:sha256:4103626815892fe16cefc74cbbfbd4c5fd696aa91c3710a3ae672ae8070252c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDljMDdhMGQ1ZmViMGQwNDk1ZDE2OGQzYmIzNzUwN2I3ZmE1ZjdlOWRmZjlkMzg2YzVmMzQ0MTc4ZThlOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjdhOTc1MDI4YjBmZTBlNmI3NDZmNzRhNDViNDExMDBiNTVhMzViYWRmYTFhZDJhMDMxZjAxNDYwOTI2MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZjcwNTU2NjM1YzU3MDZiMjM1NWJiZGUxNDUzNjU1YTViNGIwYjFlNGY0YWVkNGQ3NDM2MjczYWQyZDhmMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3cc3d8724cef40c9a6d5808562b1ecd6",
+      "statement": "get_assessment_data defaults to school year 2023-24, All Students and All Grades, omits the subject filter when none is given, and normalizes display grade labels such as '3rd Grade' to zero-padded codes via Settings.grade_code before querying.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L100-L107",
+          "version": "repo-lines-v1:sha256:e01b66eeee25786b2a10c98ba5f22d4f8a66bb9d43415ace23e0ccb69bf66bbc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzllYjU1NDNjNWE4YmFkMmJjMTE1M2NlNjliNDEwZGMyZTcyMzljYWM0NTRhY2NlZWVhOTQ3OWQyNWNlNDZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUwZGE5OTQ1MWFjZTEyMmEyOWExMTcyZTk5Y2JhMTU4NjhmNWM0ZmViNWRiNzgyNDY1OWIxYzE0ZDkxOTRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzAzNmEzYmM3Njg2YWNlZjU3MmI0ZjE1ZTZkNmFmZDNkOGE0YTJiMDVjNWMyZTJhY2ZjNWFmZGNjN2ZlNjI3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ5YzJkYjk5N2QyZWFjMDg0NWNmYjZjMzZmZGRlZjkwZDY4NWI4NTE4OGE5NTdiYzBmYTA4ZTBlZGQ0N2EwZiJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L273-L290",
+          "version": "repo-lines-v1:sha256:9d4490da657a759242e0963b67cb7e15072efb692b35a0a67d33c2b4adaeec74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTg5MzNmYTc0M2ZhYzIxNTg3Y2Y0YTA2OTBkMzYxN2RjODZlODk5YmM3Yjk0MDQ1YWE3NzlhYWQzZGJlM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0NGQwY2Q3ZjUwZTliMjg2Y2YwMzI1NjQxOTg2M2Q1Mzg4NTRiNzA5NGFkNzU3YTRjNDVmYmM1N2IyMWIzY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhOGMwMGYxMGNjMzUyYTlhN2FiYTc4MzkyM2VjMDM3Y2FhY2U5ODgzZjRhMjA1NjE3YTRmODRhODQ2NWU3NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4e0df95044740ada14a21b9a143a1c0",
+      "statement": "Suppressed assessment and graduation rows are marked '(suppressed*)' in tool output, with a footnote that data is suppressed to protect student privacy (n<10).",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L295-L311",
+          "version": "repo-lines-v1:sha256:5a2591d8d883f52078a24ce066fa114ec36bbca9e7f2a3d37ba9891f1d64f9eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNDlmOWRlZGIxMjcyMzE2ODk4MzRkZjViODY1OTVmZmI2MzE2MTcxMWFmZDM4OGVlY2VmZWMxNzcwNTA3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzdlNzg0YmRlODU5Y2Y1NzZkOTIzYWEyODAyZjllYTc4OTg5YzUyNTc0YTdkYWI3MzQyOTg5MTU1MzkwNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZTVkOWQwZWQ5ZGRlM2M3NTM5Zjg5YzFjYWYwNDJlYzJlOTZkYWFkOWNkN2ZiNjBmYWFkZTNiZmRkMDgxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L367-L375",
+          "version": "repo-lines-v1:sha256:b7f781a170555c43630f4ff420161b6cace7028fd7caf7c80c31a2184228b1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdlNGQ4NDQ4NmQxNWI0ZWYzNmZhZjZmNjQ1ZWE1ZjZjYjM5ZjZiOWUzNjE5NThkYThlZDg5Nzc0MWQwMDA0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjN2U3ODRiZGU4NTljZjU3NmQ5MjNhYTI4MDJmOWVhNzg5ODljNTI1NzRhN2RhYjczNDI5ODkxNTUzOTA1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzN2ViOTI4YjI0YTE1NWFhNzY4NDVmMzgwNDAxMGE5NWIzYmIxYjQ4NTZjZGQ4MDg1ZjM2YWNkYTg3NTBkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwZDE4MjU5ZGZlZGQwOGMzYjViOThhZDJmOTQ3NGEzMzEwOGU3OTIxMTc3N2RkNTkyYWI4YTBiODNjZDAzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_453783b36b734203ba841fb00e5bf0f7",
+      "statement": "get_graduation_data reports only rows whose student group is 'All Students', get_staffing_data reports only the first result row, and get_demographics reports Race/Ethnicity rows plus three program groups (Students with Disabilities, English Language Learners, Low-Income).",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L329-L349",
+          "version": "repo-lines-v1:sha256:8007cd0a9cbcf7f40406d6a01be8ae77d89d7d37fe5c04e51864a07f6208bc37:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMjg0YTM2NDRhNGU2MWM1OWRhMDkyNDYxMmI4ZTc5YTIyYTdmOWU4ZWQ4MzBkZjA4YzYyZDA2ZjRkNDMzMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZTMzMWIzYTg2YWY5ZmUzZWE2NTI3MDBjMjk1M2JlMzI5MmE1MDU1MGJjZmU3ZmQxZDRiMGM0YmQxZWEyNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiODRkMGVhZjY0NzgzN2NkMWVkODEwMmZkZDlkYTM1OGVjYWM2MmQxMWEwNjM3NTQzMjhkYjEyOWI1M2U4Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L368-L370",
+          "version": "repo-lines-v1:sha256:e0951088e81c4fcd26f1bd85608135cece8ed9bdbff4ccb1e3e98d3ac7607f2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVhYTJkMzU0YzAyZTNiNjMyYzBlNTQ4YTczN2Q2YzliN2VhZDFhZjgxZjdjYjY4ZDNhMmVhZjI1ZDkxNzQ1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ViNGZlZjFkOTlkYWU5NmUxZDk2YzRiZmZiYzk2ZDgyM2QwNTg2YTM4MzQzM2E0ZDZhODM1NGFlOTlmNjdlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgzMTgzM2YzNDU1NzY3MzdhZWE3NWI0Yjg4MjcyNTI4NDNjMzdmM2Q0ZDI1NDI1Y2FiMzg5YWRmY2JjY2ZjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE5Y2EyMDhmZjdhNmYxZWE2OWRkYTE0ZWU5NjI3YTU2OGQ2MGRhOWNlNjhjNjhkOWQyNTEwNmExMzc1Zjc1MyJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L393-L400",
+          "version": "repo-lines-v1:sha256:4381fb2838f958ecdff3346d2f4ee77f4e9ec84d7a788d6b77627a44156ee7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY3YTFmMGY1ZTUxZWEyYjE3YjYxMDA0YjM2OTE1YTE3Y2VmMDU2YmQ1NDI1Y2JjN2YyZjM0NzVlNzg4NzE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZTdiYjZhZDM2YzYxOWFiMWYyYjNjMmI0MzU1YzYxZTViNTU3NzJjODJlNjRlNWJlZGZmZGQ0OWM0MzczMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdhM2QyMmEzMDUxNDQ1MzEwNzY1YmQ0ODkxZDQyYzYyMzY0ZTdlMjkyMmRjNWM0NjRiYjZmMjA4ZjFmZGNhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjJiYzhkYzk3NGVlYTI4NDE1MGE1YmE4MTVlNzdjNDc2MTk2ZGE5NzJmYmExY2EwMjU1ZTBiM2E0NWE2ZjQ5OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5ae47302951492cb87586b83b9e2c02",
+      "statement": "analyze_correlation requires at least three districts that have both selected metrics, computes Pearson r with numpy corrcoef and R-squared from a first-degree polyfit, labels strength in fixed bands, and lists the top five districts by the y metric.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L450-L498",
+          "version": "repo-lines-v1:sha256:56cc0b3d5d334a3b159cccf469dc84c2b020131added4dc408bc062951aa2914:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNTY2NTQ2NzNjYmU1ODcxNzg1ZDEzZTIwMWNhNWM1ZmExNjEwZThjMjcwZWJhY2FkMjQ2MjUxZmM5MmYwZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NWQyN2NhYWFhMjU2YTBjZTI1NTNhM2UyZTQ3NTI3YTJhNmFkODlhYjgyZGNkOTVjNTcyOGZmNTE3ZTQ5YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZTM0OThmZDJjYjVlNzQyMGUyNjgwNTIzZTcwYmE2NDZkMjA0ZGMxOTY1MmU0N2M5MGJkODlhMTM0ODZiMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NWRlZWE4MzQ4ODAzMzAzZDI5MGRhNDZhYTAzMzEwZTJkZmVhOWY0MmNjZjRiMDYyZWZhNGExNDk1ZWVkMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c5f83ec181a429b8f09b4a9216f7953",
+      "statement": "analyze_correlation imports src.data.combined and numpy lazily inside its branch, and its x_metric and y_metric enums each list the same 19 metric keys that must be kept aligned with the data layer's metric registry (the data layer is not inspected on this page).",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L181-L243",
+          "version": "repo-lines-v1:sha256:c6b9adbf0a53da0e505e799eebb0bce03f742ac884a248884b7215b232b6160f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YmJmYTFlMGRjYTBkZjYzYjM2OTY0YjMxNzNiMTUxOGU3MDBlZjM2M2MzOWVmYTBjNTRlOTMyMjY3MDY4NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjdhOTc1MDI4YjBmZTBlNmI3NDZmNzRhNDViNDExMDBiNTVhMzViYWRmYTFhZDJhMDMxZjAxNDYwOTI2MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L438-L440",
+          "version": "repo-lines-v1:sha256:07e8bc046fb67c8a14498ad1da1b27f654b2459ebbc90da4cd7424c0212fa1fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdiYzlkNTkwZDM1YzA2NzljNTkxYjcxYmJhMWIwNmVhMDZhNGVhMmRlYzU3NjFmNTA5ZTJhZTZjNmQ1NmYxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA1YTlhZDU4ZTNlMDNiZTYyYjg5YmYxNjU4NGQzZDQ5OTM0NWEwMzdmNzUyNDM4ZGZjYmFiMGI0OTFmZjBiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNlOTJmYzNhNzRhNDExZTU1ZjMxNmM5M2RlMDNmZDQ1ZmFjNjc1YWE3NGI0Njk5ODgzZDMxZjgzMGRkNWRhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRkZGE2M2U5N2FkYzE0MjdiNzU4ZjAxMTA4N2U1YzIxZDBkY2ZjOGRjMTk1YjJlOTE5ZDkwMTI2YzBjZmQ0MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a046347f364b359dbc97640fa039fb",
+      "statement": "SYSTEM_PROMPT lists seven capabilities, states that spending data is district-level only with years 2014-15 through 2024-25, requires searching for a named school or district first, asks the model to note suppressed (*) data and state the school year, and ends with a list of things it cannot do.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/prompts.py#L3-L40",
+          "version": "repo-lines-v1:sha256:4bc5611d8b5ad07d9843a0f798774c187df0721460f43fa22e0721039729d180:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMGYzYjg2N2ZhMzJiYjJmNDc5NTg5Y2E2YzUxNDBkMTIzZDg5MDE5OGM1NjFkNzE0ZTRlMTg3YmUyMTc3MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNDhhOGM2OTc2M2QwMGQyNmJmYTYyZjg1ZGMyNGU0YzRhZDM2Yzc0NzNkMjEzODVhZDBiMmU4YWIxYTk3ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNTBjNjA3Mjk4YTg1OTc2ZjZiNmFmNzhlZDQyZThjMzUxNzFlNWFlNjk4MWFiODNlNmJkMzM1MDI2ZmJjYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZmM5ZGFjNmUyNWI5NzNhNzVjM2YwZGY1MTRjYmUyZDIwZjdlMzU0ZmIxMDQwMDVmOTk2ZGIwOTAxYzBmMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1eb9080096104c1ab01da3a593b8b233",
+      "statement": "TOOL_DESCRIPTIONS in src/chat/prompts.py is not imported or read by the agent or the tools; the model sees only the descriptions in TOOL_SCHEMAS, so edits to TOOL_DESCRIPTIONS have no runtime effect.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/agent.py#L8-L9",
+          "version": "repo-lines-v1:sha256:b446453f58e3c9671aa8d42084b0dc2efa4a5e493fd4b8e4cb432fa13c9e2f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgxODlkM2FmNWM3MGViYWY5ZDM1NGRlMjEyM2QxYTY4NjFlY2I3NTk1ODBjNzJmNDY3YzkxM2I4NGRhZTIxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE1ZmM1YTA2MTc4MTZhZTRlZDgyMmM5Y2EyNGI5NTY2ZjFiOWU3OGZlZmM0ZTlkODMxYmJhYzg2MTIxZGI5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYxNDU2NGI3YmQyMmQwMzhiOWY4MmEzMjdjYmMwMmE2NDllZmQ1NjY0MTU3NTExYTRjMTRmY2I4YTYwZWI4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI4ZmVmYjU4MTQ3N2Y1MTE3ZWE3MTBmZmUyMDMxNmNmY2U0MzcxYmM2ZDk0OWM4ZDJiMjk0Y2ExODk4NDdhNiJ9"
+        },
+        {
+          "resource": "repo://src/chat/prompts.py#L43-L52",
+          "version": "repo-lines-v1:sha256:16ebc856b46830ebc99ed3cebc27b49cf7f39473b2730e2969895fc53ee75a2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MzE2OTJmMGY5ODY2YTk1ZWY1NGYyNmIzZWEyZTdjNDhiOTI2Y2Q2MDc1NDFkMWEyOTRjNjQ4MzEyZTNiMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNTZhODg1ZTI4MGViYjk5ZmQ3ZWJmYWI2MzRiY2M1YTVmMjU4Zjc4OWFjZTU3ZGE3YmQ2M2JmYmU2NDBmZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L9-L10",
+          "version": "repo-lines-v1:sha256:09b4f19aef1c3fc3ff5dd1f333777e97ebea84e4fd5e89376fbab2fa12fca5a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVjOTMwOWFmM2IzMTAzZWVmYWQxNDE0OTdiMTBiYjIwYmZmMTA2NGE2OWVlNTExODkzZjNkZWFkNTJmOTU4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJlYzk3MDVlNzYzZWZiZWQxNDdiNzZlYWY0ZTY0Nzc4MTY2Y2QwMGFkNjg1NDVlMTkwNDUzNzJjMTE3OWQyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y2YzQyZjU1NmY3M2JiNjc4MjVkNTRjYzJlODAxYmJkNGNlMmNhMzFiZWFmZTZjYTA3Mzg3ZGU1NGY1YTVmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFkNjJjNjFkYTBhZWExNWYyMGE3Y2MxOGIxYTg0YWYyMWEyMzA1YzEwMDA3MWQxZWQ1NWIxNWY4YTQ0NDZjNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd4eaa8754ca44f3bdc243e30ab3d38a",
+      "statement": "Adding a tool requires editing TOOL_SCHEMAS and the execute_tool branch together, because GEMINI_TOOLS and AVAILABLE_TOOLS are derived from TOOL_SCHEMAS at import and there is no separate registration step.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L522-L537",
+          "version": "repo-lines-v1:sha256:f0e1a94da1634142368549b2d1606a430a0d16febc46bb4abf250de57a4aedb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYTM5OThkY2JjZWI1MjZkMjIzNDJmYWViMmNjNmMyYjY2ZGU0OGZlZTA2NzkyYTlmMDE4ZTk1NmE1YThlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZmM1MzRjYmFmMWI3MjJmZjEwY2IwMmZlOGExZDZiNGE5YzFhMGNlNThjMDBkOTQ0MjdiOGEyYTVhNjliNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_261ca7ad0e0c44ddbbe0b2b65bcec42c",
+      "statement": "tests/test_tools.py covers tool schema shape, the expected count of 8 and the tool names, Gemini conversion with enums preserved, mocked-client formatting for each tool except analyze_correlation, and the unknown-tool string; no test exercises ChatAgent.chat or the Chat page.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_tools.py#L18-L42",
+          "version": "repo-lines-v1:sha256:2a60af9b99c824229b2265054b271f462053976e630bb81757ecdc63dce2d98e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzNlNTI4MjVlOTBiNDQ5ZDQyMjA1NTE2Yjk3ZWFiZjk3N2IzYWJhMjgwY2ViODc3YzdkNTllMGJjMGVjOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyODlmZTAyZmRlNWYzZWQzNmJlOTU2ZjhjNmNiNTYzODI3ZWEwMGRkNjFmYTgxNmFmODZlMzU4OTgwNmVkNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjM2MyYzY2ZTAzZDRjMzMwZmRhNWJlNDdiMDFkYTczNmQ3NTNjMmVhOTYyODEwZmY1NGQ2OTk3YjUwNzNjMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzYjEzNGQ3ZTIyNTQ1NDE5MjFmN2VhYzdmMmUzM2M3YmYzNzg5ZDEzOGQyZjQwNGI3MmE1NmZhMGRhOTI2ZjUifQ"
+        },
+        {
+          "resource": "repo://tests/test_tools.py#L72-L362",
+          "version": "repo-lines-v1:sha256:5e8f992bc4c8aa6196c3009c895973ad3c91b573530e9ef0579098e2a189d5b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjkxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjZGI2YmM4NTE5N2ZmOGNjZjYwMDA4OGFmNmI4OTVlNDM0MTdjMTBiNTM2ZDc5YzM2Nzk1Yzk1NjE4ZWFjMThjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMDVjMzQ5M2ZlOTMzMDdkZGRiYzc3YWNhMDAzZDVhMTJmOTUxYTRiOTIzMTk5NTJlZDQ4YTllNmQ3ODMwNzhhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZmFlZTA5YmY0N2Y4MmIyMWEzNjhmN2E4YTIwZTg2NWE5OWExNjk5ZTBiZjIzOGE2MDUwMTc5OTg3MjM5YzI0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:14:53.212Z"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:46a22b2d3ee0ca190eeb8efb1b0a48a87a627231e202d0b9cfc59c0a0a2bed28",
+  "claims": [
+    {
+      "id": "claim_539f752e261e48be8f845f0faf19819e",
+      "statement": "fetch.ASSESSMENT_DATASETS maps school years 2021-22, 2022-23, 2023-24 and 2024-25 to Socrata datasets v928-8kke, xh7m-utwp, x73g-mrqp and h5d9-vgwi respectively; each school year is a separate non-cumulative dataset and 2019-20 and 2020-21 have no assessments.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L27-L34",
+          "version": "repo-lines-v1:sha256:dc99d889ed0ed6fe15be566bcdb9c28fc7b35891937f6f5a58195bf711681923:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkYjY3NmYzZWIzMDE2NDQ0YjMyODZjZTc1ZTdhYmRmYjZlNjAzNGMyYTVmZGUwNTBkYjZjOTcxYTBkNWNkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU3YTkwNTQyYjFiYmU0N2U1YjQ3MDIwNDdhZGJhOGU1MDFjNTEwZjRkNTBmNzQ0ZmUwNWQ4OTU2YjNmNzU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWIyYTIxMDQ1NzUyZTRhYzM5MDhhZmVmY2MwM2YzMzA2MjkzNjc2MmYyZDE1NTU0NDM1OTFmOGVhNmExYmY3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_22db50525f5243039f613c9c84da2dc1",
+      "statement": "config/settings.py names only two assessment datasets for the app: 'assessment' (x73g-mrqp, 2023-24) and 'assessment_2024_25' (h5d9-vgwi); the 2021-22 and 2022-23 IDs exist only in analysis/fetch.py.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L27-L34",
+          "version": "repo-lines-v1:sha256:dc99d889ed0ed6fe15be566bcdb9c28fc7b35891937f6f5a58195bf711681923:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkYjY3NmYzZWIzMDE2NDQ0YjMyODZjZTc1ZTdhYmRmYjZlNjAzNGMyYTVmZGUwNTBkYjZjOTcxYTBkNWNkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU3YTkwNTQyYjFiYmU0N2U1YjQ3MDIwNDdhZGJhOGU1MDFjNTEwZjRkNTBmNzQ0ZmUwNWQ4OTU2YjNmNzU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWIyYTIxMDQ1NzUyZTRhYzM5MDhhZmVmY2MwM2YzMzA2MjkzNjc2MmYyZDE1NTU0NDM1OTFmOGVhNmExYmY3MyJ9"
+        },
+        {
+          "resource": "repo://config/settings.py#L128-L135",
+          "version": "repo-lines-v1:sha256:ada0ee2e6f852b6642ffa9928d6f46204aaaa8c28700410d7fc7d8c1e8496e55:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVlY2FiNWIzNTE0ZjVhYzQxYWRhNmYyZDE0N2EzM2YzYzAzMjQxYTZiZmI3ZWMwMTYwOGE2NDJmNGM3ZDY2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM0YWQ2MTllYTc0YjViOWU1MDNlYjBkNjViZGVmMWUyYzFhNDM5MjhhODdiNDYwMTEwY2JiNjVjODIwMmM0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWViOWZhNDViMGYyMDcwYzhlMzA3YTEwYTY0MzZmNzJjYjhhZmFhZWViOGQ1ZTU5OWE3NjdlYTJmZGRiZjlmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE5YTgyZDFmMmIzZDg0OWQ4NTdmYmQxOTViNWI2ZDM1OTY1ODYyZWYyZWJkYzNlOWJkNDM5ZGZiYmFlNjhjNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_977cb68e990644efbab0854dc6d1cb8a",
+      "statement": "fetch._sanity_check_ids() compares only the 2023-24 and 2024-25 entries of ASSESSMENT_DATASETS against DATASET_IDS['assessment'] and DATASET_IDS['assessment_2024_25'] and raises RuntimeError on mismatch; it runs at the start of assessment() before the cache is read and is not called by enrollment().",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L127-L131",
+          "version": "repo-lines-v1:sha256:cd065679893ae804dcad6ecaee6433742cdfa1852639e06d0bbc6546e719a673:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQwZGE1ZmYzMzM0NTI0OTc0YWRiYzQxNTBlNzZkZmFmOTRiYzgwMTc2YjJkZDBhYjU0Mzc4NjEwZmMwMGU1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU3ZDYyMWEyYWY4ZDA4MmMzNGI1MjI5OGZmNzliMmNlNzU5OTM3YTQ4ODk2YmE4ZjgzMzI2ZDFjODc1NzVkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiYTdkNWM0YmM2ZDgwNGY3NzBjM2MxNmI3N2JhYzEzNDcyNTZhYjY5YWRlNWEzODdhNWExZTk1NjI0NTRhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ3ODBmMjMyNzk5Y2QyNDBjMGEyMTMzYjc2MjEyNjg0NTMyNmZlYWU0OTI1M2RiNTM1Y2Q1YzhiZGViYzc2NiJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L70-L77",
+          "version": "repo-lines-v1:sha256:df750d5f0fc885ae47f30b2f3673d48265d81d62870cc4493da5f86bb8e09831:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M1MTI5OGU3ZGJlMGI3YTYyMzA2Y2Q3ZmYzMmE3ZDRiNGI3MTFkNDBjZmI2MTUwMjY2NjYyNGI0YmZlNDZhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk4YjA2M2Q5YjQ3ZTY1Mzc5NjI1NTcyY2NlMTk3NjY5ZDU3NjdlMTJjMThiZTA3NTY1MmI4Y2Q5ODFjZThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE2ODY1ZTY2ODhjNWExOGMxYzhlN2M3MWI4YWNiNzRkMzYwYzdmZTQ3MjE0MTI3ZWExZDlmYjQ1NTQ0NTMzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_72b4a698d3aa4e5ca7e6fd9a6136bc6d",
+      "statement": "fetch.assessment() returns the cached analysis/out/assessment.csv whenever that file exists and refresh is False, so editing ASSESSMENT_DATASETS or the year aliases has no effect on output until the pull is rerun with --refresh.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L438-L443",
+          "version": "repo-lines-v1:sha256:c1437ce3c3f6d80b48c89ade8d56a4a34b6f822d869d3b88ff68f195d559c287:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQxZGI0NGY3ZDgwMWY5NGJlZWFlZDg5MzZhOTk3MjE0NmNkZWMzZjkxNzcwOGE3NDQxMDRkMzQ4ODg3NmQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M3YjY1OTIyNWMzNDE3NDgyOGExMTYyNjkxNWU1MDAyY2NkYTYxNTJkODc5NWM4MTU0NGQ0ZGYwODEyZTFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ0ZWJkYTY5MGU2NDNiZjcwN2UyMDA2NDlkZDZiNzI4OTgxNjhhMzJjZDQ2YWY0YWI5ZjQxODA4ZmJmNTE2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc2ZDE5NTc2OWI0MzkxZjM4M2FmMzgwYjcyNzU5YzZlMDMxZjBmYzMwNWZhMTVlMmVlYTIzNGNlZjZlMTE2ZSJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L130-L135",
+          "version": "repo-lines-v1:sha256:ec2f0682b360955b9ea4b4ea9a217a66a14f15650653fbbe5b6edf6da58dedfd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFkNmM4NTgyZDU5Y2E1ZTM5YTdkMzU0YmUzZWM5ZDFhODEyMTk2MGMwM2JhN2ZjZjk2MmRkMGJlMWY0Yjg1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVkMjIxZDhhNDI1YmNiNWFjMThlOWNlNzM2OWVlYzEyNGM5OWNjMTcyOTU0ZThiZmNiMDFiODkwZTg0OGY2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ1YmMwYzhhMTA2ZTZmMTdjYjYwMDlkNWYyYWVkMDcwYTNkOWQzODlhNDBmYmRmMWExNWQyZmZmNzM1NWYxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c16d671a8d384f58bf75e512f17ec277",
+      "statement": "The assessment pull is restricted to Smarter Balanced (testadministration='SBAC'), ELA and Math, School and District organization levels, percentlevel3 not null, grades 03, 04, 05, 06, 07, 08 and 10 (grade 11 excluded), and the nine analysis student groups; proficiency is (percentlevel3 + percentlevel4) * 100.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L138-L161",
+          "version": "repo-lines-v1:sha256:7df98966ae8c345ebf12e85af2d1794b102dfed38a7b9610ef99bf9e4db9b815:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OWMwZDgyOWUyYWZmODQwZDNjMDQ5MTFlMmE3MGI3MWFlZDAwZGNkMDc1YTEzY2ZjOGQzYTE1OTJlMmJjYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNzBhMmVmNTkxNTIxMzU4MzY0NmMwOTI0YWM3MzgzOGJkMmU5NGQ4Y2E2Y2VkMWM5MGFhN2U2NTNiODhjOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYzVlZTk2NWVlMDY1ODEwN2U1ODM0NmU3MTIxZDRmMzQ0MjFjNmM4ZGVmZjU4OTQ5ZGMxN2IxOTJhN2IyZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNmQ5ZDAwNjY3N2ZmZDM4ZGFhNjUzYWQzMmJkZDU3MTU1ZjMwYmE1NTA3YjZkMTRiY2YwMTJmMDA3MzQzYzUifQ"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L37-L56",
+          "version": "repo-lines-v1:sha256:2a0d1a015657b11f26d0623d75cb18c28241c35d4ff4cf839aa7a9861773d5b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODJjODZiMjBhMjI5ODJjZjFkMDM0YjIwNWVlYjIxZGFlNTkyZDViYzYzYjc4NmQzMmNhOThkNTAwNjhiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzYjJhNjIyZDk3MzkyZDUwNjRkYjkxMTMzMTI1NTllMzM0ZWIxYmI3YWQwMzc2Yzg4OWRiNThiNjA1ODYxMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiM2UwNjVkNWU1ZmY2ZmZiYzFiZTRjOGQ5NjY4YjhiYTU3MmVkYjE0OThkYWMzYTY1YjRiMDBhNjYxNDBkYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba19f3a240e24b7b843329fefd987919",
+      "statement": "Suppressed OSPI values are the literal string 'NULL'; Socrata's IS NOT NULL does not remove them, so fetch._numeric coerces them to NaN with errors='coerce', and fetch.assessment() drops rows missing proficiency or count_of_students_expected before writing the cache.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L116-L124",
+          "version": "repo-lines-v1:sha256:b21ec24c2af31284a40dca30953f3009b9b8f93c992b0356d7dd19d482f45b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y3NjQ1OGViZDVkNDNkY2VlZTNmNGJlZTI1ZTAyNWU3MGJlMDkzMTI3MzhiZjFjYTAzNzdlYjFkM2M1NWMyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmYjY2ZTU0MmI0YTJlODU2ZGRkMmQ2ZDQyNTVjY2MzYmI1MTQ1MzBjMTM5MmM5Nzk1Y2VkODkxYzIxZDg4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBkYjYyZjZjOGE1MGQxMzJjZWRmOTlmNWE1YzdiY2FmZTY4YjA4NGQxZDExMTE4ODBjYWQwOGJmOTExMzNmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjZGUzY2EzZTM1NDdjNWU0MGZmMjM4YzBiMGNlZWQ3ZDFiYjM0YmE2NjExYTMxOTJhOTYwODhjOGQwNmRkNyJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L159-L163",
+          "version": "repo-lines-v1:sha256:b00c5dd3f65ced4c3a8cba90fdc8727fadd811921d0b8563365cfb11774fec54:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmMWVlMThiYzQ3MTNiYjcyYWM3MGRjZGZkMzdiNTgxZGVmYmY3NmZkMTk5MGZhMTdjOTYzZjk0YWZmMmVlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlY2JhYmY3ZWJkZDdjN2FlMzc1ZWM4M2ViODk3NGM2NzQwM2EyZTMxYzQyYjU1MDg3NDVhZDFhMmIwYTcyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlMTE1MDA0ZjYzYjJiMmZlNjAyMmM4NGU3ZTMzYmMwZmZlYTA1NTliZDEwZGQyMDFhNDJmYWRhY2U4YzBhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNlYzIxNWNjNGQzNzdkZGY4NWQxM2Y4YWFmMmQxNTk3NWZlNjI3NThhOWM2NzgzYzQ4NzU0YmYzMzYxZjdiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30707eaa243e4f4eaf6d9b6e254924a2",
+      "statement": "fetch._get pages Socrata results in batches of 5000 ordered by :id, sends the X-App-Token header only when a token is configured, and retries each page up to five attempts with increasing sleeps before raising.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L80-L113",
+          "version": "repo-lines-v1:sha256:e4feab951f4bd92fa1d0d1bc1210cee8561ffe408d86b4f6b585c9a47a1b654e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzODcxZjFhNWU0MDkyZWQ2ODVlNzM1NDZiNmQzN2VmYzU0ZjVkZDg1OWI3OTU1YjZkMTExMjk0ZmFhMmJjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwOTFhZGYzNDJjMzIyMWMzYWY1NDRlN2ZhOGEwZmJlYTRiY2M1ODE1OGIxNmQwZjk5NzIzZjc3OTE4ZDU1NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGZiZjQ1M2Y3ZjFiZWJhYjcyODM2MWIwZjM5M2VlYjRjMWZiNjY4ZjllYTIyYjkxNmRhY2Y1ZGZmODFkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxYjA4Y2YzN2RiY2NjNmMzMTI5NDZjNGRmYzhkYTU4NzgxMDZkYzY4NTdhNGU3ZTdjZWQ1Njk3NWFkN2ExNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d1bf33e3f8e4505aef09d608373e156",
+      "statement": "fetch.enrollment() pulls All Grades rows for School and District levels, keeps only the most recent school year present in the extract, and caches it as enrollment.csv.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L168-L194",
+          "version": "repo-lines-v1:sha256:7d251290c5bec12e028f0d7a6f483ffe2ddb3574680299f668c4e1c1090548e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZWUwMjgwN2NhZDBiOWE2YTk0YzJhN2Q0NjEyZTc3OTBlNDgwZjI5NjZiMTMzMTg3ZDllNGVhMmQ0MzUyZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmI2NmU1NDJiNGEyZTg1NmRkZDJkNmQ0MjU1Y2NjM2JiNTE0NTMwYzEzOTJjOTc5NWNlZDg5MWMyMWQ4OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYmE3ZDVjNGJjNmQ4MDRmNzcwYzNjMTZiNzdiYWMxMzQ3MjU2YWI2OWFkZTVhMzg3YTVhMWU5NTYyNDU0YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e09a1ea70624b6c833c82b54a4635cf",
+      "statement": "benchmarks.cells() inner-joins each consecutive pair of school years on entity, grade and subject, sets cohort to the smaller of the two tested counts, computes delta as current minus prior proficiency, drops rows with missing delta or cohort, and keeps only cohorts of at least MIN_COHORT = 20.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L27-L28",
+          "version": "repo-lines-v1:sha256:ac18333d768a491bcc5172f6f11e78d0af49d3791766042ea21bce51d0e2045b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJjYTU2MjNjMDE0MjlmMzQ2NGUzNmEyMWQ3YjNkYWQ2NTA5M2M5NWIzMzZjNWMyNTM1MTA1NThlMTcwMjM5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2MmM1NjJjYjg2YzQ3OTQyODNkOGM4MzJhZTdlZmZiYTMwZmUxNzU1YTY0Njg5YWVhYzU1ZDVlYWZmNjBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBhMmUxYTMwOTI4ZTQzMWE3MWJlMmI0NDkzYTU3MjhiYTg3M2M3YzNkNmZmYWZiN2FiMmY0N2IzZTUyZDE4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRmMGIwN2RmZmExMTYzZWNjOGQ3NjMwODVhYWNkNDY4ZTM3MjA2ZjcyNGFiN2NhOTc1ZWJjMjlkMDE5YTVhMyJ9"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L58-L84",
+          "version": "repo-lines-v1:sha256:5af6f889cb6bdd9798f9597ed291e2a372ee2124409891ef6294b01384a13455:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOGFjMzRhNTNjMDY3ZTk5MWRkYmVhMGQ5NzM3MDIwMGI2MzI1ZDk1N2M3NTM5OWVmYWNjYzU2NmVmMTNlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMzQzNGI4Y2RhYTQxZjQzZDNlNzBlNWE2YjgyNTI0NWUyYWZjOTNiZWYyOGE3OTMzZjRjYTU0NWJiNDM4MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNzFmYTNkYjA3Y2VlNjA5NTkyYWIwMjFmMGFiZDRlNDM4OGJlY2FkMmM1YjZjNTZhMzk3YWM5MmRmZDZlNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzZWFiNTg1Y2QxMTVhZGQ0MGQzOTBhNGRlNzQ1YTUzNzA4MTI0YmYyNmY0NjMyMDU2MDJlMzE2MmVmOGU3MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9576d32b8604f66a634d6ebcdb6355b",
+      "statement": "cells() computes cohort with a NaN-skipping DataFrame.min(axis=1) and does not drop rows with only one missing count, so the guard against one-sided counts depends on fetch.assessment() having removed NaN counts before caching.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L76-L84",
+          "version": "repo-lines-v1:sha256:f3048f406d4bc348180e9af92b9fb4ccd5513d048ea2a515679e682216deb61c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM0N2I5OWE5ZjE5ZTQxNTBkYjNiMzU4N2UwNzU0MGI1ZWM2Y2YwYmU1ZDAwYWJhZDIxODVmYzNjNDdjNjA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzNDM0YjhjZGFhNDFmNDNkM2U3MGU1YTZiODI1MjQ1ZTJhZmM5M2JlZjI4YTc5MzNmNGNhNTQ1YmI0MzgyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNThiNTQ4OTlhNmUyYzY5MzQ4MDNlZDk4NTBkMzg1N2Q4ZTFlNWQzNWFlMDg0NDM3NjVhNjEyYWQyNzI4NTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNlYWI1ODVjZDExNWFkZDQwZDM5MGE0ZGU3NDVhNTM3MDgxMjRiZjI2ZjQ2MzIwNTYwMmUzMTYyZWY4ZTcwOSJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L159-L163",
+          "version": "repo-lines-v1:sha256:b00c5dd3f65ced4c3a8cba90fdc8727fadd811921d0b8563365cfb11774fec54:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmMWVlMThiYzQ3MTNiYjcyYWM3MGRjZGZkMzdiNTgxZGVmYmY3NmZkMTk5MGZhMTdjOTYzZjk0YWZmMmVlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlY2JhYmY3ZWJkZDdjN2FlMzc1ZWM4M2ViODk3NGM2NzQwM2EyZTMxYzQyYjU1MDg3NDVhZDFhMmIwYTcyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlMTE1MDA0ZjYzYjJiMmZlNjAyMmM4NGU3ZTMzYmMwZmZlYTA1NTliZDEwZGQyMDFhNDJmYWRhY2U4YzBhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNlYzIxNWNjNGQzNzdkZGY4NWQxM2Y4YWFmMmQxNTk3NWZlNjI3NThhOWM2NzgzYzQ4NzU0YmYzMzYxZjdiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_06aa68ab2a1040088708e03dc7f46612",
+      "statement": "benchmarks.entity_scores() averages delta per entity per transition weighted by cohort, and keeps an entity only when it has at least MIN_CELLS cells: 2 for schools and 4 for districts.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L29-L31",
+          "version": "repo-lines-v1:sha256:d4f0b07dffa1163ecc8d763085aacd468e37206f724ab7ca975ebc29d019a5a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E0YjY5ZjdjMDY1ZGE2Y2MwNDIyYjg2ZTE2MGRhZTI4YWE0MWQwNmRiNjRkYjVhZDkwMGY4ZWZjZDEzYzk3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA4MTEzM2VkNGI5YzViYzBmM2ZlNmI1MTc3MDVjZGNiZWNmZjIwZjI2ZTgwNmMwYThlZmUxOTlhODQ4ZTg4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWIzMDhkMDI1NDY4OTBmNTc3MWFhNDQyMGVmNTk3MDBiOGFiZmY2ZTgyZjliY2Y5NTI5OThmZTNlMDRiNzE3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTVlY2I4ZGMzNTYyMmMzOWRlMmM5YmM2NDMxMzQzNjVhM2RhMGJjYzIxY2IzZmEzMjQ5ZjI4YzQyOTFmNWE1YyJ9"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L87-L104",
+          "version": "repo-lines-v1:sha256:771b9f4511346847c96683073afedab34256ca716e9cd815bd20cb6658f9d1ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YmVmZmIwOGUwZDVmZTc4OGE1NjQ3ZmEzYTJjYjM3NGNiOTIxMGUyNDJjMmFlYzkxM2QxYWU2ZjQ4ZWQyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZWRhZGEyZDBlNmMwYjcxY2IwYTJjNjk5MWM3MTRmNDY3YTQ2YzY5OTY0ZjRhZGM3MDVjYWE5Mjg0MmQ2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MGMxOTRjMjFkMmM1MGRhZDE4ZjAxOGEwOGFmNWU5YzI1ODMwNGIxOGQ2MDVhMjgwNzY2ODVjZGQ1NzE3NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNjc4MTkxYTNhZjIyZTg2OWQ0ZDNjOTk0YWNjYjE3ZjBmZTY1MGM0NTZmZjNjZjM5N2JjZDZjNDFlZTk0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64d6e25fb8414fc0905ad1bc7254f0b7",
+      "statement": "benchmarks.profile() takes all_students from the single enrollment year kept by fetch.enrollment(), so size bands for every transition use that one year's enrollment rather than a year-matched figure.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L107-L111",
+          "version": "repo-lines-v1:sha256:ceac26e2ff8210b64a1ccac31ce6bc7c827edc085c9160799afdeaad65d93d90:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxYWM0YmNjMTQwNGUwYjllZDEwMTMyMGVhMzZhNDQ4YjNjOTc4Yjk5YTVmZWY3OGYzYmUyZmJiMmE1YmRlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5ODE0MzU5MWM0NzE0N2Y5MzgwYzU5MzllNWEzN2VkY2Q0M2RmNjY1ZGU0NjE4MTI2ODFlODU1YjM5NjdkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYyNDA3M2Q1MjMxMjQyMzExMGRjMjliNjlhYTE4MjJhODU2Y2E1NTU2OTU3MmQ2NTUzYzAxYTZhMGI2NDAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODljZjI4MjVmOGFmZTdiYWQyNGNiMTY2MmFmZWUwOTE2NTg2NWY3NjM2M2ZhNzU1OTIyMzY1ZmQ3MmIyZTQ1MiJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L190-L194",
+          "version": "repo-lines-v1:sha256:401a36b3e562b437952b47722cb3a5c956e14fcd07f1c9ab3cb756cd176358d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkMGNkZjRiZTk0ZTgzY2NiMjYwZTA1M2M5MDc1NzExY2Q3OGExZmNjZjBkNGU5YWRhMGI2OGEzMGNkZWE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmYjY2ZTU0MmI0YTJlODU2ZGRkMmQ2ZDQyNTVjY2MzYmI1MTQ1MzBjMTM5MmM5Nzk1Y2VkODkxYzIxZDg4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ0MWQwOGQ3NGNkMjQ3NmEwNTkzNjliZmYxODM2MzlhMzFmOTQxYTg3ODg4YTMxOTZjMzFlNGY0ODljZGQ5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_22f45e0e902d4f38954dc5e074e931c3",
+      "statement": "benchmarks.py exposes six sections (summary, size, quartile, persistence, validity, threeyear) through the SECTIONS dict; main() accepts section names or 'all' and an optional --refresh flag that is passed to both fetch functions. Sections print to stdout and write no files.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L424-L452",
+          "version": "repo-lines-v1:sha256:8951a0910ee301a9225c02ada3eea78ff7807ceb98844e83fc87be3e1923dad1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGE4MjQ0M2RhODJlZTI2MzA2ZDgzOTljZGFkOWEzYjkzNWZjNzhkODQwOTVjMGQ4MmE1YzU0ZTJhYmM4NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MTI4NWE1ZjE5NGJjZTJmZDM1ZDc2ZTcyMzlmMzIzYWE2NTU4YjJhMjA5NjViOTZmY2Y0ZDY5YjQzOWYwOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4a19c1242ef48b99a58e2d563362786",
+      "statement": "section_quartile sets top and bottom cut-offs once from all entity scores for the latest transition, whereas section_persistence recomputes the top-quartile cut within each size band for each year pair, skips pairs with fewer than 20 entities, and reports a repeat rate with a Wilson interval and binom_sf(repeats, total, 0.25) against the 25% chance rate.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L213-L233",
+          "version": "repo-lines-v1:sha256:643da86538250f690aba3e9dfae7d9f6943461bfc166c58b4e7726952a4eb91f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjI5ZDdlYmQ4YThiODU2YmRkNWZkZWJlZTcyNDczNmU2ODE5MWIxZjQ2OGUwOTdkYWMxNjY0NWQ2ZTNmYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiOTZiYWI1MjFiMzMzYWM5ZTkyYzkyNTQ2ZDYxOTdmMzdmYjA5ZGM3ZDk3OTA3OGQ3YTFhNmM3Yjk4NTJlM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyODk2ZDZiYzRhODNjYzQyZDUyNDRjNzRkMmMzNWZiMjlkNjRhYWMyZDljMDIwMzJhMGNiZjk5MmJiYjYxODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNzFiYzQyZGNjNmRlYjQyNmNjY2ZlYmQ0YTlhZDJiZWNmYTY4Y2M0Y2Q5ZTdiNWU0NWI1ZjZkMzZmZjk2MjUifQ"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L236-L270",
+          "version": "repo-lines-v1:sha256:f1ec2c53f8af2c8564d442cf51e801367a180be1ded7a7346ff72c1577cf28a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYjFjNWE4OGJkNzYwY2ZjMjZhZjY3ODkyNTJjZWJjOTU0MDJmZGM3OWZhMDk3YWFhMjc3ZjMwODA3YTFmOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMGU3Yjk3NGIxYjdiNWRiN2ZkNzBlMTU4MzIxM2RlNWIyN2YxZTQ5YjI5OWMxZmNlNjNjMGY1Zjc4NDgzZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NjYyMGE4ZThmYjc0MzFhMTBkYWMxYTUwOGY5MzVkODg4ZDY5ZjQ0ODQ1NGQyOTNjMDdiNzE5YTRkNDA4MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjM2JiNjk3YmViOGM2MTRhOWJhNTQ5YmVjZDVhMDFiN2YzNTZmYjE4MjBkYTMwNjBlN2Q2ZGJhYzExN2QxMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b63e3872a2f4492b6a37b56e59e0bab",
+      "statement": "section_validity's statewide-drift check for districts of 1,500 or more compares observed all-year gainers against the product of per-year gain rates rather than a coin-flip 0.125 baseline, and its grade-band comparisons use permutation p-values from spearman_p.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L289-L301",
+          "version": "repo-lines-v1:sha256:36c14ec549352f09932a753201c1c763517be0fd2eec755071c5e2303d586bc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTBkNGJiOGMwMDdkNGE0M2U4NGE5YTBlMzA0YjMzZjFlM2Y0MDkyOWRiZDI1YjU5MjBjN2VkYzM5NDEzOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNTBhOWUyNTVmM2U3YTI4YzMxN2MyNjFlYTIyYWRjY2ZhMTk5MTc1NWVlNjc5NjQ3NzIxMGE1YmVhMjdiM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NGMyYTA0YmEwZjMzYjRlMzA0Y2ViMGU2M2I2M2MwNmY5MmQzMGNjMzY2NGMzNzM5MmZmODdlNzQxZTAwZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1YmVmMTZmMzA4ZjY4MTE1ZGJiOWE3NDU1YTMyOTM0MmVhMjYyMDBkMWE0NjYxNDBjMDc3YWNiOGZkYzJhZGIifQ"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L330-L348",
+          "version": "repo-lines-v1:sha256:f9979d5b9a39ac21567afcb2658f5556be15ede540cbe91b0237857d993af458:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMzgyMTkxNjg1MWY3NzhkYjg3ZmYxZDc5MjJlNjBlYzNjYWMwMWMyNjE2MDhjNTc5NzAwZWE2NTVmNGUyYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NTM0MTExM2JkZmZlMzQwMjFmMGRmMmE5MWMwN2RmMjJiNzI0Y2MxNTgxNjZmOTY3N2MzYTBiMWMwM2FhOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZjIzZjk3NmNhNDA1Zjk4ZjFlODU0ODBlZmJkZjY0MmUxYjcyY2M4ODhkM2FmMGFlNmYzYTZkZjllZWFiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0MGMzZDU2ODZhOWUxMzQyMDllNzIwZTQwMDVhODRkYTE3NmMwNGE1OTJkYTdlN2IzMWRkN2IzZjIwOTA5ZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a08be995cc5548e393235e3b9da34232",
+      "statement": "section_threeyear computes district total change from the first to the last assessment year over grades 03-08 and 10 with a minimum of 4 cells, grade-band totals with minimums of 2 for elementary and middle and 1 for grade 10, and restricts the table to districts with at least 5,000 students.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L357-L384",
+          "version": "repo-lines-v1:sha256:80730b289fd3b8534a62d12a0db3b11ad4ef162a4e2593483633def7e5a408cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3OWMwMDcxZGNiMjU2OTM4NWQ1MTBiY2QxY2UzMDE5ZWRjYTQxYzNkNDY3OWU4MjUxZTUwZjdkNzNhNjNiMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjOTQwMzk0Mjg2NGIyYWEyYTkwZTk1YjQwZWQ1ZTJhOTU5MDAxOTg1ZDliMjg5Y2I5YzY3NjlkNmRmNzMyZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YWM5NThkYzU2NTM5NTU5NDUwZjM4MTJlYmNlMDZlODdhOTE4ODRkZDk5NWNhYzlmYzc5Mzc2MjZiNWRlYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YjFlZjY4MzYwMWNhZjk4NTNiNjViNzY0MTVmNWJhMDdhMmI4ZmQ5NTk3YzUyZjEyNTc3YTJiOWVjZWM0NzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2b6114fd7144681b45280f9d03f02b9",
+      "statement": "stats_lite.py implements rank statistics and resampling tests on numpy only: spearman, spearman_p (a two-sided permutation test, default 10,000 shuffles with seed 11, implemented as a Python loop), wilson, binom_sf and five_number; five_number returns None when fewer than five values are present. auc is defined but not called by any analysis script.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/stats_lite.py#L38-L44",
+          "version": "repo-lines-v1:sha256:cb02c739aca7b7c2836df91a810c68d2372937346ebf318d56f41139ac05d375:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA5Y2Y2NThiYzA5MmYyNjM1OWI4OTNiYTliODE3MDBhZmFlMTQzZjdjODMxOGViMzdjYTM1NWQzZWIzOWMzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg5ZDJlYjgxOTQyMDZlMjdjYWY4ZDgwMzJlZmU1MjcwMmU5MWFhZjlkYzMxMDNiZDM1NmVhMGM3Njc4NTE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBhZmE2MzE1NzM3YmZmMzgxYjAxNzE2YTRlZmRjNDY2MTBiN2ZlZDIyMTA5MjBiM2RjMTcwYzMxZjI5OWE3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVhZTRmNTNiOWMyZTYzYjhkN2Y5YjViYjU4NGE1NzIyYjYwYTVjMTA3YjFlNGIzOGM1YmRmOWZmNWI1NTIyZCJ9"
+        },
+        {
+          "resource": "repo://analysis/stats_lite.py#L47-L57",
+          "version": "repo-lines-v1:sha256:e6214beb7d9dfa4c02ce4172ba2d20c7d197390e654dd539bddc7032c880432d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ZGI1YzE0ZWE2MDUyY2QzZTExOWY5OTYyNWY3MTRlMWUxMWQ5YTM2MjVjYzBlMTE3MjViMGVhY2VjYWI2YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMGFkNTQ3MzY0ZWFmNTNjY2EyNGU4NmI1OGZjYTA3MTdkNWExNmE0Yjc4YTI3Y2JjZTJiY2NlM2I3OTU5ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZmUxYzQ2ZmQxZDQ0MTg2NDlmNGJhZWU0Njk1MWE4NzA5MTBhYWI0MjdmOWY2Mjg4Y2NjN2I4OGY4NjBlMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNWU2NjZiMzNjODc0OTk3MTMxZTdmZmZkOGIyYjQzNjRmMGFiZjFjNTMxNzhiNDMxZDMyZTY3ZTc5OWYwNTQifQ"
+        },
+        {
+          "resource": "repo://analysis/stats_lite.py#L60-L77",
+          "version": "repo-lines-v1:sha256:c2636069d88bdc06001d5bd30e11f00ff5fdd1377104077f2dee87c4489fb3d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NzcwYzdiMjFmN2RiZDUwMGE1NTgzNjA5ZjlmNmY1YWQ5NDkyNTEzMDliYmRhMzc2NWQxNTFhMDllNDMxNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZThkOGZhM2NmYjE0YmEzOWNlNWZmODg2N2JiM2Q0NmVmZGZhMDA4Y2ViYmRlYjA3NTc5NzNiNzcwYmIyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNzJmOTc3YzEzMDNmMjgwMjMxYmUxOWFlODUxZjZiZDNiMjVmMzRlNjc4OGM0YTI4YTllMGE0YTM3YjIxYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YmYyODk4NTczYTJmYmEzNTg0MmY5NzZhNmJjNTc2MWM2M2Q3OTRkM2FjYzg3NzkxZTRkYjlhZjEzZmM1YzcifQ"
+        },
+        {
+          "resource": "repo://analysis/stats_lite.py#L80-L92",
+          "version": "repo-lines-v1:sha256:eae0304ea587da5f74e1aa0928c0dfcd802cf044a09cd3420962d6ac9fea8226:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmN2EzMzFkMDQ3MzZjNWJjZDcyNGE0ZjBhZWY0MGU3ZDQ1MjhiNzMwZTg5Yjc2Y2E5MjYzZjM2YjBhMTFhNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNTAzMzk4Y2MzZWQ2ZWM4MGI4MDY2NWMwOTI4MDBmYjdjY2I3N2NkMWYwMzA0MDQ2NGYzZmMyNTNkMGEyYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5ZDYwOTRjOWU2MWMzODA4MjU3Y2Q2YjMzMDZhNDcxNjg4MGRlMzExYjJhY2JlOTcyYjIzNGM2Njg1M2VmZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmYTAxMWVhYWY2YTcwM2Y3ZmIwODg5ZGZiZWQ3NjcyNDU2NzM2ZGMxNWQ4Y2YyYWE1Yjc3MGU3ODNlMTdjNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6355dcde13784c0283cda550b4e16fb0",
+      "statement": "artifact_data.py writes data.json and topq.json for an external interactive artifact by reusing cells() and entity_scores() from benchmarks.py; it uses its own PANEL_BANDS and PERSIST_BANDS rather than benchmarks.QUARTILE_BANDS, and it emits strict JSON with allow_nan=False, so a NaN value raises instead of being written.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/artifact_data.py#L164-L258",
+          "version": "repo-lines-v1:sha256:b7db829195458e54ef60f432b2fd9201d53761364971dde19dd6b0b10bad3b28:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NjRmYmU2MTMwNTFmZmE3MjY2Y2NjNGRlNDc2YmM5NTI3ODc0OGE0ZDQ2MzVjOTFkNTE4NzhlZGY3MzYxNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2YzA5Y2IyYWEyN2ZkNTdlY2E3NGExOWI3NjM4ZGU1ZWQ1NDgxMTg0ODhiYTQ5ODIzYTVhODMwODc4NTMyZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        },
+        {
+          "resource": "repo://analysis/artifact_data.py#L53-L67",
+          "version": "repo-lines-v1:sha256:13b23efc43c9a60041bc708dd38560e43993a049c13ece28187f924931ad50cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYmFhYWJhZmJkZWE0ZmQ0NGQzZjk2YzA3NmYyNDU2MGI4NzRkMWI1MzZmZmJjOWRiYzgwMWRhOGI0ZWQ1M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYzM1MmIyZWU3YTY2MjQ0NGJkNWNjNGM3NTYyYTM3ZmQ1OWJiMzAxYTU5NjY1ZGMxYjg0ZGQ0MzY1NGIxMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZjk2ZDIxZGY3YzMxNmQwOGFlODU5MWVlYTNjYzQxZmU3NmEwMzJlMzdiODdlZWJiOTYzZWNlNjYwMDUyMGUifQ"
+        },
+        {
+          "resource": "repo://analysis/artifact_data.py#L74-L161",
+          "version": "repo-lines-v1:sha256:d8121f8885282c7b317a3289d3e2d25b1ede2e739093413309e2adac91d4bcc3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzN2NhN2RmY2U2ZTJmNDUyZmFjZjA0ZjRjM2M1OTFjNmEyYTA4MzM1ZmNkOTdkZGU2NDRmMTJiMzlhZWQ0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MGY0YmEzMGZiNTljZTJjYTExODhjYjI4NTc1ZTA2ODRjZTY2MTU4Y2ZlZjEzMTk5NzViMzQ4OGJhMmI5ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NTk2MzU2NzgwZDBiMmM1YjQwZDQ1YzNlZjQxZTUxZWQ2OGU3NjRiOGE5MjM2ZTllZDFkOTJhOTQ4NjRhZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_608b97c991534ba6bfae459bcbbf7312",
+      "statement": "artifact_data uses the transition separator '→' in display names while benchmarks cells() uses '->' internally, and band labels and the arrow are display strings that the external artifact reads verbatim.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/artifact_data.py#L148-L149",
+          "version": "repo-lines-v1:sha256:515474ad810c3ba110d86a6d10ecf1a8430d5137fc9d741d66089b7c7d5ace35:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY3N2ZlMWYxY2QxYmEyY2ZjYzcwYTY2MWVlYjFhYjhhOWMyZjRlMmQxMmE5ZWYyNGQ1MTk4NjY0MmMwMTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlNmVlOTYwOWJjYjBmNmYyOTVmZWU1YzE3MDUyZTk0ODNhMzRhMWNjZDgzMTQwM2Y3MWE3ZDg0NmEzMmQ0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkYzE4MDU2MDU4NzRmYTMwZDE4YzYwMjkwNDgyZmY4ZGUzYTA3NDZjYTRlMjY2Y2M1MGI5MzZmZGZjZGQ2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiZTk2YzZjMTFmNjMyNTUzNDYzMDZmZTQ0YmQ1NmY2MzEwN2QyNDlkZjBjYTAzN2I5ZmQ1MzliZTE4OGU0MiJ9"
+        },
+        {
+          "resource": "repo://analysis/artifact_data.py#L35-L36",
+          "version": "repo-lines-v1:sha256:cdfaa8711bd3f641275d72d83e71b9323ff6cee4ad302991772d289a86ea25b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M0MjA5OThhMDdiOTdmZDZhZWQwOWU1MjQ4YmMwNWM3MWZhODc1NGRkZGNkNTk4NmU5YjkzOTRkYzYyZDJhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJlMDU5ZWM0NDQxYThhYjA5OWUwYjE5MTIwNjI5MjQ1YmQ4NjE3ZGIzMGIxY2JlODY0YTIwNWFlY2U5OWM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDgxNTJhZDZmMGU0MzcyOGExNWY3N2EzYmU1NjcxNTk3MzkyNmEwNjJhYjJjZWEwZDI2N2M4NWU1MjY0YmMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE5NWM1ZmYzOGEyM2NlZjBmNjAzOGUzYWNlOTI2MjQ1OGIxYjg3NDA1Zjg1ZGUyMThhNGNjMjE0YTI0YmVhYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55a761a5aa4b45a38e43774f8ca0f8ce",
+      "statement": "The Streamlit app does not import anything under analysis/: the only analysis-side imports of project code are config.settings (DATASET_IDS and get_settings), and the repository README describes analysis/ as offline and not imported at runtime.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L138-L138",
+          "version": "repo-lines-v1:sha256:2712119741b22baf36aa00d7edb9e0faaedf6227f4a1942ef2ccf909f886a314:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMjExOTc0MWIyMmJhZjM2YWEwMGQ3ZWRiOWUwZmFhZWRmNjIyN2Y0YTE5NDJlZjJjY2Y5MDlmODg2YTMxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMjExOTc0MWIyMmJhZjM2YWEwMGQ3ZWRiOWUwZmFhZWRmNjIyN2Y0YTE5NDJlZjJjY2Y5MDlmODg2YTMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjAzNzgyYmIyMTBmMjRhMGRlYmFjMjk3MWFiOTkyZTA1NzRkN2IwNjA0ZDEzZGVlMGZiNGRhZDQ2Y2ZmZWU4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc5ZGU1M2M1OGNmM2EwZDczOWUxYWE3MzUxOTY4OTkwMGU1Yzk0ZWM4MDk2Mjk5MmM3Y2ExMjE2YTY3ZTA4OSJ9"
+        },
+        {
+          "resource": "repo://analysis/README.md#L1-L5",
+          "version": "repo-lines-v1:sha256:002098bed55d0c24d7492b18ec5db74b998602e861d151db38f523c37bafd546:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMzM2M5NGE5YzhjMDk4NWY5Yzc1OTkzNTEyYmQ2M2I2MDg3MzE2ZTRhNzE2MzNjYTIxZDNkODFmZDE2MTEyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBiYzZlODQwOTEwMGQ2YzYxMDE0OWNiZjhkMTY1NThkNjQ1NzA4NjhkMWI4ODNiODk0NjM5OTlmMjVlZDhiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhmMzQ0YmMyZDkyZjY4NGU0MTA2YzI5ZWExMDEwY2Y3N2U1NmZjN2Q3N2ZmZDM0MTMwZjZmMmQ1ZGEzYzM0MyJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L22-L23",
+          "version": "repo-lines-v1:sha256:e0e970978f46451b6d00e61fe9dff815b0bad821d253e1abfd552538bbb004b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI1MmY1YTg3NmU1N2NjMjQxZGVlMWMyMTAzYjZhNjM0MWUzMGYxMmY0ZThlMzlkMDgxOWRlZTRmNWUwNWYwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzMjBkMTg1NmFiMWFkMGEzYmM5NGQ4NTA2YjViZTVlNGU4MDZjMDkwNzQzYTczYzM1NzljNDdhNDMzZTNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWRmZThhNDhjYTYzNjg0NmM0NzYwMzY4MjdjZTkzZDRkZWMxZjI2ZWZmNGUwN2M0NjRmYWNkNTU0ZjVlYmQ2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU3YTkwNTQyYjFiYmU0N2U1YjQ3MDIwNDdhZGJhOGU1MDFjNTEwZjRkNTBmNzQ0ZmUwNWQ4OTU2YjNmNzU5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0db150186d5544149b446e912d08c7b0",
+      "statement": "Student group handling is independent of the app: analysis/fetch.py defines its own YEAR_ALIASES, which maps only 'Two Or More Races' to 'TwoorMoreRaces' for 2021-22 and 2022-23, and does not reuse config's STUDENT_GROUP_YEAR_ALIASES, which also covers Native Hawaiian/Pacific Islander.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L41-L56",
+          "version": "repo-lines-v1:sha256:52893be8f091405bdd6661c9159bf4a67703aac0f3d11e154ad435af56cf88dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OTg0YjFhMjAxMDk5MjEwYjEwNWJmZGRiNjcyNjZiYzg5OTc1NDU4Nzk5ZTY0YjYyYzRiNjIyMTdkM2JkNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMTFjMjRhZTNkNDk3N2M5Y2YxN2M2NTQ4MDQ2Nzk3MWUzMTFjMjhjODY0MDAzM2Q4M2IyOGYyNzYzYjYzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiM2UwNjVkNWU1ZmY2ZmZiYzFiZTRjOGQ5NjY4YjhiYTU3MmVkYjE0OThkYWMzYTY1YjRiMDBhNjYxNDBkYjMifQ"
+        },
+        {
+          "resource": "repo://config/settings.py#L57-L60",
+          "version": "repo-lines-v1:sha256:e399a8ec6961ce5deb534bf6075d6e1a6a0a471dae2825fa67191bff08110b0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMzMzkwNTdjMDdmYmQzNGUxMTYzZjJjOGYxZDAxODhlMzU1NjEzZWJhZGVkYTNmODVjY2Y5N2YzMjkzMGMwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU2Mjg4NDdmZjNmNDE5Yjk3MjY3OTIyYmM3ODcyMmViYzUwMTgwZDYxZTUzNTQxZDE2NWZmMjBmMThiOTFkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY2N2ZmOWY4YzBkODUzMGZmODFhZTY4YzYyMTExYWRiYmE5ZmI5ZTA1ZGM1M2ZhYjZjZGMwNDY2NDhiMGE0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3fe1986e683435883544393e00f2642",
+      "statement": "The analysis cache under analysis/out/ is gitignored, so the CSV pulls are regenerable and are not committed.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L70-L71",
+          "version": "repo-lines-v1:sha256:8dfd25b74f634d5f1ff6e03b432ff643e69007c43ec00a2c65d39d20297bb675:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY1OWVmMWE0NWYyODA4MjM1OWJiNDNhOWYwNzEyYjc5ZTgzZjU1MDMwMTI3MmM1NjYyYjU1MGQ4YTBjZGQ5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU2NzY0YWE3NzE0ODFjMGZjNGU4ODk3MTRlZTI5MTAwZDVkM2UzM2NjYWM3NTBiYjcwYWNkNGQ3NjlmZjQzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EwZDc0OGRjNTFhOTdkMTI5M2IyOWUzM2QxMGIzODlhMWI5M2NmNWNlMTFlM2JhNGU0MTkwZDQwZmFmODc1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://analysis/README.md#L15-L17",
+          "version": "repo-lines-v1:sha256:ddf9845c05424e06fece6c9a27d1d708836f657f2efe9cfc7bbc03e48764e47a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMWI0MDQwNGYxNTk2ZmM4ZTVhN2ZlMDc2MWIxZjVjMzY0OTgwYzFjZmIwMGQ5NGQ2MzNkN2EzZTcxMzdkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQwNmE5OGYzNTMwNmY3OTgyNDczZTY4NmFkNThmNDhhODMzMjlhY2EzMDJlNDE4ZDZkMjFjNWIxMGY5NDRhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI2MzIzYzIwMmY5ODRmOWU2YzU2MjAxYTJiMzBmZTE3YjkxZGRhM2JhODdmYThiZjk0NzdmMjI0MDIzZmUxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJmNzA1MTg3MTFmYTAyZDY0MDcyYWUyZjkyMDBkYmE4MWIyYmQzNDFkNzBhOWYzNjZlOGRiYzk5ZTdhOGNkMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62c4da5bfb61426bb0416b6dba78213c",
+      "statement": "assessment() prints the cache path via cache.relative_to(Path.cwd()) after writing the CSV, so running the script from a directory that is not an ancestor of the repository raises ValueError after the cache has been written.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L163-L164",
+          "version": "repo-lines-v1:sha256:362e6412a24d71f9e788f45e7d6935af2dd0b25bc3fb3a3ba2ac5dd102559c9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlY2JhYmY3ZWJkZDdjN2FlMzc1ZWM4M2ViODk3NGM2NzQwM2EyZTMxYzQyYjU1MDg3NDVhZDFhMmIwYTcyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk5MjA1M2E0MTA4YTQzYmU1OGViZDg2NTA2Mzk2NGEzZWQ5ZTFjNGNkZjU0MzJiZDc4YTAxMGJhN2RhY2IxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUzYWNiNDE1NDNkOTA4NWZhODQ5NmU3MDM3ZjZlN2E5OTdlNzY0NWY0MTE3MmJjMjk1ZDQ0OWQ2MDIzZDY0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RiYTdkNWM0YmM2ZDgwNGY3NzBjM2MxNmI3N2JhYzEzNDcyNTZhYjY5YWRlNWEzODdhNWExZTk1NjI0NTRhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_146269737b164c8d96595d25ebb79d26",
+      "statement": "There are no automated tests for analysis/; validation is manual, by running python analysis/benchmarks.py summary once the cache exists and comparing the printed output with docs/improvement-benchmarks.md.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/README.md#L1-L21",
+          "version": "repo-lines-v1:sha256:e258b49034b14df245879b322fb220872f31bf0405c01419ee11837193f21131:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMzNjOTRhOWM4YzA5ODVmOWM3NTk5MzUxMmJkNjNiNjA4NzMxNmU0YTcxNjMzY2EyMWQzZDgxZmQxNjExMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2MzNDIzNDljYTg3YmI0MjlmZmM0NGMzYjcyN2U2YzMxZTI0MzlkMjllYTUxMmUyNzg4ZmIwYTczMmQ0ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0NzA3YmQ2NjI5Nzg2ZWJiNGQxNzRmZWMzNjEyMjA4MzY4ZjZkOTQzMmFmZTdlMTY5ZjA5NmI1MzFkZWEzNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6f5307715da48869c0d245834591993",
+      "statement": "benchmarks.py writes its output only to stdout; docs/improvement-benchmarks.md is maintained by copying the printed tables, so the published figures are snapshots of a specific run.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L1-L8",
+          "version": "repo-lines-v1:sha256:ed74b6707bb6cb629b22816cc7fe2e37fad03a54d2200e05c63ad0c0b556d4a1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg2MTFhMDI1MDA5NzdhMTExODQ4Y2MwZWY2NTQyYTI1ZjExOGJmZGM5NjE3MTRmZGUzMzJkNzM4ZDhhOGYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        },
+        {
+          "resource": "repo://docs/improvement-benchmarks.md#L42-L45",
+          "version": "repo-lines-v1:sha256:33110c9c3477b50d8ed3a29918f83a97b89a0d1abd95202660009cad8d9fb18c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI4Nzc0ZjQ4NzMwY2U5MzczYTUwZWYyMjU3NDllYTE4OTFmMmM1MWIyMDQzNDRjZjAyZTAzOWY3YzU1OTI3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdhNTk5ZThiMWQyZGVmZmNmZWE5OGIzOTMwODVjNTk3N2E5NWFlODc5ZDljOWM1ZjJkMGExYTAzOWU0OGJmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ5YTFlYWI3ZDQ3OWY0ZWJkODc0NmI5NDdjNWJhNjhiMDFjMzcwNmI2NDk1YTdiZjRmYWFlNTc4YzAwNDZmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:14:53.212Z"
+  }
+}
