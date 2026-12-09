@@ -15,16 +15,15 @@ dependencies = [
     "openpyxl>=3.1.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "pytest>=8.0.0",
     "pytest-cov>=4.1.0",
     "ruff>=0.8.0",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+# No [build-system]: this is a flat Streamlit app, not a package. Hatchling found no
+# package to build, so `uv sync` failed on an editable install (removed 2026-08-21, #1).
 
 [tool.ruff]
 line-length = 100
