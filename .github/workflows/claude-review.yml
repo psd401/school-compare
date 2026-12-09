@@ -1,0 +1,17 @@
+name: Claude Review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+jobs:
+  claude-review:
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write # caller must grant; org default token is read-only and reusables cannot elevate
+    # Dependabot-triggered callers cannot grant id-token: write to the
+    # reusable — startup_failure. The reusable also self-guards; both needed.
+    if: github.actor != 'dependabot[bot]'
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@406c3d2a3881c95086e2b92981b95992e78344d8 # v1.21.0
+    secrets:
+      BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}

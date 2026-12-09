@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:24e6e419968e0d71f29602cd3b34fd37bbeea0e70c506748f71305b28af5afe0",
+  "claims": [
+    {
+      "id": "claim_bce03c3e70364d3cb8501426858db671",
+      "statement": "Assessment, graduation and demographic data models carry an is_suppressed flag that defaults to false, and suppression_reason defaults to an empty string; the derivation of the flag from source data lives in unverified src/data code.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_models.py#L117-L128",
+          "version": "repo-lines-v1:sha256:bc4052c5f2ee4ec5587a41e746eb5f182436126f647b58ce26dfad9c21ecaf9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmE1M2NjM2E5YTM0MmYzMzU0M2ZkMmFhMzI5YTdhNzY1YmFmZGE1ZTZmNzlkMmM5NWIzZWYwZWI4ZjEzYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YzU1NGIwMTUwMTdkMDE5NWU4NTZlYTlkZWQyZjE3YWM5ZDYyZjY3MTRhMWQ5YzhmNjE4ZDA5ODIwNWRhMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjFhZGFjNzViNGQ0NDEyNzIyZDU1NjU4MmZiMTMyNmYzMWUyY2EzYWEyNGEyNDY3MGY0ZGI3NDRhMjA2MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhN2YwMmIyYWNlYjI5OGQzNGU0OTZmNDJkMmJhMTU5YTBhM2E5Y2UxODZmZGZlYTFkYjRmMjU1MDIxNGRmNDYifQ"
+        },
+        {
+          "resource": "repo://tests/test_models.py#L131-L158",
+          "version": "repo-lines-v1:sha256:70efc670bd166fab706dfb050d94c367bc40cff35444c28eb1ebd7b0c8180637:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NzQyODYxYTc4MDdmODJkOWI1OTQzNzgzZGVjZGNjYmI5OGY0MmM0ZmI4NWI4MTU0MTFkYWI0YTc4ZTRlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYTI1YmE4ZDAzNjgzMzJiMTgxOWQxOGU4NGZmZjQyOTJjZDkxZGNlMTExZTJmNTUzNGE3YTUzMWFlNjQ3YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YzFlYjBhOTUzMGYwZWY5ZTE3MDZkZDg5ZWMwNGIyNWU4NzE1MDdiOGViY2FmNGUzNzNlMzhjOTU2NDhkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YWZhNzkyY2NkN2E2ZmQzOWFkNGI4MDkxOWVhM2QxOGJmMzY5YTk4YjZhNjBiNjU1NGVjMmYyMzJkZDYzMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8682f19f36bc4e7294b2ec1fe80448ad",
+      "statement": "The chat get_assessment_data tool marks each suppressed subject with the text '(suppressed*)' and appends a single footnote '*Data suppressed to protect student privacy (n<10)' when any returned row is suppressed.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L295-L311",
+          "version": "repo-lines-v1:sha256:5a2591d8d883f52078a24ce066fa114ec36bbca9e7f2a3d37ba9891f1d64f9eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNDlmOWRlZGIxMjcyMzE2ODk4MzRkZjViODY1OTVmZmI2MzE2MTcxMWFmZDM4OGVlY2VmZWMxNzcwNTA3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzdlNzg0YmRlODU5Y2Y1NzZkOTIzYWEyODAyZjllYTc4OTg5YzUyNTc0YTdkYWI3MzQyOTg5MTU1MzkwNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZTVkOWQwZWQ5ZGRlM2M3NTM5Zjg5YzFjYWYwNDJlYzJlOTZkYWFkOWNkN2ZiNjBmYWFkZTNiZmRkMDgxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb548f96917c4477bb2353ae65f2a1ea",
+      "statement": "The chat get_graduation_data tool marks suppressed cohort rows only for the All Students group and appends the same n<10 privacy footnote when any row is suppressed.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L367-L375",
+          "version": "repo-lines-v1:sha256:b7f781a170555c43630f4ff420161b6cace7028fd7caf7c80c31a2184228b1cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdlNGQ4NDQ4NmQxNWI0ZWYzNmZhZjZmNjQ1ZWE1ZjZjYjM5ZjZiOWUzNjE5NThkYThlZDg5Nzc0MWQwMDA0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhjN2U3ODRiZGU4NTljZjU3NmQ5MjNhYTI4MDJmOWVhNzg5ODljNTI1NzRhN2RhYjczNDI5ODkxNTUzOTA1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzN2ViOTI4YjI0YTE1NWFhNzY4NDVmMzgwNDAxMGE5NWIzYmIxYjQ4NTZjZGQ4MDg1ZjM2YWNkYTg3NTBkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwZDE4MjU5ZGZlZGQwOGMzYjViOThhZDJmOTQ3NGEzMzEwOGU3OTIxMTc3N2RkNTkyYWI4YTBiODNjZDAzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4626ba6bc3fe43f2b899c97a978b4649",
+      "statement": "add_suppression_footnote returns the escaped text '\\* Data suppressed to protect student privacy (n<10)', and the Comparison and Explorer pages render it as a caption beneath achievement charts and tables.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L233-L233",
+          "version": "repo-lines-v1:sha256:9758303c2e5356003f618ca0fb276a3bb12038ee350e1d108f962cc421a167c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1ODMwM2MyZTUzNTYwMDNmNjE4Y2EwZmIyNzZhM2JiMTIwMzhlZTM1MGUxZDEwOGY5NjJjYzQyMWExNjdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1ODMwM2MyZTUzNTYwMDNmNjE4Y2EwZmIyNzZhM2JiMTIwMzhlZTM1MGUxZDEwOGY5NjJjYzQyMWExNjdjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM0NmM2ZDk4OTQwYmU3NjhhMzYwMGViZWFjNWQxYzM1MjMwNGNkNTc1NmQ3ODdmODRjZjEwZDUzNjk2NTA3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjYwNjA3ZTdlMmZmNGZlYmUzNDNkNGM2ZTk2NTRkMGUzZTg2NTQ5MzJiNzQ1ZmJiMWViZmM3Y2QwYTRmMjNiZCJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L273-L273",
+          "version": "repo-lines-v1:sha256:9758303c2e5356003f618ca0fb276a3bb12038ee350e1d108f962cc421a167c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1ODMwM2MyZTUzNTYwMDNmNjE4Y2EwZmIyNzZhM2JiMTIwMzhlZTM1MGUxZDEwOGY5NjJjYzQyMWExNjdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc1ODMwM2MyZTUzNTYwMDNmNjE4Y2EwZmIyNzZhM2JiMTIwMzhlZTM1MGUxZDEwOGY5NjJjYzQyMWExNjdjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAyM2Y1OGNhYmQ3MmRlY2ZkMTQ4NWFjNmIzN2QzZWI2YWFmOTMwZDk3MWI3MTAyNWRkNzY4MmQ1YjUwMGZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA3NjNhOTNlNjUwM2Y1NzNiMTJlYzYwNTIwNmEyOTIzYjI4ZGZjOWI4YjdlMzQ1MzFmODI3NThjYTZjY2JlZCJ9"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L1008-L1010",
+          "version": "repo-lines-v1:sha256:ecc23ef356de949790aabd6d660708bf7ff01de4eb2474ed4d34e88a1a3b34e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYzMDM0YzRlM2YxZGFlY2MzNjk0ZjIyMDUyNTEwMzE5M2NhNWRhZDZhMWUxNzQwNzc5MjMwZGVmNmZlOGU1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVkNzUxYzRiMDIyNjYzYTFiOGIwM2VkZDcwYTBmNDYwMzFkZDk3YmYzNGY3ZWQ2YWIyMGU5NTQzYWVhYjFmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhNDBiN2JlMTQ0ZDhkY2Q1Zjg1NTc0ZGEyMmQ2NGRlYzkzM2Y1NTgxZjQ2MjFlYzIyMDQzOGE2MmM5NGE2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7af2a1f53a14805b31b30d821f935b5",
+      "statement": "The achievement comparison chart adds a gray '*' annotation above each suppressed bar, but it plots a missing proficiency rate as zero (proficiency_rate or 0), so a suppressed row with no rate appears as a zero-height bar marked only by the asterisk; the score-distribution chart uses the same zero coercion.",
+      "evidence": [
+        {
+          "resource": "repo://src/viz/charts.py#L108-L118",
+          "version": "repo-lines-v1:sha256:835813ee79d90f481f3cc0ad8910f08e5dbe878a8092aa2ab8e7482b18293519:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMjNmYTExN2MxZjc2NmRhMTg3OTU5YmY3MDY2OTlmNDUwMWQyYjExOTkwN2E2ODBiNTllOWM1MjU0NDYyYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTE1YTU2ZTU4ZGNmNjY2ZmZjZTg5NjEyNTFmMWQwMTE2NmJhYTk3Mjg4ODAxMzgwMmNmYWJiZDBhMmZlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNjJmZTU0ZDM2MDY5NjM2ZDJhN2UxZWQwNjQyYzUwY2I0MmU0MTNhZDZlMmM1NmJiYTRkNDVjZDQ1NTZjN2EifQ"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L49-L82",
+          "version": "repo-lines-v1:sha256:b5c67f345ed4dd728fadf8b88aebdbe353f8ebb96ea544cfdd9cf76a7c6e7617:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMjgzZGE5MDQ0YzQ3YTRkMjJkMDY4NDRkMTg3OTQ2ZWMzOTZjNjhiYjcyNzFlOGFhNzk2NDY1MTY5MGIzZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YjY2YzVjMjIwNzJiYjU0MjM3MGVkY2RlOGE3YWQ3MjhjZmE1MGQ1MTVhMWNkMTYzMWIzZWIyZjJhNGY2OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMTA5ZGIwN2NlODc4ZGNjNWQ5OGY3ODYzNWVjNWYzY2E5N2E1MjkxOTY4Nzk3NzQxMDFmNGVkMWQ3NTY3YTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c2420d207dc41fe8e9feecec2ab5fe6",
+      "statement": "The subgroup proficiency chart removes groups whose rate is None, and the Comparison and Explorer pages then list the removed subgroups in a 'Data suppressed for' caption; if fewer than two subgroups have data the pages show an insufficient-data message instead of a chart.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L261-L276",
+          "version": "repo-lines-v1:sha256:2a6611333aa32e5f59a902381d12a360139579c63e5a3bbc016b5006a4cf3c4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTUxMzM4YzVhMTZlNGRiM2ZlNDEzMTUwMjViZjc5OTAyNDU2NjUwNDlhY2U5YTQyOGYzZWM5ZGQwMDBiYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMDFjYzIyNjk4MmE4YTgzNTMwYjkyMTU2ZDc1NjFlOTE2YTI2MjM3YmVkNmUyYzlkMTFjODJiODlkM2ZmZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjODNmYmY5ODA0MjllYjIzY2JjMDRjMmJjN2UwM2E4ZWNhNjNlNmNiYWNhNzZhNzk0YmFmNTkxNjg5YmIwMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMTJiZWI5MjNkODdmZWNiMTI4MGQzOWZmMzJlMzkyOTZlN2IxN2M2OWIwYjEwYmE0ZTQxNDYxODdmZmZhN2MifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L314-L337",
+          "version": "repo-lines-v1:sha256:7ee2ba6921c79123cd40c39266f38b8106dc35523ac9f4e210bcd4d32edf64a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZDVhZDUwN2I5MzIwNjcwZWQyOTFkMTRlMTE1ZGE0MTk2OGZkNjQwYzlhZmZlZjg1OTk5YzQ1ZjZjMDdlNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZWI0Y2JkZTU3MTE3NTFlZjMyNjM1MmMxZWFiNWFlMDZmMjAxYTFmMTg4NzkxMmUxY2ZiMmI3ZDk0N2FjOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYjZjNDFiNjk4M2M0MTUyZWQ4NDcyY2Q2Y2VlOTQ4NDdiMzJjOThlM2ZmYzJiOWMyMDJkZjgwZWI0YjgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMTQ4ZmViMzk1MDk0ZTZlOWEyMGYzYWNiZmUwZTliZWZiZWMyOTkyMjYxNmNiOGI4NDM2M2Q3Yzg0MzIwOGYifQ"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L657-L665",
+          "version": "repo-lines-v1:sha256:1f924bd1f8dd58bbebd4d26fb0dfaa812115efe7103cbc8ccc6cb9436b5e9e67:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZhZDZkNmM5YmQ2MTc0YTRiZTQ5MzgxYmYwNzdjNzkwOWQ4MDM3NTg3MTFhNjI1MjhjOTZkMTllZTQwMmRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NmNzQ0NDdhMWQzNGQ3ZDhhNTE0NTg3ZjhhOTI1MGM3MjUyZTMwNDBhZGE5NTU3NzBiMGM4NmMyYmU4YWI1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBiMTE0NjJiOWY5OTI4Zjc1ZmUxNWM2Mzk0NjcyODFmYjE4NGM1ZDE5ZGU4MTBmMGIwY2MxYzhmZTI0YWIxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM4OTZlYjUxOGU4ZTdkMzZhNDViYTgxNDc0Zjc1ZmQwNGFkYzRjY2U3YWY2ZjIwNDQzMDExZmEwZDdiMjBiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_88a5375ab43f4bb0911e79dc3658021a",
+      "statement": "The Explorer metric cards render 'N/A' for a missing ELA, Math or graduation value using an explicit 'is not None' check, but its summary table and several chat tool lines use truthiness checks, so a real zero percentage or rate is also printed as 'N/A'.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L205-L227",
+          "version": "repo-lines-v1:sha256:90cd5e9792fe20aa37cd74f7d06ce5e3ba4898b5f108e4faace1cd700e1190d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MWMyNTQ3NDE1MDAxZTA4M2JhODE2MDllM2I1NTIwMGI0YmFjZTRkOTY3MDdjZGE5OTQwYzExMTQ5NTVjMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MzkyZDhjNDNlMTA2OGNkMjc1NmYyMzA4MGVjMWRlNjZkZGIzMTIzMzlhMDYzOTEzOGJiZTQzZDQwMjIyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5OTIwM2U4YjdjYTgwZTlmZDAxMGIyOTcyNDg3YTBmNDQzNjEyOGE1YTFiM2ZhNWIzZTNkOTRlNGJiZWVmMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNzVlMTBmZTEzYzE0ZTQ1Zjk2NTA3ODc0OGI5Yzg4MzZjMjEwMDBlZGYxYzQzMjc5MmY5YWZkMWIxNmE0YmUifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L252-L262",
+          "version": "repo-lines-v1:sha256:6503a301b315f14a760aba47d4ed4d1eec56e9dcb7c16f62b58407b483f9f391:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMjgzZGE5MDQ0YzQ3YTRkMjJkMDY4NDRkMTg3OTQ2ZWMzOTZjNjhiYjcyNzFlOGFhNzk2NDY1MTY5MGIzZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ODc5Y2IxYjcwODdiNDlkZGU4ZjUwOWZhOWNhYTBlMjhjOTdiNjQyOGVjMjk1OTQ4MmFmZWZmYWZhMTIzNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMmRkMjU4MmU1NWQwZWViYjJhOWU1MjgyMjgyZjI3NzU5YTFmOTg5ODY2YjM2YzBmMGMwZjlmNTVkZGM5NDIifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L336-L349",
+          "version": "repo-lines-v1:sha256:a619b65006982ad830d855465a9210ddc18ff819d23c10a9df7c0f4471048e9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzViN2E0Y2IzN2QwN2FjOGVhMWUzNWJkZThiZjVjOWM5ZTFhMThiODAwOGU0Yjk0MTI0ZDczZjY1MTdjNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZTMzMWIzYTg2YWY5ZmUzZWE2NTI3MDBjMjk1M2JlMzI5MmE1MDU1MGJjZmU3ZmQxZDRiMGM0YmQxZWEyNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwZGI1MmJhOGE3YzFiYWUxOTY5NjE3NTc3M2EwYzZkZmY3YzU4Mzk5MjA5NGU0N2E5OTQyM2EwYWVmNGU4OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L370-L372",
+          "version": "repo-lines-v1:sha256:e3786e656d02d27934a80f41d69acae7d01324668d0792fddaf466ab73201422:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ViNGZlZjFkOTlkYWU5NmUxZDk2YzRiZmZiYzk2ZDgyM2QwNTg2YTM4MzQzM2E0ZDZhODM1NGFlOTlmNjdlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg4ZDk4MGRkYjllODY0ZDI3YTcxMWNjZDk3OTMyMGU4YjIyZjZmMDA0MTY3ODY3ZTRiNDM0YjMxMDQyOWIzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdkYmM3NTdlNTE4OTRlYjViZDVkZDg4ZDU1NDMzY2E2OGVmNDIzY2Q4MjlmN2ExZjI3Y2M2NThmOGFkODA4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTExZjM5Y2I3NDBjMDUwODM2NTZlNzllM2IzZDgyYzU3YjQ1OWM1OGU1ODIxNzY0NWVhMDFlNDJhZGY2ZjVmMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d64bc3fd1c154258bc97fccaab2005f6",
+      "statement": "The Explorer summary table includes a 'Suppressed' Yes or No column derived from each assessment's is_suppressed flag.",
+      "evidence": [
+        {
+          "resource": "repo://pages/2_explorer.py#L252-L262",
+          "version": "repo-lines-v1:sha256:6503a301b315f14a760aba47d4ed4d1eec56e9dcb7c16f62b58407b483f9f391:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMjgzZGE5MDQ0YzQ3YTRkMjJkMDY4NDRkMTg3OTQ2ZWMzOTZjNjhiYjcyNzFlOGFhNzk2NDY1MTY5MGIzZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ODc5Y2IxYjcwODdiNDlkZGU4ZjUwOWZhOWNhYTBlMjhjOTdiNjQyOGVjMjk1OTQ4MmFmZWZmYWZhMTIzNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMmRkMjU4MmU1NWQwZWViYjJhOWU1MjgyMjgyZjI3NzU5YTFmOTg5ODY2YjM2YzBmMGMwZjlmNTVkZGM5NDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_313dbced82d34b1ca43449679773ed6e",
+      "statement": "The home page shows an info tip stating that suppressed data is marked with * because sample sizes are small and data is hidden to protect student privacy, and the chat page and chat system prompt tell users and the model that suppressed data is marked with *.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L130-L133",
+          "version": "repo-lines-v1:sha256:fe4d6ab40ba58b6782990db894782909a3cc0a1ea49473a8cfce322bab1570f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmOWY5NmJmN2RiYjE1YjdkYWVmMDQ2MTQ2MzVhODVmN2ZkMmJmMjM1NTJjY2E4ZDEwMTcyYmFlZTg3MjBiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmZkZjhkOWIzMjZmOWEzZDU2NGY4Y2VkY2IzYWU5ZGIxZWNlNzVhMWU1OTI1MTc0YTgzYzBkZmEyNmRjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        },
+        {
+          "resource": "repo://pages/3_chat.py#L150-L153",
+          "version": "repo-lines-v1:sha256:d427b2e6168a72aebe7c2a6b39a43c7a477e593777882487c2ac407879ea6ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI4ZDczYWY1ZGNjNDM2MmE3NzM4NThlZTM1MGFkNTRlMDRjZGVhNTIwYjI1MDVmZGRhNzhkMTVmZTg1YjI5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJmOWYzN2JmYjkwZjY2YTg4MzcwNGUzMjM2Y2I0NDQwNjQ0MGYwOWYxOGY1NjkyNmI5NWQ4ZDRmNjcxNWIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNkZjJhY2YwNmU4YzNmMDNjNzEzNWM2ZThhYzVhOWNhNTQzMmFiZTA2YTc0YWNhMGZkZDlhNTNhMDA4Zjk4NyJ9"
+        },
+        {
+          "resource": "repo://src/chat/prompts.py#L20-L24",
+          "version": "repo-lines-v1:sha256:b58c7259b55d0dd6f21d4a15a0a66c0e1205aeaa19d661ecf6c2e8caaa477d3c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlNGE4NDlhMTkxZDk5MDFjZGM3MWJlYjhiYjg3NzhmNzkwOTY3MjI4YjFhODEwMDM1ODg1NDAwN2U4OTEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhkMmFhMTU2MzIzODkwYmEwZjZmZWE0ZjcwYzRiYmRiZjY4NjM0NGY3MzNjYWRmOTY1YjQ1Y2M0NTRkNzM3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzg5NWZlMWYzZDdkNzg2MDQ3OTc4MWMyM2U1MWE1MDI1YTlmZTJkMDY2MTM1YWJlYjZhMzUyOGRmMGE4OTBiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM0OGUxNTJhZjZhMDk2YTU2MjVjY2E1ZDE4MjBiYmQzZWIzMTgxMTE5NjFkMjdiYTlhZWI2NDE1NDNmZjc2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a6c4366f74b4cceb1bcdef2e32ae15d",
+      "statement": "Spending is district-only: the get_spending_data tool returns a not-found message stating spending is available only at the district level, the Comparison Spending tab shows an info box when a school is selected, and the Correlations page captions spending as district-level only.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L374-L381",
+          "version": "repo-lines-v1:sha256:04f6f1783776d7a497c46406463740f490847eb6e8ed37be8779bbcc854bb579:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ4N2E0ZjY1YzYzM2Y5OTY2OGU2NjY4ZDRkMzIxMzdhNmZjYzY3YmFhNzYwNGU1NGVkMDkxZTI2YTI2ODVmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNkMWJiNzc0ZGQxM2I0ZWRjNTBjYWNjZGM1ZDUyMDQ2NzhmYWE5ZjM3ZDJmMjQ5MDhjZjJmZWU3MGNkMmZiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkZjcyZTNhYzI1M2U5MjAxNTFhNDZlMDJkN2E4ZTMxNmEzMWVhZjI0Y2QyNmM4ZDgyYzExM2IwYmI3N2RkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM1ZmVhODgzMjUwYTM5ZjQ0ZGVhMWE1ZjY2NWMyNDM4MTNlNmYyYjAyZGQ5NDVjZmM4NTIyNDczZjY3ZDQzMyJ9"
+        },
+        {
+          "resource": "repo://pages/4_correlations.py#L298-L307",
+          "version": "repo-lines-v1:sha256:b0166a7aa60d15c5901519b689811963c97ee380026371af1a85f678680c104d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YTM2NjZhY2NhN2E1MDUwMGVkZWQ4MWIwNGY5MDNiMDU5NGVjOTBiYjYxZDM5YjIxOWRlMzQ2NTE1ZTNkNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NmI1MTExNmJmNmY5ZjVmMTNkMjRjNDk1N2M5MGU3MDFiZDA4OTVjNzM5ZmVmNmY0ZDkwMGI1ZDc0MWU2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L402-L410",
+          "version": "repo-lines-v1:sha256:da938ac87526cdc36b65eb51218c4b7de6baaa92f97e23fd4eced858d6f33161:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJmYzU0YmIwNzBmZmUzNmI5NTU5MDIwYjQ5ZjVjYTY3ZDcyMTE3ZjM5MGU1ODZjZTFiZDE3YjVhNDQ4MTg4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ0MTRlOWEyNWY0Mzk4OTJiMDc2NDZkNDM5OWQyNDI3NjgyMDRhOGQ2MDkzMzFjNTMwM2RhYTYzNTEzM2RmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwZDE4MjU5ZGZlZGQwOGMzYjViOThhZDJmOTQ3NGEzMzEwOGU3OTIxMTc3N2RkNTkyYWI4YTBiODNjZDAzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdjMDFmYmViOWNkZThhYWVkODIxMTZlOTk0ZmZjYTU3NTBiMDEzZTk1NjQyNWMwNzI3Y2NmYTYwYjQyZDFlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_572f8f8562d042f1ac7fa2a3cdcaabfd",
+      "statement": "The chat analyze_correlation tool drops districts missing either metric before computing the correlation and reports insufficient data when fewer than three districts have both metrics.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L450-L454",
+          "version": "repo-lines-v1:sha256:23f1704759570827ba398701e55afad7b66eedd3d443ba9fbed38160bba9b5f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI1NjY1NDY3M2NiZTU4NzE3ODVkMTNlMjAxY2E1YzVmYTE2MTBlOGMyNzBlYmFjYWQyNDYyNTFmYzkyZjBmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM0YTM1NzFjZGE5YWU4ZmMzYWU2M2RiODc1MDBlZDk5Mjg1Zjc2NzczMDdjOWQ0NmFlMDg2ODliMzE0NGU5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlMzQ5OGZkMmNiNWU3NDIwZTI2ODA1MjNlNzBiYTY0NmQyMDRkYzE5NjUyZTQ3YzkwYmQ4OWExMzQ4NmIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE2ZDI3ZTcwZGQ2N2QwZDllODIyYzkxNzhjMDBjZGNmZTEyNzU3MWQ2MzA1YzJmMDRhMWU5Y2UyODkwOWE0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_509451c048e6427cb004a6e4d8985565",
+      "statement": "In the offline analysis pipeline, OSPI suppressed cells stored as the literal string 'NULL' are coerced to NaN by pd.to_numeric, because Socrata's IS NOT NULL filter does not remove them.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/README.md#L52-L61",
+          "version": "repo-lines-v1:sha256:8d7deda3c4739a0ee3529bbcd1a30c969481a4ca331569c506021499b8f5e304:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyM2VlMDgwZjUxZmUwZjc5ZTMxYTg0MjM3YWQ2NTkzOTkxMGJjMTAyMzBkYWJlNTJlNWE2MDg2YWU2NTZhYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NmRjODdjZWYxODI5OWJmODU2YWI0ZTlhZGE5ODcxOTZlZjI2ZTk0NDgwMzIyMzA4Zjc5ZWIzOTQxODk3NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2MDA1ZGI0ZGE1NzIwNDRiNzc1MjAwYWZiMGMyOGU4MmJmNTc0ZjFlZDQ3ZjIzMTczZDU5MDJmM2VkOGVkMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYjc3ZWZhNjU5MjI3ODA1MWNiN2EwM2YxMDViOWU2ODkyM2M5ZWNjM2MyNmI1ZmM2NGMzODAwZjIzMmQ0N2EifQ"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L116-L124",
+          "version": "repo-lines-v1:sha256:b21ec24c2af31284a40dca30953f3009b9b8f93c992b0356d7dd19d482f45b2c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y3NjQ1OGViZDVkNDNkY2VlZTNmNGJlZTI1ZTAyNWU3MGJlMDkzMTI3MzhiZjFjYTAzNzdlYjFkM2M1NWMyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmYjY2ZTU0MmI0YTJlODU2ZGRkMmQ2ZDQyNTVjY2MzYmI1MTQ1MzBjMTM5MmM5Nzk1Y2VkODkxYzIxZDg4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBkYjYyZjZjOGE1MGQxMzJjZWRmOTlmNWE1YzdiY2FmZTY4YjA4NGQxZDExMTE4ODBjYWQwOGJmOTExMzNmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjZGUzY2EzZTM1NDdjNWU0MGZmMjM4YzBiMGNlZWQ3ZDFiYjM0YmE2NjExYTMxOTJhOTYwODhjOGQwNmRkNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_513efcb0b5a040508ee8722738aa7978",
+      "statement": "The offline cells() function computes each cohort as the minimum of two years' tested counts only after dropping rows missing either count, because DataFrame.min(axis=1) skips NaN and would otherwise let a cell pass the floor on one year alone.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/README.md#L59-L61",
+          "version": "repo-lines-v1:sha256:298e16b1ed7190eda79e2711c136a301040cd51c16982ba45118411980b9abe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM5NzFkYTk2NTYwNjRiMjY4NTdlNDI5ZTg0NmU2ZjJjODAzMWMyMWNjMjQ4NTFlOTkyOGNkMWZiN2VlM2EyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ2ZGM4N2NlZjE4Mjk5YmY4NTZhYjRlOWFkYTk4NzE5NmVmMjZlOTQ0ODAzMjIzMDhmNzllYjM5NDE4OTc0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU4OGMxNDc0YTU5YTdhNjU0MWM1NzM3YjY0NmE0NmQ1YmVkYWM2YTZiOWJmNGE1NzczZDNlMGY4YjE5ZGI2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRiNzdlZmE2NTkyMjc4MDUxY2I3YTAzZjEwNWI5ZTY4OTIzYzllY2MzYzI2YjVmYzY0YzM4MDBmMjMyZDQ3YSJ9"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L58-L84",
+          "version": "repo-lines-v1:sha256:5af6f889cb6bdd9798f9597ed291e2a372ee2124409891ef6294b01384a13455:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOGFjMzRhNTNjMDY3ZTk5MWRkYmVhMGQ5NzM3MDIwMGI2MzI1ZDk1N2M3NTM5OWVmYWNjYzU2NmVmMTNlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMzQzNGI4Y2RhYTQxZjQzZDNlNzBlNWE2YjgyNTI0NWUyYWZjOTNiZWYyOGE3OTMzZjRjYTU0NWJiNDM4MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNzFmYTNkYjA3Y2VlNjA5NTkyYWIwMjFmMGFiZDRlNDM4OGJlY2FkMmM1YjZjNTZhMzk3YWM5MmRmZDZlNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzZWFiNTg1Y2QxMTVhZGQ0MGQzOTBhNGRlNzQ1YTUzNzA4MTI0YmYyNmY0NjMyMDU2MDJlMzE2MmVmOGU3MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f0c1ffef4554a3bb13e17caeff118e2",
+      "statement": "The offline analysis uses a tested-cohort floor of MIN_COHORT = 20, which is separate from the n<10 display suppression threshold used by the app and chat tools.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py#L28-L28",
+          "version": "repo-lines-v1:sha256:b962c562cb86c4794283d8c832ae7effba30fe1755a64689aeac55d5eaff60ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2MmM1NjJjYjg2YzQ3OTQyODNkOGM4MzJhZTdlZmZiYTMwZmUxNzU1YTY0Njg5YWVhYzU1ZDVlYWZmNjBhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk2MmM1NjJjYjg2YzQ3OTQyODNkOGM4MzJhZTdlZmZiYTMwZmUxNzU1YTY0Njg5YWVhYzU1ZDVlYWZmNjBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZiMmE0NWI1NDZhNWNkZTJiMThmODZmMWYwOGQxNTdiZmU2YzljYWE3ZjAzZjYyMmQwMTFkNmI1NTkxYmIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRmMGIwN2RmZmExMTYzZWNjOGQ3NjMwODVhYWNkNDY4ZTM3MjA2ZjcyNGFiN2NhOTc1ZWJjMjlkMDE5YTVhMyJ9"
+        },
+        {
+          "resource": "repo://analysis/benchmarks.py#L84-L84",
+          "version": "repo-lines-v1:sha256:1f3434b8cdaa41f43d3e70e5a6b825245e2afc93bef28a7933f4ca545bb43827:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzNDM0YjhjZGFhNDFmNDNkM2U3MGU1YTZiODI1MjQ1ZTJhZmM5M2JlZjI4YTc5MzNmNGNhNTQ1YmI0MzgyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzNDM0YjhjZGFhNDFmNDNkM2U3MGU1YTZiODI1MjQ1ZTJhZmM5M2JlZjI4YTc5MzNmNGNhNTQ1YmI0MzgyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRlMzllNzY1MTE4ODg2OGNiNmJmYjRiM2I2NTY3NGU1YjBjNjUzMGNjZjgwNzNjODhkMWM0NzU2MmI5ODQwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNlYWI1ODVjZDExNWFkZDQwZDM5MGE0ZGU3NDVhNTM3MDgxMjRiZjI2ZjQ2MzIwNTYwMmUzMTYyZWY4ZTcwOSJ9"
+        },
+        {
+          "resource": "repo://src/viz/charts.py#L1010-L1010",
+          "version": "repo-lines-v1:sha256:d5d751c4b022663a1b8b03edd70a0f46031dd97bf34f7ed6ab20e9543aeab1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVkNzUxYzRiMDIyNjYzYTFiOGIwM2VkZDcwYTBmNDYwMzFkZDk3YmYzNGY3ZWQ2YWIyMGU5NTQzYWVhYjFmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVkNzUxYzRiMDIyNjYzYTFiOGIwM2VkZDcwYTBmNDYwMzFkZDk3YmYzNGY3ZWQ2YWIyMGU5NTQzYWVhYjFmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIxN2ZlMzQxZGM0Y2ExZjhiMmM3N2ViOWIzZDkxNTE3ZjA4MGYwMDMyNmJkMTA0NTYwNjg1ZTVmZDQ1N2Y4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c658d9fc5a0e4f118803e5ae7edfd795",
+      "statement": "The chat test suite checks only that the word 'suppressed' appears in output for a suppressed assessment and does not verify the '(suppressed*)' marker or the n<10 footnote text.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_tools.py#L169-L190",
+          "version": "repo-lines-v1:sha256:71ece33574c2ac52cb1165c26e72b43f1bfe939c4d1ec446a015b344da6abd5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjQwZDlmMjRhODA0YWE1N2Y0NGMwZjNlNmVjZGUyMDA3N2E2YTAwYzgzOTBlMzBkNjE1MDAxYzA0NWJlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTIzNTcwMTgyMzUyZTdhY2NjZTZmNzA3NzhiZmVjMzIxMThhMGJjMTgyOTA5NDkwNjVkYjJlNzg2ZGM0N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYmIxZWRlMGQ0ZGU0ZDk3MmVkNDQ3NjM1NTJlYjk4NDg2NTg0NTFjMGZkNzk4NGU0N2E5OWNkODg4MmRjYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODUyNTA0MjU4YTNlN2M1NmNmODZmMDM3ZWY1YjUwMDM1OTc2MjE2NjcxNDNhMTcyYTM2ZjdlZWIwYjlhYmUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:14:53.212Z"
+  }
+}

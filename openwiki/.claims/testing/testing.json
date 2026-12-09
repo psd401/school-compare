@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3e560659891c4a6125228a638ad296af593c7cfbc35873229757bde4994b35c9",
+  "claims": [
+    {
+      "id": "claim_a1a6631b6a4a4ded906e3dbbf866c479",
+      "statement": "pytest is configured in pyproject.toml with testpaths set to tests and pythonpath set to the repository root, so narrow commands must be run from the repository root and collect only files under tests/.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L37-L39",
+          "version": "repo-lines-v1:sha256:6d7cd4157ad488b231b3759cd94ef8af8fb2e3599e9e58f030d06e914f5e3b0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3NmU2NDE0NjVhNjU1MWU5ZTljZmZkN2ZhYTFlNmE0MmY5YjcyNDgwOTgxM2M5MDNkN2VkY2I1MmYzMDA2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAzMWRjZTkzNzE1ODk2YTdhMmEzNGUxMDM1YWM3ZjFhMGY5NzBjNzhlN2NkYWI1ZTk4YTFmZWJjMjRjZmEyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUyZjZmNTE3NjBhOWMwMDg1Y2I2YThhOWJlMWM0YTBjNzhhNDFlYjkxOTZkNmIwZjA1NGUxYjMwYzdlMjJmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2285b473d6a456db708d3ca0e19caa8",
+      "statement": "The test suite comprises six pytest modules with 32 test classes and 132 test functions in total; per file, test_tools has 3 classes and 24 tests, test_grade_levels 6 and 23, test_combined 5 and 19, test_data_resilience 6 and 19, test_models 9 and 22, and test_client_helpers 3 and 25.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_client_helpers.py",
+          "version": "repo-file-v1:sha256:621ff47d6fd2c73e6766aae54939936c6251b4b7630ee2f70af666b9a34698b6"
+        },
+        {
+          "resource": "repo://tests/test_combined.py",
+          "version": "repo-file-v1:sha256:3b116b0cdd732a653e15a2fb4db5d6dfaee55dde9558dadc07eeb3e87cca56ac"
+        },
+        {
+          "resource": "repo://tests/test_data_resilience.py",
+          "version": "repo-file-v1:sha256:ece421bbf61116350470b26ac1ec5fe94cdde5f3373671bc802b30e03fa036f9"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py",
+          "version": "repo-file-v1:sha256:5885f6da1d715d1ad6d2c841a6ba9fb1db8d7181fcccec00255008898bc59c7e"
+        },
+        {
+          "resource": "repo://tests/test_models.py",
+          "version": "repo-file-v1:sha256:17f0676158fce9b59eac616f9965bf8ee88a97a7d8bc8d42c2fd34e7f69f12f3"
+        },
+        {
+          "resource": "repo://tests/test_tools.py",
+          "version": "repo-file-v1:sha256:93a3cc08e3afc35448f3753d24910c41f664fe79ce7f3c777b8d10e8179721b1"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed5cf1b3c784467090864e74d5f31804",
+      "statement": "The tests are fully offline: the Socrata client is replaced with a PropertyMock on OSPIClient.client or _query is patched, and chat tool tests patch src.chat.tools.get_client, so no test calls the live OSPI or data.wa.gov API.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_data_resilience.py#L17-L37",
+          "version": "repo-lines-v1:sha256:8f7cb3ceb196df3ae923ee0cc6f3ce94c9d343aa17e435a0073b8b2fb1a1a89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMTNjNDgxZWUzYmJkMTJmODY0ZmRmMWRiMGJiOWU0N2VlMzU5ZGFhMTgwODBjZGY0YjgxNzJiZTBjNWVlYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MThiMjEyZWQ0NmJmYWI2Y2YyNzFmZjJjZGI4OTZhODAwMzhiODRkYmJkMGFkZTZlMDRhZGQyNDkzYWU0NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjNDQyZjg4NjAzOTJhMTY0Zjg3MjY4NWE4N2U0ODNhMWM1MTc3ZDIyZWE4YjNiMjljMTU1NmVjYTY5M2I0OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3M2Y3YTg3YTQ4MmM0NWY4NTJiNWQ1MTk0MTIwZWVhNWUzZTlkOTYwN2ZlM2MyMGEyNjFmMWZlOTJmNzMwN2MifQ"
+        },
+        {
+          "resource": "repo://tests/test_tools.py#L72-L80",
+          "version": "repo-lines-v1:sha256:4ba45f0da2f6e8495ffd984dbffd857d99a5416e600b602cbaf868e29fd2bb48:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RiNmJjODUxOTdmZjhjY2Y2MDAwODhhZjZiODk1ZTQzNDE3YzEwYjUzNmQ3OWMzNjc5NWM5NTYxOGVhYzE4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkxZjE0Mjc5OTNhYTYyNGQyOGY3YWM1NDU3MmI2OTI1Mjg0NGVjZGRlNTBlMDVhOGM5ZDVkMWY3ZDIyMTAzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZhZWUwOWJmNDdmODJiMjFhMzY4ZjdhOGEyMGU4NjVhOTlhMTY5OWUwYmYyMzhhNjA1MDE3OTk4NzIzOWMyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM0OGI4MGM0ZDI5NzJhYzg5NmJjNmNmOWQ1ZDQ2Y2U5MTk5OTFlNGFhZDc2MDBiMDRhN2I1MWI4ZGRiZmEyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0e09da4fdac4cadb2b59a77d2cd5cce",
+      "statement": "The grade and student-group tests compare settings against hard-coded snapshot sets of API values observed in the 2023-24 and 2024-25 datasets rather than querying the API, and they assert that grade query values are codes such as 03 rather than display labels.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_grade_levels.py#L1-L37",
+          "version": "repo-lines-v1:sha256:7422e62692149e7396071ee58feb2e210f900e9565f0151607dedd7857f33a02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NGU4ODU3Yzc1M2EyNzIzNTVkZjg5MmQ1YTZmYTZmMzNhNWZlNWU2OTNmMTllN2NkYzc1ZGI1MjkzZjJlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MDI3MjI1MmRmOGI4MGYxYzZjZWZkYTg1MTM5NjRjZjYxZmYwMWNhMDBmNjFlNDI1NjllNmI5YjMwMjA0YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODZkOTczZjA3NmI1NTVhYzljZTNhZTMzOWE3OGVlMDcwYjEzYThjZTQwMWYyZDFjNTc0NTUyYzQxNWMyMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2894ca650b184e9abc31f76f28219524",
+      "statement": "The chat tool tests assert that TOOL_SCHEMAS contains exactly eight tools with the expected names, that GEMINI_TOOLS is a types.Tool with one function declaration per schema, and that the organization_type enum (School, District) survives conversion to a Gemini declaration.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_tools.py#L18-L69",
+          "version": "repo-lines-v1:sha256:20ee3531af8ed830dadaf1b567221a48d6323b64d285d6fadada5a2de6ae03cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzNlNTI4MjVlOTBiNDQ5ZDQyMjA1NTE2Yjk3ZWFiZjk3N2IzYWJhMjgwY2ViODc3YzdkNTllMGJjMGVjOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODc5ZTU2NDk3YjAyZWU3MWQzNDcyNTZhMzdmOTU5N2FkNDNiYjEyYjFjZjFmMzUxNjRjYjI1ZjQyODJhMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjM2MyYzY2ZTAzZDRjMzMwZmRhNWJlNDdiMDFkYTczNmQ3NTNjMmVhOTYyODEwZmY1NGQ2OTk3YjUwNzNjMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlN2RhZjk2ZDQ4MDE0MDA1MzZhODQ2MjI1YjFkNDFjNWIxYzcwZTYyODQ2OWExMzVlNmZhM2Y1YzE1MDZiMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c965535eedb41fab40197c3b45556f8",
+      "statement": "The execute_tool tests cover no-results and with-results output for search, assessment, demographics, graduation, staffing and spending, a spending-trend case and the Unknown tool fallback, but there is no test of the analyze_correlation output (correlation, R-squared, interpretation, top-5 list or highlighted district) and none of the include_categories block of get_spending_data.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L425-L436",
+          "version": "repo-lines-v1:sha256:4be35a528d6cfa4887506aeefdf7d5d8e74c76943ce02c3d20445bf5b9709bab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTJlOTkxYzBiOWMxZWQwNjQ4YzNhZjQzZjUxNDU3ZDkwNjFkY2I3NTllOTZmMTFkMzlkMTcwNWViOTUwOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGU3YmI2YWQzNmM2MTlhYjFmMmIzYzJiNDM1NWM2MWU1YjU1NzcyYzgyZTY0ZTViZWRmZmRkNDljNDM3MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MzVlYjM4YTRlNTg1YTg5M2Q3MjhlYjczZmM0YWY4MWY5Zjk5YmI2ODY3NTRkODE5NTM5NWVmYTNlM2EzNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDZjNGNmZGQ5MWZmNTY4MDNkZDFkZTQ5NjQyZmRhMGUzYjgxMTAxOTVlNzMzYTA0MjViYTA2ZmNmMjZlOTIifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L438-L515",
+          "version": "repo-lines-v1:sha256:6b9099f5c00775c9026be5fd559cfcbfd836abd8828b10f50a3f4ccae4e0a49b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YmM5ZDU5MGQzNWMwNjc5YzU5MWI3MWJiYTFiMDZlYTA2YTRlYTJkZWM1NzYxZjUwOWUyYWU2YzZkNTZmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGU3YmI2YWQzNmM2MTlhYjFmMmIzYzJiNDM1NWM2MWU1YjU1NzcyYzgyZTY0ZTViZWRmZmRkNDljNDM3MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZTkyZmMzYTc0YTQxMWU1NWYzMTZjOTNkZTAzZmQ0NWZhYzY3NWFhNzRiNDY5OTg4M2QzMWY4MzBkZDVkYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MzQxMzFhMjBmMmY5YWRkMTAxM2VhZTUzOTVmZWVhYzRiNGI4ZGJiMDc4ZjJhMTQzNmY5ZTU3MjZiZDdhMDgifQ"
+        },
+        {
+          "resource": "repo://tests/test_tools.py#L72-L362",
+          "version": "repo-lines-v1:sha256:5e8f992bc4c8aa6196c3009c895973ad3c91b573530e9ef0579098e2a189d5b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjkxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjZGI2YmM4NTE5N2ZmOGNjZjYwMDA4OGFmNmI4OTVlNDM0MTdjMTBiNTM2ZDc5YzM2Nzk1Yzk1NjE4ZWFjMThjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMDVjMzQ5M2ZlOTMzMDdkZGRiYzc3YWNhMDAzZDVhMTJmOTUxYTRiOTIzMTk5NTJlZDQ4YTllNmQ3ODMwNzhhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZmFlZTA5YmY0N2Y4MmIyMWEzNjhmN2E4YTIwZTg2NWE5OWExNjk5ZTBiZjIzOGE2MDUwMTc5OTg3MjM5YzI0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0da38c31802a468fa35b2f315fd0a70a",
+      "statement": "The suppressed assessment chat test only asserts that the word 'suppressed' appears in the output, so it does not verify the (suppressed*) marker or the n<10 privacy footnote that the tool emits.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L297-L311",
+          "version": "repo-lines-v1:sha256:6a55fe7dee01a792c41f69ed7f1854637185f996c73e643cb54557db3f305916:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNmJlNWY5NDBjYTQ0NmE5YWU1MjUwMDQ0NGI0OWViNTYwNzc4ZjVmZDJjZTM3MWM3YWQzMzhhNjg4MDYyNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzdlNzg0YmRlODU5Y2Y1NzZkOTIzYWEyODAyZjllYTc4OTg5YzUyNTc0YTdkYWI3MzQyOTg5MTU1MzkwNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMDJiZWU2ZWZlMGQyZTg1Njg3M2Y3Y2FlNDY1OTFkZjc2Yzg2NjFmNWZkMjBhMDAyYmRkOWNlZGNiYWJiMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIifQ"
+        },
+        {
+          "resource": "repo://tests/test_tools.py#L169-L190",
+          "version": "repo-lines-v1:sha256:71ece33574c2ac52cb1165c26e72b43f1bfe939c4d1ec446a015b344da6abd5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjQwZDlmMjRhODA0YWE1N2Y0NGMwZjNlNmVjZGUyMDA3N2E2YTAwYzgzOTBlMzBkNjE1MDAxYzA0NWJlNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTIzNTcwMTgyMzUyZTdhY2NjZTZmNzA3NzhiZmVjMzIxMThhMGJjMTgyOTA5NDkwNjVkYjJlNzg2ZGM0N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYmIxZWRlMGQ0ZGU0ZDk3MmVkNDQ3NjM1NTJlYjk4NDg2NTg0NTFjMGZkNzk4NGU0N2E5OWNkODg4MmRjYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODUyNTA0MjU4YTNlN2M1NmNmODZmMDM3ZWY1YjUwMDM1OTc2MjE2NjcxNDNhMTcyYTM2ZjdlZWIwYjlhYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c378a5830c9541fe90cbdb7ef6b62fd5",
+      "statement": "The model tests assert that AssessmentData defaults to is_suppressed False and an empty suppression_reason, but they do not test how suppression is derived from source data.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_models.py#L117-L128",
+          "version": "repo-lines-v1:sha256:bc4052c5f2ee4ec5587a41e746eb5f182436126f647b58ce26dfad9c21ecaf9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NmE1M2NjM2E5YTM0MmYzMzU0M2ZkMmFhMzI5YTdhNzY1YmFmZGE1ZTZmNzlkMmM5NWIzZWYwZWI4ZjEzYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YzU1NGIwMTUwMTdkMDE5NWU4NTZlYTlkZWQyZjE3YWM5ZDYyZjY3MTRhMWQ5YzhmNjE4ZDA5ODIwNWRhMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjFhZGFjNzViNGQ0NDEyNzIyZDU1NjU4MmZiMTMyNmYzMWUyY2EzYWEyNGEyNDY3MGY0ZGI3NDRhMjA2MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhN2YwMmIyYWNlYjI5OGQzNGU0OTZmNDJkMmJhMTU5YTBhM2E5Y2UxODZmZGZlYTFkYjRmMjU1MDIxNGRmNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f983f9542c0541e99644ac3d7605113e",
+      "statement": "The metric registry tests hard-code len(METRICS) == 19 and len(SCHOOL_METRICS) == 10, require every entry to have label, category and format keys, and require school metrics to exclude per_pupil_expenditure and graduation_rate_4yr and to be a subset of METRICS.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_combined.py#L15-L60",
+          "version": "repo-lines-v1:sha256:542aeed1f09a695812112792c6674f44130d2d03626537540ea0e88a56e7b1f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NGMzNjZiYWEzNTQ0NjJkOTI4N2Q2Njc1Y2ZjY2U4Y2U5ZDVkNmRiMjI3ZGRkZjM2ODczNTFiM2Y1ZmM4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MGQ1YzA1MTQxMGUzYjhlY2IyZTYyYjg5MzQxNDViOWRhNTQxYmUxNzZmNDc5NGI2MzJhNzM1OWU1NzM1NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4ZmMxYmJlYjlmMWE1YzQyOWI4NjIxMGZmZGY4YWZjNTU4NzRhYjcyOWIwMWZhYzY5MjNjZTJhZmQ3ZDNhNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee8a9f7e19f74ad28880ab40e3ed6506",
+      "statement": "The metric format helpers render currency, percent, ratio and enrollment formats, and both NaN and None values are formatted as N/A; unknown metric keys return the key as the label and the bare format {}.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_combined.py#L63-L103",
+          "version": "repo-lines-v1:sha256:48c88946a5eb788fdea8563652697cc2bd2a7fd31bfa9053c512c461be411eb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZGY2MTY4OGRhMzFjYWM3NGM4NDQ2ZDhlZjI4NzM3ODAyZDBkNjcwYmM2NDdlYWYzOGZkMmMzNWM2OTYzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDRmZGNmODM2YWMyZWY2OWIxMGM0ZTVjOGMyMTRjYTZhZDE3MTY3ODIyMTgzMDE3YjBiOGRkNGI4OTYxMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZTlkNjRmNjllNDFjNDNkMjM1NTUxNGQ0YWY4OGU5MzU3ZmM4NjU3YWI5OGVmY2IwMjM2YjNiMWJhYzdhNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eea89c752bd4449cb263b55e6d433a96",
+      "statement": "The data-client resilience tests verify that _query returns an empty list on connection errors and on generic exceptions, and returns the data on success.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_data_resilience.py#L16-L47",
+          "version": "repo-lines-v1:sha256:41a3249e0c91531d7adfdff57fd2fca9f01407f38f26806697e428865e27e32e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZTA4NTIwNDg2ZWI3YjJlNjliOGVkOTY4MGUxNzQxOTU5YjIwZjBjNjdjNDdlYTIwOGE4YjAxZjJmNmE1MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmODU5M2MxYjBmMTljMGYxMTc3NmNhNjA2N2Y3MWExMzY0ZTdlNThkNmFmYzY2NzRjZGE1NjNhN2IwYTAxNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZGYwZGU4ZjBmNDhkMmIyNzM3ZDdjYzdkNGExZTMxYjk4NWI5M2UyNzUyZjhjYWQwYjNjMmMyOWMxMTE3YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_51a2cabcad404f24836cfe11b5def3cb",
+      "statement": "The resilience tests call cached client methods through __wrapped__ to bypass the Streamlit cache, and they verify that demographics percent_of_total is None when enrollment is zero or None and computed (50.0 for 500 of 1000) otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_data_resilience.py#L54-L114",
+          "version": "repo-lines-v1:sha256:634a9beea7b5c48a5871decaa93eba8e9076bdd07fcbaf3f09ad1b554a4272b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NzY0MjVmZjkzNTk4YWQ1OWU2M2QzOGQxNDkxNGY0NTViNjkxYzQxMzFmYzE0MmZiOWYwNGIxYTQ0NjQxODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNDExZmJkYzQ4MGUzN2QxYjFjN2U1ODkyMjYwNTlkYTM4MDM5MjkyMGIzNDFlYTY1OTdhNjM1OGRlOWExOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMDI1YmE1N2ZlNjg0ZjU5MzRiMWY0MGU4ZmQwNDk2MGIyNzU3NTM5Nzk5YTMxNjdiYWVjYTI1ZDhjMzBkZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3acddef1709d46deb77a794a8e863ca5",
+      "statement": "The pagination tests verify that _paginated_get stops after a short page, stops at max_total, returns the pages fetched before an exception raised mid-pagination, and returns an empty list for an empty first page.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_data_resilience.py#L165-L220",
+          "version": "repo-lines-v1:sha256:62c2c4c87ab9ee747c37f4a80095bb2374478be746f426291671bf7ce4811975:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZTQzZWY5YWVhN2M0OWE4YTdkNWRlN2Q2ZDZmMjBlMTQ5YjRjMThlMmM2YzViNjk2YzU4NmViOTQ4YTE3MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NDlhZDY4ZTYyNDlmZTNmNzlkMmU4OTEyZWViNTA1OTI5Mjc0MTY3MzQzMWZhZWRiN2YyY2M0Y2EwZGNlMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNThmNzYwODhjYjhjY2ZkNzg0M2U0MDlmOGRlNzllYzEwYTJhODYzZjdlYzkzZTA1MzZiZDliZTQwZjMzZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39999bab8f52415799e126c532172c1c",
+      "statement": "The spending-trend tests verify that the F-196 year range is detected dynamically from per_pupil_YY-YY CSV columns, including columns beyond the old hard-coded range, and that an empty dict is returned when no year columns match.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_data_resilience.py#L121-L158",
+          "version": "repo-lines-v1:sha256:cdd7e13a8d11182867e7a2e1badfa9c5e782550ae3b4d180facd217d4bb44e00:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzN2U3MzU1MjYxYWExNWQyMWUxYjdmMmZjMGFiYjdlYWFhYjJmYTJiMWJmNzUzOWVmY2Q0MjAwNDY1OWI0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZWNmYmMyNTY4NjE3ZDI4NzAxZTIzZWQ1MGYzM2RiYzE5NTg3NmUwNWE4ZmJhMGQwMGQ4ODNlZjM3MWNlYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MWRmY2YyZjQ5NTYxNWIwNjdlODBlNDgxOWNkYTBiZmU4MTBkNGEyYTU0Yjc1NGE1ODEyNTNlMTZhYTM0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09f8addbed734fc1b909e8706cc9c230",
+      "statement": "The client helper tests pin the parsing rules: _safe_percent multiplies values between 0 and 1 by 100 and returns values above 1 unchanged, unparseable strings return None, and _safe_int truncates numeric strings and floats toward an integer.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_client_helpers.py#L34-L89",
+          "version": "repo-lines-v1:sha256:49ee137e66e3a2849a78916009e1e2f39fd5ae5d18ce4d2bf4e3963791719f7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3OTM1OWFmYWZmOTRjNTI1YWM2ZGE4MDYyZGU3ZjRhNTg5Yjg4NjQ3NDhmZjJiZDIxZTA3MTg5MDk4NTc2YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MmJiMmNiMDdmMWIzYTZiOGRmNTQ0NDkyOTQ3NWVjNzBkM2JhNzcwYThiNGYxZTIwYzkyZjU5NzU5NDJjMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OGQ3YzMxMGEwN2FkM2IyNjZjMzk4NTYyY2Y5ZDYwNTkzYTFlMWFhNDUxZjhkNWFlMGRmMTcyOGIwODRlMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:14:53.212Z"
+  }
+}

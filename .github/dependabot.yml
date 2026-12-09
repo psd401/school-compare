@@ -24,3 +24,10 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+  # Keeps SHA-pinned `uses:` refs current (psd-dev-standards standards/06 §4 Pinning).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
