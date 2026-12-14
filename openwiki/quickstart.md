@@ -6,9 +6,6 @@ tags: [quickstart, streamlit, ospi, navigation, routing]
 openwiki:
   roles: [repository]
   validation_commands: ["pytest tests/ -q", "ruff check ."]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-30T08:14:53.212Z
 sources:
   - id: openwiki-source-a2f4abc06f837a45024baadd
     resource: repo://.github/workflows/claude-review.yml
