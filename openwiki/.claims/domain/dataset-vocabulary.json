@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3d20a78d4a8a0efd570a5816967318eac20c0031bd5c93c5ed51d719ba853aa1",
+  "claims": [
+    {
+      "id": "claim_024f132a4a84422b916e20c96cfcf818",
+      "statement": "DATASET_IDS in config/settings.py maps six keys to Socrata dataset IDs: assessment (x73g-mrqp), assessment_2024_25 (h5d9-vgwi), enrollment, graduation (76iv-8ed4), graduation_2024_25 (isxb-523t), and teachers. The app's runtime code uses these keys, and the older assessment and graduation keys are labelled as covering through 2023-24.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L13-L49",
+          "version": "repo-lines-v1:sha256:246b7a87d428d9d48e060c8308e252dc03c1541f61d14054641b3ecbf2b77a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MTU1YjA0YmY1ZTE1MzJhY2M2MTc1MGJlMTEzOGVjMmMwYTc2Y2E1MjVhOWMzYTNjMGI1N2RkZTk0Y2RhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjE5ZjgzMzMwOWJmYTFkNWZhZGRiNzRkZGJlMTI2MzhlYjIxNDdlOTcwYmQxNTk5YjJjMGEzZTAzMDdhNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MzZlNWFmY2NhMjI0NzE1ODMwZDk0YmI4M2FlYWZhMjQ2ODAxNjE1NGE0OTY1YmU3NTExZDZjYzA5ZTY5YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYjQ1ZTgwNTQ5N2JjYTNiNTIwZDJiYTBkMzYyMTM3ZjY2ZDA5NTQwOWFkMGU3YWIwYjgxOGM2MTc0ZDU4ZmMifQ"
+        },
+        {
+          "resource": "repo://config/settings.py#L128-L137",
+          "version": "repo-lines-v1:sha256:93fdd4dc33dfa13bd0162195928378c5640fbc9eb00fadb749122079eab6c89b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZWNhYjViMzUxNGY1YWM0MWFkYTZmMmQxNDdhMzNmM2MwMzI0MWE2YmZiN2VjMDE2MDhhNjQyZjRjN2Q2NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYjlmYTQ1YjBmMjA3MGM4ZTMwN2ExMGE2NDM2ZjcyY2I4YWZhYWVlYjhkNWU1OTlhNzY3ZWEyZmRkYmY5ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c72c71a66e2496d8127184f8a8dd855",
+      "statement": "Each school year is a separate, non-cumulative Socrata dataset. analysis/fetch.py holds the 2021-22 and 2022-23 assessment IDs (v928-8kke, xh7m-utwp) that the app config does not contain, and _sanity_check_ids() raises RuntimeError only when the 2023-24 or 2024-25 entries disagree with DATASET_IDS. That check runs at the start of assessment() and is not called by enrollment().",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L1-L9",
+          "version": "repo-lines-v1:sha256:7e17e0d6f726c1bc14bd944eefb754ed1b3907f591eebf1fa480d171bdc25972:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYwZDAyMDY4NzZiMzYyOWRiOWVmZmNhZWE0OGY2NTc4YWZhMmY2Yjk0NDBjYWY1NzNiZDIzZGU4MDJkZGE0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L127-L129",
+          "version": "repo-lines-v1:sha256:d5d221d8a425bcb5ac18e9ce7369eec124c99cc172954e8bfcb01b890e848f65:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQwZGE1ZmYzMzM0NTI0OTc0YWRiYzQxNTBlNzZkZmFmOTRiYzgwMTc2YjJkZDBhYjU0Mzc4NjEwZmMwMGU1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg0NDNhMGI0Y2YyOWE3ODg0ZDllZDIyMzNmYThhOTJjOTVjOWU5ZmYzNDEyOWZiNzg1YzkxMmM0OTAzMGRiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiYTdkNWM0YmM2ZDgwNGY3NzBjM2MxNmI3N2JhYzEzNDcyNTZhYjY5YWRlNWEzODdhNWExZTk1NjI0NTRhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRkMDFlZThiZTVjZjk0OTgxMzM3ZmNhNzEyOTkwZWYyYjc4YmMyZjdjOTBjYzRkMWFiMTMwYmRmNjZiMmQzNiJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L27-L34",
+          "version": "repo-lines-v1:sha256:dc99d889ed0ed6fe15be566bcdb9c28fc7b35891937f6f5a58195bf711681923:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhkYjY3NmYzZWIzMDE2NDQ0YjMyODZjZTc1ZTdhYmRmYjZlNjAzNGMyYTVmZGUwNTBkYjZjOTcxYTBkNWNkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU3YTkwNTQyYjFiYmU0N2U1YjQ3MDIwNDdhZGJhOGU1MDFjNTEwZjRkNTBmNzQ0ZmUwNWQ4OTU2YjNmNzU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWIyYTIxMDQ1NzUyZTRhYzM5MDhhZmVmY2MwM2YzMzA2MjkzNjc2MmYyZDE1NTU0NDM1OTFmOGVhNmExYmY3MyJ9"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L70-L79",
+          "version": "repo-lines-v1:sha256:b857870150bd8ca2ab71e558d0a7d3070c3dc1dfa5c91f1b48e8c0134b16f633:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNTEyOThlN2RiZTBiN2E2MjMwNmNkN2ZmMzJhN2Q0YjRiNzExZDQwY2ZiNjE1MDI2NjY2MjRiNGJmZTQ2YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZjI5NTNhZjZhMDI3NDgxMTkyNDI3YWE3YzNlZGYwMmM5NzdkZTk2MzdkNzE1NjNmODkyZjk5YTk5MjM1YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f751f59170844df8833ec66b39db184",
+      "statement": "config/datasets.yaml is not read by any Python file in the visible repository. Its only reference is a comment in config/settings.py, so DATASET_IDS in settings.py is the operative map and the YAML must be kept in sync by hand.",
+      "evidence": [
+        {
+          "resource": "repo://config/datasets.yaml#L1-L4",
+          "version": "repo-lines-v1:sha256:54585b88549425517c803fa2ee61bc1282c1999c102c2b1f3349768b4bcbf714:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU2ZmE3ZmMyMTU1ZDAwNjFmYTFiOWU2NjM5M2YxOTNlYWYwNjUzMGY3OWQ5YTg0MzlhYTVlZDgyZGI1MzI0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhZGEzNGI4NjNiYWE1YmJmYzk2ZDc4MzZhMDQ3YTE0NjdhZWY4YjNiMmMyNGFkYmIxZGE2N2MxNjZjMmU3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE0YWM1OGNmNWNiOTJkNTliNDVmODgxMWE5NDIxZTI5ZDIzOWJlZmVjODEzM2JmODk2NWUxMDdhODVhODU2NiJ9"
+        },
+        {
+          "resource": "repo://config/settings.py#L128-L130",
+          "version": "repo-lines-v1:sha256:8805aa326e5fde6a22c98beba51a425dd40accf48b15cf8558a0da9536922254:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVlY2FiNWIzNTE0ZjVhYzQxYWRhNmYyZDE0N2EzM2YzYzAzMjQxYTZiZmI3ZWMwMTYwOGE2NDJmNGM3ZDY2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg1YzNjNmRiM2E3Yzk1N2I3YTliMDliZDRlNzMzOWMzY2M2ZjFkOGMxZDc0ZGZkOWNmYzM1ZTY0YTJkN2UyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWViOWZhNDViMGYyMDcwYzhlMzA3YTEwYTY0MzZmNzJjYjhhZmFhZWViOGQ1ZTU5OWE3NjdlYTJmZGRiZjlmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYzOWM3NDBiYzA0NTcyOTdhZjRiZGY5MDgxMWViMWI0ZTVmNDdiYjNkYTRiYzRhYzU4MWVhYzQ4MjdhYWNkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c0d4b8d67cc4ed6bca9ab534144adef",
+      "statement": "The student-group spellings in config/datasets.yaml are not the literal API values: it lists 'Two or More Races', 'Native Hawaiian/Other Pacific Islander' and 'Gender X', while the settings lists use 'Two Or More Races' and 'Native Hawaiian/Pacific Islander'. Queries must use the spellings in settings.py.",
+      "evidence": [
+        {
+          "resource": "repo://config/datasets.yaml#L125-L148",
+          "version": "repo-lines-v1:sha256:36f83847d1ba51bdd28413eee96118d9d94cfc0c9a029b0d5197b1eabead9f05:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljODU2MTE1NmEzZmI5NjJkOTMyZDllNGNjNTdkZDgyNDIxZDFhYTNmY2NkZmQxMzA3YTFmNmFkNzc4YmIzMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZGJkM2ZkN2I3M2NiOWI3MDI5ZGE4MWFlN2U4MzRkYmUyZjVhMzA1NTcyYjIwNzIwYjRhMzliMWI0OWI3NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NDc5ZjY2ODgyNzVlYTA4YjlhZDU4YmIxOGYzMmQ3YjE1OWNiN2IwODQwNWQzZDAyZmIxODhkMTQ1YTc2ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0YTY3YTYzMTYzNThlOWQzZDkyOGJjY2RjNTQ5NDdkNGQ4ODJhZjFiMTYwOGIzY2RkZDg2MmE3ODE2ODQ0MzYifQ"
+        },
+        {
+          "resource": "repo://config/settings.py#L36-L45",
+          "version": "repo-lines-v1:sha256:9828165cc555a06bab834841d65f7844ce349730c3b8aeb35c050a05b99672e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZmI3MTMxYmUwMTZhYjlmNmIzNTZiNzExZjNiNjFiMGM0MDY2ODNiZjI3MDY5NzdlZjZiMmUzYTk3NGNiNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOGQzYzYxY2QzMjRjZjk3MzM5YmM1ZGM3OWNjMzkzOGRiZWY4YWJlYzcwNTc4YWRjZjBhMDFiNGI4MzQzNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMWZhNDg5MzliNjRiNjQwNDA4YTQzYzI2YjU4MTc0ZDFlMmRkMzVkNmZiODE4YjQxNzExYzg4NTM4MTE5ZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2b15a30aa32421694813169be653dc6",
+      "statement": "GRADE_LEVELS holds the zero-padded gradelevel codes ('All Grades', '03' through '08', '10', '11') that the OSPI datasets store, with 'All Grades' first. Querying with a display label such as '3rd Grade' matches zero rows, so GRADE_LABELS is for display only.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L61-L78",
+          "version": "repo-lines-v1:sha256:40be0c491996959e85e6653b2e90de809d282ee1e8607bbc8b0e3634faab7733:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ODNkZmU3NjVjMzQ2ZTg3ODhlYzBmYmMxZjkwNWI1OGExOGRjYjNhMzE0ZjUwODA5MDg3MTYxMjMwYmFmODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyZGM0MmU0ODFjYmIzMDkyYTRhYjU5NDI4ZGU0YTYxNTFkNTAyYmJmNTIzMDNjNjAwY2ZjZTBlZDc3MGU4OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNzk3NmFhYTE4MjVjYTc0MDU4NzY2MjY1NGU5NDc5NmM5OWNkNzdkMmE2ZWRmM2NmNzgxZDlhOGE1ZDUzMzMifQ"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py#L1-L14",
+          "version": "repo-lines-v1:sha256:c351778344197e098402d5cc81883d3ecc4be098d6b0e71926fa92f762b55ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NGU4ODU3Yzc1M2EyNzIzNTVkZjg5MmQ1YTZmYTZmMzNhNWZlNWU2OTNmMTllN2NkYzc1ZGI1MjkzZjJlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTNhODYyNGFjZWFiYTk1MzlhNzQwNjU0MmQwMjNhZTA5NDczMDA0NTEyNzNhZWEzNTBmNmU1MzAwMTUzOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_109bdbf65b394026bcc10e7bf883a2a4",
+      "statement": "grade_label() maps a code to its display label and grade_code() maps a label back to a code, with both passing unknown values through unchanged. The chat tool get_assessment_data calls grade_code on its grade_level input before querying, so a label emitted by the model is normalized to the zero-padded code.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L96-L107",
+          "version": "repo-lines-v1:sha256:846bad75ec18cb47845a98f748236298812749e9da42a5cd8a16642f1a7fd350:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZTk1YjVmN2Y1Zjg1NTI5N2NlM2QxZjRkZWYzMmYzMjQxZTJkMDhjMjIwNGM1ODNmNThjMWNhZjBiNDg4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMGRhOTk0NTFhY2UxMjJhMjlhMTE3MmU5OWNiYTE1ODY4ZjVjNGZlYjVkYjc4MjQ2NTliMWMxNGQ5MTk0ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmYzgwZTY1YmZmY2YxMmIzODkzZDI1NzdmOTRlOGU1NDE1MmE5NzM5ZjUwZWYzMjE1M2JlMjM1ZGRlZTlhNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0OWMyZGI5OTdkMmVhYzA4NDVjZmI2YzM2ZmRkZWY5MGQ2ODViODUxODhhOTU3YmMwZmEwOGUwZWRkNDdhMGYifQ"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L279-L290",
+          "version": "repo-lines-v1:sha256:05b362e12fba5d167573caf2f7eee3bfac0cc7d2342ab71e80596fc6dbb98979:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0Y2IxNTcyZmJjN2U2NTcxMGMzNDUxYjRiMzgzZDI4NGE5OGQyZDE2MWMwOGQyYmY3ZGEwNWUwNGIxYzY1OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwMjUwZmFjZTlmNjQwODBmOTcyYzA2NzA4MDdiOWRiNGZkYzIwYmY5MTVmZjUxMTliMWI1ZTZmYzcxYmU2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhOGMwMGYxMGNjMzUyYTlhN2FiYTc4MzkyM2VjMDM3Y2FhY2U5ODgzZjRhMjA1NjE3YTRmODRhODQ2NWU3NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78e6c2e94e5046de85e215c5139ff418",
+      "statement": "The Comparison and Explorer pages use the literal grade codes as widget options and attach grade_label and student_group_label as format_func, so users see labels while queries use the literal values.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L138-L150",
+          "version": "repo-lines-v1:sha256:8a87f3840985e20a4c0569320c24921d482f89490f7c802a40cfc115cc4351dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGE0MWM2ZGFkNmZhNzhlNmVhZmYwNzA5ODAwMTQ1ZDRlNWJiYzNiYmQ1ZTI3ZmE0ODk5NTc1ODJhMDAxYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDFlODNhNmFhYzIwNjFiM2Y1OThmMzM0OWE1MTY1Y2FmOTY5YjYzZTI0YmJlY2M5YzczNDhhNGJjYTNkZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NzBmY2Y5Y2NiMTgzZDkwZTRlZDJjODFjMjQyZjVmM2Q3MmEyMWY4NzQxOWY0ZmNlN2U4MmQ5MTI5MDM5M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2M2Q2ZjRhNzNjNDU3Y2I5MGVkMjdjMjM3OWQwZTY3MDZkZjk2YjdlYzIyZTI1YjcyYmJjMjU5OTk4ODExNDQifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L124-L136",
+          "version": "repo-lines-v1:sha256:212b9494d27ebb3cabe0608a5f374adb81a2b851411d6284791d12de83c042d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGE0MWM2ZGFkNmZhNzhlNmVhZmYwNzA5ODAwMTQ1ZDRlNWJiYzNiYmQ1ZTI3ZmE0ODk5NTc1ODJhMDAxYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDFlODNhNmFhYzIwNjFiM2Y1OThmMzM0OWE1MTY1Y2FmOTY5YjYzZTI0YmJlY2M5YzczNDhhNGJjYTNkZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZmNhZWVjYWUwMzI4NzczNWRhMTViMzhlNDhjMjhjY2FjNjI0OGYwMGZmOTUzZDc2ZjljZWRkYmYwMTVlOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NDEzMjliZmQ4Zjk3OTVjNDI2MDg0YWQ5YWEwOGJhN2NhOGI5MDMzYTM0Njg4YzhhNmM4NTMyMjZlNzE1NTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd2b2fa17248489a85eb7859c2209999",
+      "statement": "STUDENT_GROUPS_CORE (8 entries) and STUDENT_GROUPS_EXTENDED (10 entries) hold literal studentgroup strings with irregular spacing such as 'Hispanic/ Latino of any race(s)'. The pages offer core, plus extended when 'Show all subgroups' is checked, and the subgroup analysis iterates over the core list.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L32-L45",
+          "version": "repo-lines-v1:sha256:26946e482efa867326ef5e79a0ad7beb1036691391be1d7ad3cdbed35531ca1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOWU2OTc4NTdmOTJmMGM1OWMzNDYzNjkzMzFmNzBhNTA2MGNhYTM4NmIwMTE1M2M1MDA3MDg0Yzg2M2ZhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhMzBjNjk4NzcwNzhiNTExZmE0YzA5OTA1ZGIzOWUzYzJjZThjZGQyZGMzOWY4ZTIwMGI2MGQ2Mjk1NjFjZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMWZhNDg5MzliNjRiNjQwNDA4YTQzYzI2YjU4MTc0ZDFlMmRkMzVkNmZiODE4YjQxNzExYzg4NTM4MTE5ZDkifQ"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L138-L138",
+          "version": "repo-lines-v1:sha256:c34a41c6dad6fa78e6eaff0709800145d4e5bbc3bbd5e27fa489957582a001c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0YTQxYzZkYWQ2ZmE3OGU2ZWFmZjA3MDk4MDAxNDVkNGU1YmJjM2JiZDVlMjdmYTQ4OTk1NzU4MmEwMDFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0YTQxYzZkYWQ2ZmE3OGU2ZWFmZjA3MDk4MDAxNDVkNGU1YmJjM2JiZDVlMjdmYTQ4OTk1NzU4MmEwMDFjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk3MGZjZjljY2IxODNkOTBlNGVkMmM4MWMyNDJmNWYzZDcyYTIxZjg3NDE5ZjRmY2U3ZTgyZDkxMjkwMzkzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdiMGE2NGVmMTQ4MGY2NjM4MDVmZTQ3Yjk5OGUzNDhlOGY5OTRmZmVhZTIxODk5YzgxZDM0YjA3NzM5OTFiOSJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L124-L124",
+          "version": "repo-lines-v1:sha256:c34a41c6dad6fa78e6eaff0709800145d4e5bbc3bbd5e27fa489957582a001c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0YTQxYzZkYWQ2ZmE3OGU2ZWFmZjA3MDk4MDAxNDVkNGU1YmJjM2JiZDVlMjdmYTQ4OTk1NzU4MmEwMDFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0YTQxYzZkYWQ2ZmE3OGU2ZWFmZjA3MDk4MDAxNDVkNGU1YmJjM2JiZDVlMjdmYTQ4OTk1NzU4MmEwMDFjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVmY2FlZWNhZTAzMjg3NzM1ZGExNWIzOGU0OGMyOGNjYWM2MjQ4ZjAwZmY5NTNkNzZmOWNlZGRiZjAxNWU5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdiMGE2NGVmMTQ4MGY2NjM4MDVmZTQ3Yjk5OGUzNDhlOGY5OTRmZmVhZTIxODk5YzgxZDM0YjA3NzM5OTFiOSJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L300-L300",
+          "version": "repo-lines-v1:sha256:97630e888a5f56d1e7e1fa828d4e49135cef7e88438ae450f22e11e32d6075ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc2MzBlODg4YTVmNTZkMWU3ZTFmYTgyOGQ0ZTQ5MTM1Y2VmN2U4ODQzOGFlNDUwZjIyZTExZTMyZDYwNzVhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc2MzBlODg4YTVmNTZkMWU3ZTFmYTgyOGQ0ZTQ5MTM1Y2VmN2U4ODQzOGFlNDUwZjIyZTExZTMyZDYwNzVhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJmODNhMDkxNjZmNWE1ZGFlZGFjODg2NWUzNjBmYzdhMWIzNDcyZTBhNjEyOWU2Mzg3NDNkOGU5ZDMyYWQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWMyNDA5NTFiMDAyYzRhNDEzZjljODhlMTQ1NTMxZDE5NzU2NjZjMzlmYjFhOTEyYWMyY2MyZWQwMTJhNzI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52d7d342adff495392d01427cd8c404a",
+      "statement": "STUDENT_GROUP_LABELS maps four irregularly spaced or capitalized group names to tidy display labels, and student_group_label() passes any other name through unchanged. These labels are display-only and never reach the query.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L47-L52",
+          "version": "repo-lines-v1:sha256:563cb9d41cb90fa17a5766a910c10620cd8ea463f127836f41839ddb66230a28:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBhM2ZkY2JmODY1NGVjNzA3MTJmZDExZGQwMDdmNDFhZDExODY5M2RhYmI0MGRjY2ZlOTIyZDEwZjFkZGE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQzNTMzMzNkODBkMTZhNGNlODJjNTUzZTQ4YzEwNTIyNzIwOGExNzJlMWEzODkzZWU0NDc0OGUxZWZhOTk5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMyMmQ2OWZkZjhjY2NjZTRjMjM1MTc1MWI1Y2UyYWE0YTUyMWQ4YzQ5MTIxYTUxZmY1YjJhMTY0MTVhNDA5NiJ9"
+        },
+        {
+          "resource": "repo://config/settings.py#L85-L87",
+          "version": "repo-lines-v1:sha256:bcb94ef20f0477bc1c7ec235e651b00031b22b6aa43254f2b5a65265f95e26ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhYmU0NGVkYjFkYzExNjJjNzI0NDU2MDQ4OWVlZTMzODIxNWZhNzM4NGM4Njg4M2EwOTA2MGZhYWEyZjI3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYwYmMwZjc0N2UwZjZkNjNmMDRlM2NjYTZlMjIyYjJiMmQxMDUzODVhZTFlMDI2ZjdhZWJjMjZlZThlNDc0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDM2MmFmZjA2OGQ2Y2I0NDlkOTY0YjdkNTA2YzQ5YzI2OGYyZjRiNjk1MDIwZWRjOTVlMmE1N2M2MTBiOThlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVjMGMyOWY4Y2Q2OGU5N2I4NWQxOWQ1MWNiYzlkN2UyMTU1NzMxMDVlNmQxNjc1NjhlNzAyYWRkZmQ0NmJiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33aad2e439c24398b8f7d8124a135649",
+      "statement": "STUDENT_GROUP_YEAR_ALIASES maps 'Two Or More Races' to 'TwoorMoreRaces' through 2022-23 and 'Native Hawaiian/Pacific Islander' to 'Native Hawaiian/ Other Pacific Islander' through 2023-24. student_group_for_year() applies the older spelling when school_year is less than or equal to the cut-off year, comparing strings that use the fixed YYYY-YY format.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L54-L60",
+          "version": "repo-lines-v1:sha256:6106e05ab2c5e5f14376b279acab18e355b1c6b58b91b25caf26ef6108a20d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY4M2JhYjlkY2NlYTllMzUwMzMyMTdjMWZlNzkxNDg3YjJiNDA2ZTNmMWExY2VkMDMyY2QyMDliZDBiZjZhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM5NzRiMzIxOWJjMmE2Mzc1OGM2NzU4OGQwYWExNWU5NTQyYTVlZDMzNWRmOWJiNTU2M2ExN2RmYjk4ODIxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY2N2ZmOWY4YzBkODUzMGZmODFhZTY4YzYyMTExYWRiYmE5ZmI5ZTA1ZGM1M2ZhYjZjZGMwNDY2NDhiMGE0MCJ9"
+        },
+        {
+          "resource": "repo://config/settings.py#L89-L94",
+          "version": "repo-lines-v1:sha256:a3bfd1c61b7dc5e71ff0b0d70f3e0649aab2b6cef36fb84abf53984983bcebb7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRmYTM1NjNlN2VlMzg3NzYwYmNmNzY2ZGVmOTBkN2QzOTEzZDg1M2RiMDk2N2MxODQ4OWVlMmJmYmIzZjRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyOTVlZDViOTY0NDBmZGI2ZTcxYmZhYjNlMjNkZmZkNzI2OWYyOGJhMDhhYzliNTE2MjY5ODE5ZjYyZmNmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTlhNGY5MDJhOGVlYjdiYTQzZTRlODEyNWM4NTMxYjY2YTMwN2E2ZjRmNjY5YzMxMDE5MGY3MDE1Y2U2NzFmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRmMjUyNTEwMGVlZjg3Y2YyOWJmMjhlNGFhZjMxNmY5YWFiNGRlNzAxODk5NDRjZDFhYTY4OWEwNThhOGVkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6e991ed75a3458fbb7ee1ff07cc9a9c",
+      "statement": "No visible caller outside tests/test_grade_levels.py uses student_group_for_year. The chat tool get_assessment_data passes the requested student group unchanged to the client, so whether the excluded src/data client applies the year alias before querying is unverified.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L276-L290",
+          "version": "repo-lines-v1:sha256:1c7624a6fe40b8a7d7a946b27b87bf8cbb004781d24e3faaee46ddd7ecb5e46b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNGM1M2ZiMDYxMjlhY2Q0OTM0MzhlNzRmNjgwNGJjZjRkZTk5NjAyNWExMGNiYTFlMTNjMTU4MzIzMDMwZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NjlhNzc5NmM0ZjRlMjBiNTc1NjVjNzM4MWUwMzFlYmI0ZTI0ODJmMTNhYThmZWVlYzBlM2U1MDQ4MjMyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhOGMwMGYxMGNjMzUyYTlhN2FiYTc4MzkyM2VjMDM3Y2FhY2U5ODgzZjRhMjA1NjE3YTRmODRhODQ2NWU3NmIifQ"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py#L105-L123",
+          "version": "repo-lines-v1:sha256:d170105d35ce7dd805d60ce2e5e6826aa26baef5cb0e0b226412688cd8a0172e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MTk0MDFlMzJjYjdlMmU0YmNmYjVjZmJhMzU2Y2MxMDA3YTdmYzZhNmNiOWYwNTI1MjU4OTc1YmZmOTAzNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGFiOTQwZjBlNTgwMjQ2OTc3ZjliY2M5ZmJkY2M3Y2M1M2RiMzQ1MjEyNDdkNmU5NGI0OWI5MjI5OWE1YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NzQyYTU3MmJmZjE5YjQ2NzUxMzllYTUyMjQyMDU4ZjQyMzFkMmNiMDYwZmNlODVmZTIxYWQ4MmMzOTMzMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f805bb8ea3c64aeb9918a9bdce8032ea",
+      "statement": "analysis/fetch.py keeps its own YEAR_ALIASES, which maps only 'Two Or More Races' for 2021-22 and 2022-23, and assessment() rewrites those rows to the current name. It does not reuse the app's STUDENT_GROUP_YEAR_ALIASES map.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py#L141-L155",
+          "version": "repo-lines-v1:sha256:53d068a94656b39d5c783560bfd9729e2fc698eba5bc5177654769ce865d9a26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYzQ2OGRjY2NjMjMxMjhmZmJhNjMxMGUwOWRjMWZhMGU5NTJlM2NjODgzMTllZDk4NzQzYzk4YzA2YjVmNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZmIyMjAxY2I2YjY5NTA2YmQxMGIzODVkZGMxMDdhMTg3ZTIyOTU3YjQ1ZWZiZjZkZGJjMjlmZmUwOTkwMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZTExNTAwNGY2M2IyYjJmZTYwMjJjODRlN2UzM2JjMGZmZWEwNTU5YmQxMGRkMjAxYTQyZmFkYWNlOGMwYTQifQ"
+        },
+        {
+          "resource": "repo://analysis/fetch.py#L41-L56",
+          "version": "repo-lines-v1:sha256:52893be8f091405bdd6661c9159bf4a67703aac0f3d11e154ad435af56cf88dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OTg0YjFhMjAxMDk5MjEwYjEwNWJmZGRiNjcyNjZiYzg5OTc1NDU4Nzk5ZTY0YjYyYzRiNjIyMTdkM2JkNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMTFjMjRhZTNkNDk3N2M5Y2YxN2M2NTQ4MDQ2Nzk3MWUzMTFjMjhjODY0MDAzM2Q4M2IyOGYyNzYzYjYzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiM2UwNjVkNWU1ZmY2ZmZiYzFiZTRjOGQ5NjY4YjhiYTU3MmVkYjE0OThkYWMzYTY1YjRiMDBhNjYxNDBkYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a451f52a02f64270b551d15fd7bf3402",
+      "statement": "Settings.DEFAULT_YEAR ('2023-24') and Settings.MAX_COMPARISON_ENTITIES (5) are defined in config/settings.py but no page or chat tool reads them. The Comparison cap of five is a literal in pages/1_comparison.py, so changing either setting alone does not change behavior.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L28-L30",
+          "version": "repo-lines-v1:sha256:f44ecc8223405efe1ac378af5c1698e979e3b64d920f32e849f12d263180b53b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhZGY4ZmU5OWE3M2NkZGNmYzBhN2RkYzc3OGEzOGJlZGZmYjJiMjE1NjZjMjY2OWNlMmNkYjM2OWFiOTIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhY2M1ZmIyY2ZhNjQ5MzRjY2MyYmUxNzQ1Njc2MGM0MTA1ZTZjNTBkZjU5NDVkYWVkNmRlYmIxODZiNzk2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjUyNTE5OGUzMjBmMDFjNTZmOWE5OGUxMDQyMmVlN2ZlYTc0NDViOGMzZWQyMjA5MjI5ODRjOGM3YmVlMWIxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YwYjFmYzZhZjQxODk1NzkxZmVjYjU3ZDU1ZmIzYjEyODgyYTI4MjMxZTBlYTg3M2Q5MjRlZmRmY2U3NDIyYSJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L127-L135",
+          "version": "repo-lines-v1:sha256:356ab2f5510476710eecefab3f896922907abe08d72990fbbda0a098fbc20714:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM1OWRjZWU5NmQ5OTU3NjUyN2FkYzU1NGEzOWNjMmU0ZmYzZTFmYzlmNzYwZDU3MmZjOTkyMDNlYjRmN2E1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmU4ODJjZTgzOTM1OTcwMDNkYWVlNmNlY2ZkNzE2MTIwY2UwZDZiN2UwNmU4NTFmMDI0OGMxNTM3YmU4ZDdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM4ZWJhNmQ4MzljZmJlM2YxZGE3MTZlNDg2YzQ5YzA5YmVkNzg4NzI1NzlmMDAzODc4NWMxMmVmMjQzMThmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_af8384a3f3394c73acca20808152366f",
+      "statement": "Default school years are hard-coded per chat tool in src/chat/tools.py: get_assessment_data, get_graduation_data and get_staffing_data default to 2023-24, get_demographics to 2024-25, and get_spending_data to the short form 24-25. The same literals serve as handler fallbacks.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L118-L122",
+          "version": "repo-lines-v1:sha256:16d4e60295bab7dfb626e7da066a1ce1f2decb5d77e0b4a6c28d71c09bfba7b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMDNmNDM5ZGMyZDVkZDM5NzNiZGVjNWVjODYwZWFmOGI1ZmUxMWQ5ZTNmNDVmYmI1NGQyODQ4NmY4MmYzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4MmU2MzBjOWU0ZTFmZDZmNjliMTY0MDllNDkzOTY5NDFkOGMwNjIyMjk2MTg3ZmMyMTQwZDhkZDVlMTg4ZSJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L142-L146",
+          "version": "repo-lines-v1:sha256:16d4e60295bab7dfb626e7da066a1ce1f2decb5d77e0b4a6c28d71c09bfba7b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMDNmNDM5ZGMyZDVkZDM5NzNiZGVjNWVjODYwZWFmOGI1ZmUxMWQ5ZTNmNDVmYmI1NGQyODQ4NmY4MmYzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4MmU2MzBjOWU0ZTFmZDZmNjliMTY0MDllNDkzOTY5NDFkOGMwNjIyMjk2MTg3ZmMyMTQwZDhkZDVlMTg4ZSJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L161-L165",
+          "version": "repo-lines-v1:sha256:118de7d57c51dedaa86685e94b1ee03ce949de1c53afdf86651cd0e95c18effe:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDlmYmYyZjQ5OTc0ZWM3OTkwNGUwZmI4NDNmMWY5ZTNiNjQxZTQ1NzVkZjUxNmFhNGJmOTQxM2RkMDc3YzY2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFkMWI4MTc3OWQ3YTI3NTJkM2RkOGEwNzg4NzM1MmE5NzIyN2QyNmNhN2IyODNmM2M3ZjQ1NTFhNDBhYTUyMiJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L276-L276",
+          "version": "repo-lines-v1:sha256:304c53fb06129acd493438e74f6804bcf4de996025a10cba1e13c158323030f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0YzUzZmIwNjEyOWFjZDQ5MzQzOGU3NGY2ODA0YmNmNGRlOTk2MDI1YTEwY2JhMWUxM2MxNTgzMjMwMzBmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0YzUzZmIwNjEyOWFjZDQ5MzQzOGU3NGY2ODA0YmNmNGRlOTk2MDI1YTEwY2JhMWUxM2MxNTgzMjMwMzBmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg2OWE3Nzk2YzRmNGUyMGI1NzU2NWM3MzgxZTAzMWViYjRlMjQ4MmYxM2FhOGZlZWVjMGUzZTUwNDgyMzI5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ3OGRmMjk2MjFlNGE3Nzg2YTg0NDM0ZmZkOTBhZDI2ZmRlY2FlNjM1MzdiMzdkOWY5Nzg0ODI5NGY4NmZmNCJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L318-L318",
+          "version": "repo-lines-v1:sha256:ca4072bc189432d498be45008e35c96d8c65465c4c63d890c6f16b50ba43c48a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E0MDcyYmMxODk0MzJkNDk4YmU0NTAwOGUzNWM5NmQ4YzY1NDY1YzRjNjNkODkwYzZmMTZiNTBiYTQzYzQ4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E0MDcyYmMxODk0MzJkNDk4YmU0NTAwOGUzNWM5NmQ4YzY1NDY1YzRjNjNkODkwYzZmMTZiNTBiYTQzYzQ4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlhYmJjYjE4NmM2YzlkNGVmZGVkMjRlMTNhZmMyYjNmODc0OWE1ZGEyODQ5MTg2MjExNTRmMTc2ZTYxNzlmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMyMWVlMDAzNWY5MGZhZWNkNjA4MmRlODY5ZGE0NTVmZjlkZjdmMTNjNzM5MmU3ZTYxNWUzMzlmMzAzMDEwMSJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L54-L58",
+          "version": "repo-lines-v1:sha256:16d4e60295bab7dfb626e7da066a1ce1f2decb5d77e0b4a6c28d71c09bfba7b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMDNmNDM5ZGMyZDVkZDM5NzNiZGVjNWVjODYwZWFmOGI1ZmUxMWQ5ZTNmNDVmYmI1NGQyODQ4NmY4MmYzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY0NzZhM2M0ZTk1NzA4YWYwNTJiMjIxZGNmMzVhYWIxYWQ4NTFjZDMzM2Q5Njg4YmI0N2Q4MjA0MWYzMTJlZSJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L94-L98",
+          "version": "repo-lines-v1:sha256:b4eb6ed34dc628b6a441b2cfacc1ff8f64ee91958fb9fe0a5a3c2acdde5c03ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMDNmNDM5ZGMyZDVkZDM5NzNiZGVjNWVjODYwZWFmOGI1ZmUxMWQ5ZTNmNDVmYmI1NGQyODQ4NmY4MmYzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4MmU2MzBjOWU0ZTFmZDZmNjliMTY0MDllNDkzOTY5NDFkOGMwNjIyMjk2MTg3ZmMyMTQwZDhkZDVlMTg4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1453a887147146e9b4ceb9ef415024a5",
+      "statement": "The README 'Data Availability by Year' table lists staffing as defaulting to 2024-25, but the get_staffing_data chat tool defaults to 2023-24, so the README and the code disagree.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L71-L79",
+          "version": "repo-lines-v1:sha256:07f9ec94482c11ac0d9f9a84d8e1aa5dbfa15f02656bbe0c948d63303a434838:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFhNDFkMzIzYzRiMDkyY2NiZmJkMTNkNjI1MTQ2MjcxNDY0ZTdlZWNiOWE3NmRlODU3YjgzZWI0ZWE0OTRmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhYjdiMmI1NTVjMWM3MjhjNTE4NGU2ZGNiZDVjZDc1MjE1MzgxODg5NzMxOGFlNmQzOGJjMTQwOTY2MmU2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNlYTNkNzk0NjU4ZmJhMzI0YTIwNzkwMDdiZmU4MjAwMTllZjA2YjkzZmIxYjY2MDUyNTkxNDQ3M2UyNDkzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE2ZTMyOTE3ZmFhMjQ1ZDgzMDlmM2ZlNzVlZDNiOWI0MzYyNmIzNWI2Y2Y2ZmZiNmZjZWI0OGU0Yjg1MzllNiJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L142-L146",
+          "version": "repo-lines-v1:sha256:16d4e60295bab7dfb626e7da066a1ce1f2decb5d77e0b4a6c28d71c09bfba7b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1MGIxYzViMmYyNTQ5ZGIxZmI4NmUxOTEyODIwN2M2NzU2ZjBhZTg1NjExODFiZTliYTE0NmQ2NDQ3YjU0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjYTdhYmI3ODczNzY1NjU4NDE3NGU2NzIwYjBiOTUwZTc2ZTRkOWQ2MmUyN2E4MmJhY2RjYjg0ZWI1NmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYyMDNmNDM5ZGMyZDVkZDM5NzNiZGVjNWVjODYwZWFmOGI1ZmUxMWQ5ZTNmNDVmYmI1NGQyODQ4NmY4MmYzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4MmU2MzBjOWU0ZTFmZDZmNjliMTY0MDllNDkzOTY5NDFkOGMwNjIyMjk2MTg3ZmMyMTQwZDhkZDVlMTg4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b6ff6e136cd41888d76f9f0ae88a7ce",
+      "statement": "When get_available_years() returns no years, the Comparison and Explorer pages fall back to the literal '2023-24' year list. Otherwise the first available year is the default, and the Explorer honours a year deep link if it is in the list. Spending years are derived with school_year[2:], giving the short YY-YY form.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py#L129-L135",
+          "version": "repo-lines-v1:sha256:083e57c6895bfe2545f26de4dbe4a654c962cec68f9342c0e5979c239780384e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlNDIzMjg3MTE0Y2RkNGRmMWM5NGEwMWFhNmM1ZWEzYmViYWZhYjg4YjA0Nzk4NjkxOGRmYTYzM2NkYTU5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdmYzZiNGEwNGViYWQyMTY4MmU1ZmJmZTI1MjFkZDllZDczNjYyZTFmMjg1MTM1ODg3ODA4ZjEzZmQxMWQ0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM4ZWJhNmQ4MzljZmJlM2YxZGE3MTZlNDg2YzQ5YzA5YmVkNzg4NzI1NzlmMDAzODc4NWMxMmVmMjQzMThmMSJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L155-L156",
+          "version": "repo-lines-v1:sha256:64749bcf740a9a9adcb493702daa9fd487216d3166fe2e39856ac963b92d65ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJjOWM0M2ExMTY2NmRmOTRlMDEwMjcyZGIxMTRjODZhN2EwZDY5NzVkNzcxMWY2NmVmNmI3YjJkMDQ3NDM1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY5YzI5OTUwNjVkMmVkYTQ1ODkzZmQwYzg0MjVhNjU2ODIzM2FlYTc5N2QyNTNhNTM5ODJjNWNkY2ZjMmQxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU4NjRkNDA2Y2IyOTUxYjVlM2JkMDUzZWQ1Y2EyNjFjODA5Y2UwOTAzNGI1MzJmYTMyNmNiNTY4MmQ0ZGQ0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNmYjAwNDI4YmJmNjA1MjY4NDY2NTE0MTQ3NTRhOWNhMGM2YWM2ODA2MTQwNTY5YTU4NzBhZGVlNjQyMTY3MSJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L104-L116",
+          "version": "repo-lines-v1:sha256:7f665ace9b097a8baf30f83ec4a19a4983e2ead86a0417182d03f382dce3e15b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NjQ0NDY0MTFjYzlmNDQzYzlmY2ZiMzFhMGUzMTg0YmI0YjhkMjlmMTAyZGZiZDllZDBhZGJmMjg5Yzk2ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3OWQ2ZDUyNWMxNjAzMjk1MGJmODg3NWZiMTBkNWIxMzJiNzYyZjhjNDcxYjYxOTQ3YjMzMmVmYjFmOWJjZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NGUzNjBmNTNiMzQ5ZThhYzM2ZmIyNGQwZTJhMjU1Njg3ZWFjM2E2OTNmMTJiN2RiZWE4OWZhOWEwNDUyOWYifQ"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L144-L144",
+          "version": "repo-lines-v1:sha256:369c2995065d2eda45893fd0c8425a6568233aea797d253a53982c5cdcfc2d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY5YzI5OTUwNjVkMmVkYTQ1ODkzZmQwYzg0MjVhNjU2ODIzM2FlYTc5N2QyNTNhNTM5ODJjNWNkY2ZjMmQxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY5YzI5OTUwNjVkMmVkYTQ1ODkzZmQwYzg0MjVhNjU2ODIzM2FlYTc5N2QyNTNhNTM5ODJjNWNkY2ZjMmQxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRkNzQ5NTUwYTI0OTNlYTJhMDI5ODEzZDRmNTg3ZWE0NDAwMmU1NWM2ZWQxNDIzOThiOGFlMjVkZmY5OTE5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk1MjYyYjdiMzIyMzgwMzM5YjAxMWIxMzRjN2ExZjk3NTE4NGM0ZmQyZTM1NWJiYzQ0NjJhZmI2NGZmYTIzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dc3298a401544f584beab29a9f7db25",
+      "statement": "The get_assessment_data schema restricts subject to ELA, Math and Science and grade_level to the nine literal GRADE_LEVELS codes, and its student_group description repeats the 18 core and extended group names as text that must be kept in sync by hand.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py#L59-L74",
+          "version": "repo-lines-v1:sha256:1226d1cd48aee1d8ba3eadf09b45b6fe55fec4a066e7ed35e6426923a2545146:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYTIwYzI2YTNiMmExZDMyNDg0OTc5YjE4MWUwN2JhNzcwNjVlZGEzMzM4Yzk2NjNkZDlhZDI4NWI2MzMwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxY2E3YWJiNzg3Mzc2NTY1ODQxNzRlNjcyMGIwYjk1MGU3NmU0ZDlkNjJlMjdhODJiYWNkY2I4NGViNTZkYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZGFmYWM0Y2FiYjE1YzNiZWNjZGZiODNkOTgzNmE4OGJjMzcxNjFhNjVmYzBiY2FkMjYzZjA1MWIzYzZiOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkODJlNjMwYzllNGUxZmQ2ZjY5YjE2NDA5ZTQ5Mzk2OTQxZDhjMDYyMjI5NjE4N2ZjMjE0MGQ4ZGQ1ZTE4OGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d3e36a32c5149c58dc2bf621c5b8912",
+      "statement": "config/settings.py reads SOCRATA_APP_TOKEN, GOOGLE_API_KEY, ANTHROPIC_API_KEY and OPENAI_API_KEY from the environment at import, exposes has_socrata_token, has_google_key and has_anthropic_key properties, and get_settings() is lru_cached. The Anthropic and OpenAI keys are read by no other visible module, so they are reserved.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L1-L20",
+          "version": "repo-lines-v1:sha256:37f02d77713b47788799c1542b6e00d42f8d6d9aac95784626f9732d598d9876:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYWZmOGVhMDExYmYzZmI0NzIxOTFiMjNiYWM1ODRmNDU4ZTk5ZWE3NGEyZWE2NjZmNzQ4MGIyZmUwYmUxNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmYzMGJhNmNhMmJkMDk0MDVhMmM1MDE3ZDU4NmQwYjUxMzQwMDhmODU4ODUyNGMwY2ZiZmQyNWZiZmUyNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMDI0YzU2YjAwNGFiMzc2NTAxNWM2NDRhZTA1YzFmNGE4Y2NjY2FhNTkzMGE5Zjg2NDYzZDUyYTdiYzRhMzMifQ"
+        },
+        {
+          "resource": "repo://config/settings.py#L109-L125",
+          "version": "repo-lines-v1:sha256:2966eb1e9a682c0e63b8367263477932f8c5bd5f99c6f790e6be580eaa8e1fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDAwY2YyNzA5NjRkNDRhMTNkZmFjODc1MmIwOWZjYzQzNWIwZjE5YjMxNmFiY2Y4MWE3YWE2NGJiMTIyZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZTliNGQzMjVhZTAyYTY4NmU1MzNkNTc2OTBiNjZkYTkxNzc3ZDkzY2Q5NjMwMWI4MGIwYjJjZmZhOWZlNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZmJlMDJiMGRkYzI3NGVjNzFmM2NlYjViODE5YjFmYzJhYWJlNmRkYjY3MzY3NjNmZGU2NWYwNjUxYzA3ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYzVhMmVhNTc3N2RlMmZhZWQ1ZTZiMTgyNDc4Yzg2ZWFiNGE4YTYwMGVlNWE2ZWEzMzNiMGUyMzFmZGI1ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_606facee8ecc491e8c79d6ab0f63fca4",
+      "statement": "tests/test_grade_levels.py runs offline. It checks that the grade and group constants are subsets of hard-coded 2023-24 and 2024-25 API snapshots, that All Grades and All Students come first, that core and extended do not overlap, that codes stay in numeric order, and that the Two Or More Races and Native Hawaiian aliases switch at their cut-off years.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_grade_levels.py#L105-L123",
+          "version": "repo-lines-v1:sha256:d170105d35ce7dd805d60ce2e5e6826aa26baef5cb0e0b226412688cd8a0172e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MTk0MDFlMzJjYjdlMmU0YmNmYjVjZmJhMzU2Y2MxMDA3YTdmYzZhNmNiOWYwNTI1MjU4OTc1YmZmOTAzNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGFiOTQwZjBlNTgwMjQ2OTc3ZjliY2M5ZmJkY2M3Y2M1M2RiMzQ1MjEyNDdkNmU5NGI0OWI5MjI5OWE1YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NzQyYTU3MmJmZjE5YjQ2NzUxMzllYTUyMjQyMDU4ZjQyMzFkMmNiMDYwZmNlODVmZTIxYWQ4MmMzOTMzMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py#L12-L37",
+          "version": "repo-lines-v1:sha256:f065b91b6742af3c611a0d9f784596dd7033b69583d9b534d201f3b11e1810c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2E0NzMwZGUxYzdhYjU5YzYwYTI3OTQ5NWU3NWE3NjJkNmFhZWZkYjg1YjAxYjNkZTBkMTJiNmJiODZkZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MDI3MjI1MmRmOGI4MGYxYzZjZWZkYTg1MTM5NjRjZjYxZmYwMWNhMDBmNjFlNDI1NjllNmI5YjMwMjA0YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZjBhZTAwM2E0OWE1MzQxZTcwMjAyZWQyYTU0Y2YyNzdhOWYyZGE1MjFkMjhiN2UwNzdlNGViMmUxNWRlNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODZkOTczZjA3NmI1NTVhYzljZTNhZTMzOWE3OGVlMDcwYjEzYThjZTQwMWYyZDFjNTc0NTUyYzQxNWMyMmYifQ"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py#L71-L93",
+          "version": "repo-lines-v1:sha256:867b59d462ade5d136f30e729e2ca64524da3c02e1e9c513834921d4965e1ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5Njg3MGI3ZGM2NjY3ZTEwMjAwMzQwNjM1NmU3ZDUxNGMxZThmMzcyZWNhY2U2NDAzMTNlOWZhZWE5MzYxMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxOWRlZjNhY2RlYjA3ZDc5ODY2ZWEyNTc2MzdjYzNiZThkZGVjZTM1NThhMmYxM2M3ZTEyYWY0MmM0ZTg1MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZjMzMTc1OTljOTVmOWY2YmU3NDI1YjY4NGE5MDM3YzJmMDgwYjA5ZGI4MzZjNzk3Nzg5NDQxZGFhMDVkNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0Y2EwNmYyY2EwODNiZGEzMGY2NzA0ODM1NDhiNDZlMzFiYWYzNzE1NmYxNjA3OGFiMjFiOTc4ODNmOGE3MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5a8882148ef4641b1e402f2eec05525",
+      "statement": "src/data/ is excluded from the wiki because the data/ pattern in .openwikiignore matches at any depth, and F-196 spending comes from local files under data/, which is also excluded and was not read for this page.",
+      "evidence": [
+        {
+          "resource": "repo://.openwikiignore#L8-L10",
+          "version": "repo-lines-v1:sha256:e73fa09ca45804231382fe66d34799db92d185ef23fda9f24c53a50c5e033931:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMzODAxY2VlYjcyMmI2MTdiNmM3M2JkNmFiOTk3ODdjZThjZjk5NjExNTE3NDJjM2VlNGY2YTY3MzM4YjA5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRjMjMwZGY0N2Y0MzRkOWM2ODBhYTU4Zjk2OGE1ZjkwMTBhZDQ0NDViNjQ5YjQzZTRhODZmZDIyNGUyODJjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0MTIxYzNkMjVhMTNjNTE0NWM4ODM5Yzk1NTg5MDY4NGIxY2RjY2Q2NDRmZmEzYzdjMWViMzY4ZTdkM2JjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:03.155Z"
+  }
+}

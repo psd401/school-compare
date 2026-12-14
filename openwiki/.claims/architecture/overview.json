@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:99fc0077a34a7f062023ef215574090bb2833f7eb932bf1626bbd4ebe1cf16b1",
+  "pageVersion": "sha256:13d8a9068d934e736af34415bd8e16031552dac9fbb7c247c1f680aa9991ac8f",
   "claims": [
     {
       "id": "claim_35dbecd0c905413f9a5ef87ac59ec8f5",
@@ -460,11 +460,11 @@
     },
     {
       "id": "claim_4284227931c74ffe9fee230cf36cf961",
-      "statement": "pyproject.toml requires Python 3.11 or later and declares the runtime dependencies streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml and openpyxl, with pytest, pytest-cov and ruff as dev extras.",
+      "statement": "pyproject.toml requires Python 3.11 or later and declares eight runtime dependencies in [project] dependencies (streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml, openpyxl); pytest, pytest-cov and ruff are declared in a [dependency-groups] dev group (a dependency group, not a project extra).",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L6-L23",
-          "version": "repo-lines-v1:sha256:2e83953f22a43dc45a8514f9c54ada936e37cd1399b509fa4d5ad2635fe10cea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWUzYjFmZjFiYWY4NjFjZTEwYTUyMTJlY2YzYzZhMWVhZjVjNDVkODRlZGI0ZmYzMjA3MGU1Y2FlMzk0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTZlYTM3MzRkM2YzODlhNjkwMTYwMmJjYjE4ZGY5MjRlNjk1NjE2NzYxZGZiYWVmYjQwYTNhNjgwZDNlY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MDViZGVkMDY0NDAxOTgyODQ5MGIxZDU2YzkwNmE0OGE5OGMyMDNiZTE2OTAzYjRmZjUyMDJiOTU0ZmI2YWUifQ"
+          "resource": "repo://pyproject.toml",
+          "version": "repo-file-v1:sha256:6ed9bfe2980cba537d48c935f615cf15ddbf8ef4ad90e3f18c430d015a267a87"
         }
       ]
     },
@@ -473,7 +473,7 @@
       "statement": "The offline analysis under analysis/ and docs/ is not imported by app.py, the page scripts, src/chat or src/viz; the project README describes analysis/ as not imported at runtime.",
       "evidence": [
         {
-          "resource": "repo://README.md#L136-L139",
+          "resource": "repo://README.md#L138-L141",
           "version": "repo-lines-v1:sha256:e4a80d2b365daf182ba34690888797cfd701824492d9493d46f0ce474c84dc84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2ZTI5ODBmMjU1OTZmZTk4MThmZDk2NDVlY2M0NGM0MGYyY2E5ZjVhN2UzNjFjYTk5NTFjMjMzZTQ4N2RlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwZjUzNDZmOTRhMjljY2ZlNjYyN2RhMzU0NWYwNGQyNzhmYzM1N2FkZDExMDU0NmJmZDU3NmY2MWM0MWU1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzViYzY3NTdkNGU5MWJhNjA5ZTM4MTg5ZjMxNDlhZjVlMzZhMTkxNzZlNDIxYjAxNDJkYTUyMGVhYjJiMTg4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCJ9"
         },
         {
@@ -503,10 +503,36 @@
           "version": "repo-lines-v1:sha256:d5ed6589377e4835c55bf6ff665f5c1fa156b0eb9a5b87fdf088eaa3de499307:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVlZDY1ODkzNzdlNDgzNWM1NWJmNmZmNjY1ZjVjMWZhMTU2YjBlYjlhNWI4N2ZkZjA4OGVhYTNkZTQ5OTMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDVlZDY1ODkzNzdlNDgzNWM1NWJmNmZmNjY1ZjVjMWZhMTU2YjBlYjlhNWI4N2ZkZjA4OGVhYTNkZTQ5OTMwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA2NWQyNmYwMTk2ZmRkY2I5NDQzZTljNTY3ZGU2NjFiMWFkNWNhM2JmOWIyOGE4ZGFiNzI4MTk0ODE0YTZhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUzMTk2ZGZkYmY5YmNlMGQxYmE5OTIzOTIwZTg1YzNlODA5Mzk4OTFiYTVkZjY1MWVjNGY5MTljZGNlZDQzMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0f12dec6673c42d0b4b9e26617820bab",
+      "statement": "Year defaults are not centralized: Settings.DEFAULT_YEAR is defined as 2023-24 but no code references it; the Comparison and Explorer pages hard-code the 2023-24 fallback year list, and the chat tool schemas default to 2024-25 (full form) and 24-25 (short form).",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py#L30-L30",
+          "version": "repo-lines-v1:sha256:2aacc5fb2cfa64934ccc2be17456760c4105e6c50df5945daed6debb186b7968:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhY2M1ZmIyY2ZhNjQ5MzRjY2MyYmUxNzQ1Njc2MGM0MTA1ZTZjNTBkZjU5NDVkYWVkNmRlYmIxODZiNzk2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhY2M1ZmIyY2ZhNjQ5MzRjY2MyYmUxNzQ1Njc2MGM0MTA1ZTZjNTBkZjU5NDVkYWVkNmRlYmIxODZiNzk2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQ2YjY4NmRjZDhjZGNhN2YxY2ZmNWMzY2U1ZDBkOGFiZDlkOGM2OGFmMTI3YzJkZDA3NjNhZDZhZTU4NGQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YwYjFmYzZhZjQxODk1NzkxZmVjYjU3ZDU1ZmIzYjEyODgyYTI4MjMxZTBlYTg3M2Q5MjRlZmRmY2U3NDIyYSJ9"
+        },
+        {
+          "resource": "repo://pages/1_comparison.py#L133-L133",
+          "version": "repo-lines-v1:sha256:1ccdfc8a4504cb4af553790b38790b14ebc6d2ca6dff6a4fba6c288ba62187a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNjZGZjOGE0NTA0Y2I0YWY1NTM3OTBiMzg3OTBiMTRlYmM2ZDJjYTZkZmY2YTRmYmE2YzI4OGJhNjIxODdhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNjZGZjOGE0NTA0Y2I0YWY1NTM3OTBiMzg3OTBiMTRlYmM2ZDJjYTZkZmY2YTRmYmE2YzI4OGJhNjIxODdhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE1N2UwZTM2YWI0MWFkNTU4ZDkxNmYwOWQxYWI4ZmVjZDMzMjE2MGM3OGNiODM1NTAxZjhiMzgxZmY3YzAzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZjODYyZDJkYjdiMmU1MmU1NjdiNjgyNWU4NGMyNWQ2NGRhMTYxOWQwODk2MDIwZjFjYTViY2Y4NmRjOTBjZiJ9"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py#L107-L107",
+          "version": "repo-lines-v1:sha256:21396f0034e1dd0ef370372cb7c01a9ba972540d424783a7f3f65ef2fce30b36:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzOTZmMDAzNGUxZGQwZWYzNzAzNzJjYjdjMDFhOWJhOTcyNTQwZDQyNDc4M2E3ZjNmNjVlZjJmY2UzMGIzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzOTZmMDAzNGUxZGQwZWYzNzAzNzJjYjdjMDFhOWJhOTcyNTQwZDQyNDc4M2E3ZjNmNjVlZjJmY2UzMGIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTMwNjlmNTBmYjM5MzU5MTRiOTFkNzllZDM3MmUzMmYzY2Q3NjI0NmU5MzM3YzRhMTg5NmQ4NmEwYTRkZGRhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgzMzcxNzE5ZDEyMTYxMGJmN2M2YjZjOTA5NGNmZGE0MmY1OWNmNDNhYTMzNDBmNzVmMmIzMjI3NTE5ZWJjMCJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L164-L164",
+          "version": "repo-lines-v1:sha256:2895b5e03e32b3e94461d7ce6b5124ade829287f74bd8e62e81023e1be85679c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5NWI1ZTAzZTMyYjNlOTQ0NjFkN2NlNmI1MTI0YWRlODI5Mjg3Zjc0YmQ4ZTYyZTgxMDIzZTFiZTg1Njc5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5NWI1ZTAzZTMyYjNlOTQ0NjFkN2NlNmI1MTI0YWRlODI5Mjg3Zjc0YmQ4ZTYyZTgxMDIzZTFiZTg1Njc5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAyMTRlMDU0YWNlZTI3ZWZlZmUyZDNjZDNmODk2OWUzMDRiNWEzYzQ5NDQwOTgzODhkYTFkZmNkMDNkYzU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM5YmRjMTM4YmZlMzRhYjQyZDFhMDgzMTBjNDg3MGM5Y2U3YjJiY2Y4ZDJhMGQ5YWM5NzZjMWNlZDEwYjBmNyJ9"
+        },
+        {
+          "resource": "repo://src/chat/tools.py#L97-L97",
+          "version": "repo-lines-v1:sha256:f00a1c77e411c8c732b77db5a1a4dab49556497ccc68e1a352f7e2de05b91b35:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwYTFjNzdlNDExYzhjNzMyYjc3ZGI1YTFhNGRhYjQ5NTU2NDk3Y2NjNjhlMWEzNTJmN2UyZGUwNWI5MWIzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAwYTFjNzdlNDExYzhjNzMyYjc3ZGI1YTFhNGRhYjQ5NTU2NDk3Y2NjNjhlMWEzNTJmN2UyZGUwNWI5MWIzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGIzY2NiNDViYTMyZTdmYTNkZGJlYmJjMTMzMTM1Y2VhNDBkZjEzZjViNGRjZDY5ZDRjMGFmMDY0ZTJiMDRhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAxZGIyN2Y1MjA5NDZiMTU0MzAxMjJkYWM3ZWIxM2E1YTNkZjIyYTBiZWU0YjhlMjQ3MWU0OWJkZTQzMWFiNSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-30T08:14:53.212Z"
+    "at": "2026-12-14T08:15:03.155Z"
   }
 }

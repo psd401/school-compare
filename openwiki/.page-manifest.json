@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture/overview.md": {
-      "gitHead": "530c5a609efecf9e74eba9172b1ccdd7e6ab20f9",
-      "sourceFingerprint": "sha256:efc6efeba08d40b95c482f354e9325ac073879eed8d9516b4a7b2ae12fdd4266",
-      "pageVersion": "sha256:99fc0077a34a7f062023ef215574090bb2833f7eb932bf1626bbd4ebe1cf16b1",
+      "pageVersion": "sha256:13d8a9068d934e736af34415bd8e16031552dac9fbb7c247c1f680aa9991ac8f",
       "completedBy": "openwiki/0.7.2",
-      "completedRunId": "68101084-8608-4ece-92f2-32f1f808114a"
+      "completedRunId": "d82abf70-7710-4d84-be0f-d46a346fe415",
+      "gitHead": "8a767e208e5590f5b7583b0e16535fb0a34b376d",
+      "sourceFingerprint": "sha256:f30f4fe0e862550d7fc42f959934161cfd442801634d9abab3a8e8c6a4a59c85"
     },
     "/openwiki/concepts/data-suppression-and-missing-values.md": {
       "gitHead": "530c5a609efecf9e74eba9172b1ccdd7e6ab20f9",
@@ -14,6 +14,13 @@
       "pageVersion": "sha256:24e6e419968e0d71f29602cd3b34fd37bbeea0e70c506748f71305b28af5afe0",
       "completedBy": "openwiki/0.7.2",
       "completedRunId": "68101084-8608-4ece-92f2-32f1f808114a"
+    },
+    "/openwiki/domain/dataset-vocabulary.md": {
+      "pageVersion": "sha256:3d20a78d4a8a0efd570a5816967318eac20c0031bd5c93c5ed51d719ba853aa1",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "d82abf70-7710-4d84-be0f-d46a346fe415",
+      "gitHead": "8a767e208e5590f5b7583b0e16535fb0a34b376d",
+      "sourceFingerprint": "sha256:f30f4fe0e862550d7fc42f959934161cfd442801634d9abab3a8e8c6a4a59c85"
     },
     "/openwiki/domain/improvement-benchmarks-analysis.md": {
       "gitHead": "530c5a609efecf9e74eba9172b1ccdd7e6ab20f9",

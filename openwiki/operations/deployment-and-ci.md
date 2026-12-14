@@ -8,9 +8,6 @@ openwiki:
   change_kinds: [config, ci, dependencies]
   source_paths: [pyproject.toml, requirements.txt, README.md, .streamlit/config.toml, .devcontainer/devcontainer.json, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml]
   validation_commands: ["pytest tests/ -q", "ruff check ."]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-30T08:14:53.212Z
 sources:
   - id: openwiki-source-f7c89635dfc6efb0ecec007f
     resource: repo://.devcontainer/devcontainer.json
