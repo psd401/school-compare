@@ -1,13 +1,13 @@
 ---
 type: Operations Guide
 title: Setup, deployment and CI
-description: How to install and run the app locally, which environment variables and secrets it reads and what happens when they are absent, Streamlit Community Cloud deployment, dev container and Streamlit server settings, and the GitHub Actions workflows (Claude review, security scan, scheduled OpenWiki update, Dependabot auto-merge).
-tags: [deployment, ci, streamlit-cloud, configuration]
+description: How to install and run the app with uv (uv sync --frozen, uv run), how requirements.txt is generated from uv.lock and enforced by the requirements-sync workflow, which environment variables and secrets the app reads, Streamlit Community Cloud deployment, dev container and Streamlit server settings, Dependabot update entries, and every GitHub Actions workflow.
+tags: [deployment, ci, streamlit-cloud, configuration, dependencies, uv, dependabot]
 openwiki:
   roles: [operations, delivery]
   change_kinds: [config, ci, dependencies]
-  source_paths: [pyproject.toml, requirements.txt, README.md, .streamlit/config.toml, .devcontainer/devcontainer.json, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml]
-  validation_commands: ["pytest tests/ -q", "ruff check ."]
+  source_paths: [pyproject.toml, uv.lock, requirements.txt, README.md, .streamlit/config.toml, .devcontainer/devcontainer.json, .github/dependabot.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/workflows/dependabot-auto-merge.yml, .github/workflows/requirements-sync.yml]
+  validation_commands: ["uv run pytest tests/ -q", "uv run ruff check ."]
 sources:
   - id: openwiki-source-f7c89635dfc6efb0ecec007f
     resource: repo://.devcontainer/devcontainer.json
@@ -19,6 +19,8 @@ sources:
     resource: repo://.github/workflows/dependabot-auto-merge.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-fcd036c2eed7840036a7155d
+    resource: repo://.github/workflows/requirements-sync.yml
   - id: openwiki-source-2ec11422580d5c42b11b6396
     resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-ea70eb6c045047448e446296
@@ -45,23 +47,45 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-373640cd8a0886cee69db282
     resource: repo://requirements.txt
-generated: { by: "openwiki/0.7.2", at: "2026-11-30T08:14:53.212Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-21T08:12:55.773Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-21T08:12:55.773Z
 ---
 
 # Setup, deployment and CI
 
-This page explains how to run the app locally, which environment variables and secrets it reads, how it is deployed to Streamlit Community Cloud, what the dev container and Streamlit server settings do, and what each GitHub Actions workflow runs. Generated OpenWiki pages should not be hand-edited unless asked; see [AGENTS.md](../../AGENTS.md).
+This page explains how to install and run the app with uv, how `requirements.txt` is kept in step with `uv.lock`, which environment variables and secrets the app reads, how it is deployed to Streamlit Community Cloud, what the dev container and Streamlit server settings do, how Dependabot is configured, and what each GitHub Actions workflow runs. For a first-run walkthrough, start with the [Quickstart](../quickstart.md). Generated OpenWiki pages should not be hand-edited unless asked; see [AGENTS.md](../../AGENTS.md).
 
 ## Run locally
 
 1. Use Python 3.11 or newer (`requires-python` in `pyproject.toml`).
-2. Create a virtual environment and run `pip install -e ".[dev]"`. This installs the runtime dependencies plus the dev extras (pytest, pytest-cov, ruff). The build backend is hatchling.
-3. Copy `.env.example` to `.env` as the README instructs and fill in the keys. This wiki does not read either file.
-4. Start the app with `streamlit run app.py`.
+2. From the repository root, run `uv sync --frozen`. This installs the runtime dependencies pinned in `uv.lock` together with the default `dev` dependency group (pytest, pytest-cov, ruff). `--frozen` uses the lockfile as committed and does not re-resolve it.
+3. The README tells you to copy `.env.example` to `.env` and fill in the keys. That template does not appear in the repository listing, so do not assume it exists. This wiki does not read `.env*` files; see [Configuration and secrets](#configuration-and-secrets).
+4. Start the app with `uv run streamlit run app.py`.
 
-Runtime dependencies declared in `pyproject.toml` are streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml and openpyxl. `requirements.txt` lists the same eight packages without the dev extras; it is the file used for hosted installs and by the dev container. The offline `analysis/` package also imports numpy, which is not declared and arrives through pandas.
+Setup uses `uv`, not `pip install -e`. `pyproject.toml` has no `[build-system]` table. A comment there explains why: this is a flat Streamlit app rather than a package, and an editable install failed because the build backend found no package to build. The editable install was removed. Do not look for a hatchling build step.
 
-Lint and test settings live in `pyproject.toml`: ruff uses line length 100, target `py311`, rules `E`, `F`, `I` and `UP`, with `E501` ignored. pytest collects from `tests/` with `.` on the import path. The validation commands are `pytest tests/ -q` and `ruff check .`; see [Testing](../testing/testing.md) for what the tests cover.
+Runtime dependencies are declared in `pyproject.toml` at lines 7-16: streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml and openpyxl. The `dev` dependency group at lines 18-23 holds pytest, pytest-cov and ruff. The offline `analysis/` package imports numpy, which `pyproject.toml` does not declare. `requirements.txt` pins numpy only as a transitive dependency of pandas, pydeck and streamlit. The README says `analysis/` is not imported at runtime.
+
+Lint and test settings live in `pyproject.toml`: ruff uses line length 100, target `py311`, rules `E`, `F`, `I` and `UP`, with `E501` ignored. pytest collects from `tests/` with `.` on the import path. Run the checks through uv: `uv run pytest tests/ -q` and `uv run ruff check .`. See [Testing](../testing/testing.md) for what the tests cover.
+
+## Dependency management
+
+`pyproject.toml` declares dependencies and `uv.lock` is the source of truth for exact versions. `requirements.txt` is a generated export of that lockfile. It is kept for Streamlit Community Cloud and the dev container, which install from it with pip. Regenerate it after dependency changes with:
+
+```bash
+uv export --format requirements-txt --no-dev --no-hashes --no-emit-project -o requirements.txt
+```
+
+The header of `requirements.txt` records the variant `uv export --locked --format requirements-txt ...` with the same remaining flags; that `--locked` form is the one the requirements-sync workflow runs. `--no-dev` leaves out the dev group, so the file lists the full transitive runtime closure (for example `streamlit==1.68.0` and `pandas==3.0.5`) and no pytest or ruff. Edit `pyproject.toml` and run `uv lock`, not `requirements.txt`, when you change a dependency.
+
+The requirements-sync workflow enforces this. It runs on every pull request, regenerates the export from `uv.lock` and fails if the committed `requirements.txt` differs. Dependabot's uv entry updates only `uv.lock`, so a dependency update PR must include the regenerated `requirements.txt` or it fails this check. The repository has no pip ecosystem entry in Dependabot because `uv.lock` is the source of truth.
+
+Dependabot is configured in `.github/dependabot.yml` with two entries, both checked weekly:
+
+- **`uv`** (directory `/`) groups minor and patch updates into one `minor-and-patch` group. Semver-major updates are ignored, because major bumps are migration work that people schedule. Ignore rules do not suppress Dependabot security alerts.
+- **`github-actions`** (directory `/`) keeps SHA-pinned `uses:` references current. It applies a 7-day default cooldown. The `PSD401/.github/*` reusable workflows are excluded from the cooldown, because the organisation's own reusables skip it.
 
 ## Configuration and secrets
 
@@ -78,17 +102,17 @@ Behavior to keep in mind:
 - The offline `analysis/fetch.py` adds the `X-App-Token` header only when a Socrata token is set.
 - `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` are read into `Settings` and exposed as `has_*` properties, but nothing else in the code consumes them.
 - The code reads secrets only from environment variables and has no `st.secrets` access. The README tells Streamlit Community Cloud users to enter secrets under Advanced settings and says the chat works with them, so that path depends on the platform exposing those values to the process as environment variables.
-- Never commit values. `.env`, `.env.local` and `.env.*.local` are ignored by `.gitignore`. `.env*` and `.streamlit/secrets.toml*` are excluded from OpenWiki reading by `.openwikiignore`, so this page documents only their names and purpose, not their contents. The F-196 spending files under `data/` are likewise outside this wiki.
+- Never commit values. `.env`, `.env.local` and `.env.*.local` are ignored by `.gitignore`. `.env*` and `.streamlit/secrets.toml*` are excluded from OpenWiki reading by `.openwikiignore`, so this page documents only their names and purpose, not their contents. The README refers to a secrets template at `.streamlit/secrets.toml.example`; it matches the excluded pattern and is not read here. The F-196 spending files under `data/` are likewise outside this wiki.
 
 ## Deployment on Streamlit Community Cloud
 
-The README describes the hosted deployment: fork the repository, create a new app on Streamlit Community Cloud with the main file set to `app.py`, and add secrets under Advanced settings. The live app may take a few seconds to wake after inactivity.
+The README describes the hosted deployment: fork the repository, create a new app on Streamlit Community Cloud with the main file set to `app.py`, and add secrets under Advanced settings. The live app may take a few seconds to wake after inactivity. Streamlit Cloud installs the packages from the committed `requirements.txt`, which is why that file must stay in step with `uv.lock`.
 
 On the first page load, `app.py` does two things. It starts one daemon thread per session that warms the district and school caches through `get_all_district_data()` and `get_all_school_data()`; failures there are logged, not raised. It then calls `validate_datasets()` on the client, and any dataset reported invalid produces a sidebar warning. The homepage counts come from `_get_homepage_stats()`, which is cached for 24 hours and falls back to fixed values (295 districts, 2,400 schools, 1.1 million students) when its queries fail. If the first load shows stale-data warnings, the README's advice is to refresh the page.
 
 ## Dev container
 
-`.devcontainer/devcontainer.json` uses the `mcr.microsoft.com/devcontainers/python:1-3.11-bookworm` image. Its `updateContentCommand` installs `packages.txt` through apt only when that file exists, installs `requirements.txt` with `pip3 install --user`, and then installs `streamlit`. Because it installs `requirements.txt` rather than `.[dev]`, the container does not install pytest or ruff; install the dev extras yourself to run the validation commands there.
+`.devcontainer/devcontainer.json` uses the `mcr.microsoft.com/devcontainers/python:1-3.11-bookworm` image. Its `updateContentCommand` installs `packages.txt` through apt only when that file exists, installs `requirements.txt` with `pip3 install --user`, and then installs `streamlit`. The container therefore runs the generated export, not `uv sync`, and it does not install the dev group. pytest, pytest-cov and ruff are absent, so install them yourself before running the validation commands there.
 
 After attach, `postAttachCommand` runs `streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false`. Port 8501 is forwarded with the label "Application" and opens in a preview automatically. These two protection flags apply only to this container command; they are not set in `.streamlit/config.toml` or in the Streamlit Cloud deployment.
 
@@ -98,7 +122,7 @@ After attach, `postAttachCommand` runs `streamlit run app.py --server.enableCORS
 
 ## GitHub Actions
 
-All workflows live in `.github/workflows/`. Three of them are thin callers of reusable workflows owned by the organisation in `PSD401/.github`; the reusable workflows' internals are not in this repository and are not verified here.
+All workflows live in `.github/workflows/`. Three of them are thin callers of reusable workflows owned by the organisation in `PSD401/.github`; the reusable workflows' internals are not in this repository and are not verified here. The requirements-sync workflow is the exception: it runs its steps directly in this repository.
 
 | Workflow | Triggers | Permissions | Secrets passed |
 |---|---|---|---|
@@ -106,16 +130,19 @@ All workflows live in `.github/workflows/`. Three of them are thin callers of re
 | `security-scan.yml` | pull request, push to `main`, cron `0 9 * * 1` (Mondays 09:00 UTC), manual dispatch | `contents: read` | none |
 | `openwiki-update.yml` | push to `main`, cron `0 8 * * 1` (Mondays 08:00 UTC), manual dispatch | `contents: write`, `pull-requests: write` | `BEDROCK_API_KEY`, `PSD_AUTOMATION_APP_PRIVATE_KEY` |
 | `dependabot-auto-merge.yml` | pull request, only when the author is `dependabot[bot]` | job-level `contents` and `pull-requests` write; workflow-level permissions are empty | none |
+| `requirements-sync.yml` | pull request | `contents: read` | none |
 
 Details that matter when changing these files:
 
+- **Requirements sync.** `requirements-sync.yml` runs on `ubuntu-latest` with a 5-minute timeout. It checks out the repository with `actions/checkout` (pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1` with a `# v7.0.1` comment, `persist-credentials: false`) and sets up uv with `astral-sh/setup-uv` (pinned to `1c37ad07a6a961277cf70c0d37d6f313000f5884` with a `# v10.3.0` comment). It then runs `uv export --locked --format requirements-txt --no-dev --no-hashes --no-emit-project -o requirements.txt` and `git diff --exit-code requirements.txt`. On a difference it emits an error annotation on `requirements.txt` and exits 1, telling the author to run the export command from the file header and commit the result. The workflow uses no secrets.
 - **Pinning.** `claude-review.yml`, `security-scan.yml` and `openwiki-update.yml` each call `PSD401/.github` at commit `406c3d2a3881c95086e2b92981b95992e78344d8` with a `# v1.21.0` comment, not a branch. `dependabot-auto-merge.yml` pins `fee7c33b6f3f1d4cb522d9a1241862da643d3874` with `# v1.23.0`, so the pins are not all at the same release.
-- **Dependabot.** `.github/dependabot.yml` watches only the `github-actions` ecosystem, weekly, with a 7-day default cooldown. Pin bumps therefore arrive as pull requests for review. No Dependabot entry covers the Python dependencies.
 - **Claude review.** The caller must grant `id-token: write` because the org default token is read-only and reusable workflows cannot elevate it. Dependabot-triggered callers cannot grant that permission and would fail at startup, so the caller skips them; the reusable workflow also self-guards.
 - **OpenWiki update.** Runs share the concurrency group `openwiki` with `cancel-in-progress: true`, so a newer run cancels a superseded one. The reusable workflow receives `base_branch: main`. This is the workflow that regenerates this wiki.
-- **Dependabot auto-merge.** The caller enables squash auto-merge for Dependabot pull requests. Its header comment says the reusable workflow merges only patch updates to development dependencies and patch or minor bumps of the shared PSD401 workflows once required checks pass; every other Dependabot pull request waits for a person.
-- **No pytest in CI.** No workflow runs `pytest` or `ruff`. Run the tests and lint locally before pushing; see [Testing](../testing/testing.md).
+- **Dependabot auto-merge.** The caller enables squash auto-merge for Dependabot pull requests. Its header comment says the reusable workflow merges only patch updates to development dependencies and patch or minor bumps of the shared PSD401 workflows once required checks pass; every other Dependabot pull request waits for a person. The Dependabot update entries themselves are described in [Dependency management](#dependency-management).
+- **No pytest in CI.** No workflow runs `pytest` or `ruff`. Run the tests and lint locally with `uv run pytest tests/ -q` and `uv run ruff check .` before pushing; see [Testing](../testing/testing.md).
 
 ## Troubleshooting pointers
 
 From the README: if `python --version` is below 3.11, recreate the virtual environment with Python 3.11. Rate-limit or timeout errors are reduced by adding a Socrata app token to `.env`. A chat that is unavailable usually means `GOOGLE_API_KEY` is missing. Stale-data warnings on first load clear after a refresh.
+
+If `requirements-sync` fails on a pull request, `requirements.txt` no longer matches `uv.lock`. Run the export command from the file header, review the diff and commit the result.
