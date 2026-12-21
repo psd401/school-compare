@@ -1,24 +1,40 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c45854ec730d2b171d449fa4aaa982a09164b0a4335d40f1e688a9c29ccd5554",
+  "pageVersion": "sha256:2e7ab5e9f96baff4a6faa302e032e62f22ddc3b42197fbff4ee7e6d962449fae",
   "claims": [
     {
       "id": "claim_fd141b071c3841908117ce0e350f786a",
-      "statement": "Local setup requires Python 3.11 or newer and installs the project with pip install -e \".[dev]\", where the dev extras are pytest, pytest-cov and ruff, and the build backend is hatchling.",
+      "statement": "Local setup requires Python 3.11 or newer and uses uv: `uv sync --frozen` installs the runtime dependencies pinned in uv.lock together with the default dev dependency group (pytest, pytest-cov, ruff), and the app and checks run through `uv run` (`uv run streamlit run app.py`, `uv run pytest tests/ -q`, `uv run ruff check .`).",
       "evidence": [
         {
-          "resource": "repo://README.md#L19-L37",
-          "version": "repo-lines-v1:sha256:50460d60e3ce37a6e0aa6b8bc254ba5263798d629a2b7dbd524e3ab23030572b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Yzc1ZDBlNGNjY2YxNGU4MTAxYjliMjVmM2VhZmQwMWZhYTY4MjAxYjAzNzdkNTRiNGM2MjdlOWIyMWY0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODE3MzI2NGExYjg2YzJlMWVmY2ZiMTZhNTk2OTRiNGI4OWUxNWJhOGJkODhmOTI0NmMzZTU1ZTdmNTM5ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYTcxNGU3MGMyNDc2ZjgyOTk2MWM5MjVhMWRlZTM4MmFiOTY5ZmQxZDIyOTViZTJmZDcxZTlkYjFiZGQ1Y2YifQ"
+          "resource": "repo://README.md#L21-L21",
+          "version": "repo-lines-v1:sha256:ec917ab8870706e6ddfcd0d49c2339c400008e54688c6dfdd53e9b9cd47cfbed:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM5MTdhYjg4NzA3MDZlNmRkZmNkMGQ0OWMyMzM5YzQwMDAwOGU1NDY4OGM2ZGZkZDUzZTliOWNkNDdjZmJlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM5MTdhYjg4NzA3MDZlNmRkZmNkMGQ0OWMyMzM5YzQwMDAwOGU1NDY4OGM2ZGZkZDUzZTliOWNkNDdjZmJlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RmZWFlYjY2YTI4MGU3ZDEwMmQ3OTY2MmVmZWM4NmE3ZTRiMDMxYWIxYmU0NmVkMGVmZmI2MjkxMGEzNzViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ3ZmZhZGI4M2ZmODA3NDI2YTEyNjcwMGMwYTUzNTkxMjExYzFiMTJjNTU2NDBmZjU2NzY5ZWI2ZWYwNmJmNCJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L6-L27",
-          "version": "repo-lines-v1:sha256:43a38e308e707f0f45db53ef9e7912415f41ecd04e26c1d62ed3727e6860907e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWUzYjFmZjFiYWY4NjFjZTEwYTUyMTJlY2YzYzZhMWVhZjVjNDVkODRlZGI0ZmYzMjA3MGU1Y2FlMzk0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NWU2MDFmMDdjODY3ZGU4NmJkMmEzYjY5OThmOGIyY2UwYjI3MjA2ZGU0MTdhM2YyNjRiN2IzZGE5ODcxNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTZlYTM3MzRkM2YzODlhNjkwMTYwMmJjYjE4ZGY5MjRlNjk1NjE2NzYxZGZiYWVmYjQwYTNhNjgwZDNlY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYTM2NjkzZTc0ZWRiZjk5NjNiOTUzNDE5NjgyNDRhYWJkYmE3MDcxNzJlOWJiYTY4NGRmOTc5MDdiYTM5NTQifQ"
+          "resource": "repo://README.md#L31-L33",
+          "version": "repo-lines-v1:sha256:aaadcc0812a58b8e4572ac27f62f348ae4bb7082b6c307e8132d2515539feba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU2YzM1OTNhZDM1NDg5MDVlYTNmYzE2MjRlMTIyMjlhYTdlN2Q1OWJlZmFiYjc4YjMyYjIzNGE0ZDU0ZmE1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmUyYzA1MTlmYjQzOTE5MzU4ZjBlOGYwM2U3N2JhY2E2NTc2M2Y1ODNlNWZkYWRiN2Q2MzcwNDkxNjVjMTNhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNiMGMyZDNhYzdhMDRlNWY1ZTQzYjZkN2U5NmQ3NmIwMDJjYTg0NGI5OTkxNmI0Y2QyNTAxOGFkOWEyZmEwMyJ9"
+        },
+        {
+          "resource": "repo://README.md#L58-L60",
+          "version": "repo-lines-v1:sha256:626b2eaa00a2873241de3c6910f5fce18f8c23f9bc89100f7d6f675ff7a6a352:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc3NGExZjJlZDA3YjkxOTc1NGVmZGUzYWJhMmVhZmRhMzNhNmIwZDgwMjg5MGU4YzIxNjBiMzY3MWY4NjdlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY0MGY1NGVlZmI0MGEwOTEwM2Q1NjdjMTc4MDhkMjdjOTc2YTY5OTZkZWU1MDg3ZWM5MmFkZTZlZmQ4MjIwNSJ9"
+        },
+        {
+          "resource": "repo://README.md#L83-L85",
+          "version": "repo-lines-v1:sha256:a60722338d7c70478a90f076c4a84c55c358a23ef0cc5d6e57861c2ae3e368cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE2ZTMyOTE3ZmFhMjQ1ZDgzMDlmM2ZlNzVlZDNiOWI0MzYyNmIzNWI2Y2Y2ZmZiNmZjZWI0OGU0Yjg1MzllNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE4NGI1MDFlZWUyM2Q5ZDdiZjdlYTQxODUwZDQ4YjIxMjgyZTMyY2ViNzJjMzlhNzAxNjhhMTJmMjBhNDA1YyJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L18-L23",
+          "version": "repo-lines-v1:sha256:05ae5c4c27c264ce2e2faead318030e596ca9b900c0a51c1565170aed5fda7ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJiNzQ5OWIxY2UxYzRmNGIyNTI3ZjNhMzI4NGNhYzZiNmExZTNiZjQ5ODhiNTY3OTgyYzNkYzhlOWExN2YyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk3ZTVkZDVmZWNkOTBkZGViM2RhZjdlOGI5NThmNDFkMTBhYzhhZDk3YzE4NTc5OTJhY2Q0ODkwMzhmNDY4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRlNDdkYWFkYTQzMDQ0NmY0ZWI5NDM0Mzc0ZDZlZGI4NWJmNjUxMzk0Mjk3Y2RhMWM2NGY5MGFiOTM5ZGRiZiJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L6-L6",
+          "version": "repo-lines-v1:sha256:baae3b1ff1baf861ce10a5212ecf3c6a1eaf5c45d84edb4ff32070e5cae394cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZTNiMWZmMWJhZjg2MWNlMTBhNTIxMmVjZjNjNmExZWFmNWM0NWQ4NGVkYjRmZjMyMDcwZTVjYWUzOTRjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFhZTNiMWZmMWJhZjg2MWNlMTBhNTIxMmVjZjNjNmExZWFmNWM0NWQ4NGVkYjRmZjMyMDcwZTVjYWUzOTRjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjBhNmVhMzczNGQzZjM4OWE2OTAxNjAyYmNiMThkZjkyNGU2OTU2MTY3NjFkZmJhZWZiNDBhM2E2ODBkM2VjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY0OTk5YjIzOTBmNTQyMzVhMjVhZTA5NmMwYzEwYmQ0NTJmMTQ3ZDNlNjNkMzM2MTAwZjU3Y2NiZjQ0YjAyZiJ9"
         }
       ]
     },
     {
       "id": "claim_79b5cc3f095d4bd5ac5182390b4f43ae",
-      "statement": "The runtime dependencies declared in pyproject.toml (streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml, openpyxl) are mirrored in requirements.txt without dev extras, and requirements.txt is the file used for hosted installs and by the dev container; numpy used by analysis/ is not declared and comes through pandas.",
+      "statement": "pyproject.toml declares the eight runtime dependencies (streamlit, pandas, plotly, sodapy, google-genai, python-dotenv, pyyaml, openpyxl) at lines 7-16 and the dev dependency group (pytest, pytest-cov, ruff) at lines 18-23. numpy, which analysis/stats_lite.py imports, is not declared directly; requirements.txt pins it only as a transitive dependency of pandas, pydeck and streamlit.",
       "evidence": [
         {
           "resource": "repo://analysis/stats_lite.py#L11-L11",
@@ -26,11 +42,11 @@
         },
         {
           "resource": "repo://pyproject.toml#L7-L23",
-          "version": "repo-lines-v1:sha256:0da2aaf9cf257cd233d8b3f7e81435ebc490712594590c4fd43136cfedac341c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYWVjM2VjNzc1ODBkYTRkZWM1MTE0NDFhMWY5MDQyOTFmMzE2ZjgxNjAzZWQxOWI4Nzc0MjVlMWI4ODU3OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MDViZGVkMDY0NDAxOTgyODQ5MGIxZDU2YzkwNmE0OGE5OGMyMDNiZTE2OTAzYjRmZjUyMDJiOTU0ZmI2YWUifQ"
+          "version": "repo-lines-v1:sha256:fb403bb160234dd88ee2518537cad485ee9c724bdc7a31406bb22b0134abb711:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYWVjM2VjNzc1ODBkYTRkZWM1MTE0NDFhMWY5MDQyOTFmMzE2ZjgxNjAzZWQxOWI4Nzc0MjVlMWI4ODU3OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZTQ3ZGFhZGE0MzA0NDZmNGViOTQzNDM3NGQ2ZWRiODViZjY1MTM5NDI5N2NkYTFjNjRmOTBhYjkzOWRkYmYifQ"
         },
         {
-          "resource": "repo://requirements.txt#L1-L8",
-          "version": "repo-lines-v1:sha256:34b0733655abafc66cb87351a3d9a2b54a66ac65bc8573d77cff1299e3f5da91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgzMzE1ZGRlZjMxYjc2YzkzYmRlZTllNjU2YmFhY2E1MmNlZmRiMjYzMDQwY2Q4MGM2NDdjM2Q5YjJlZGEyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ2NjY4ZWViYWRmY2JhZGI4YmMxNzViNjA1ODdhNjVjMWYxNGE4MzVkMjNmOTgwNDA1ZDQzMDdkYzRjODRkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://requirements.txt#L71-L80",
+          "version": "repo-lines-v1:sha256:be2e8e5c76467e316bea79c1fed909ef16d324dee189210153046d92679d8cbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlYjIxODhjZmQ5MzVkNjQ1YWQ3MTVmYjBjZWU0NGQ2ZTg2ZGUwNjVhNTJiMThiYjAzZjc5ODVkY2JlOWM0ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Nzg4OWIxMWIwYzEwMDhiZWFlMDZmYTgyZTA0MDY2ODQ5NWY4OGE0ZTQ2ZDgwYzQ2MjMwYzAwOTg2ZjMzYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MjRhZGFiMDA2ZjNiMTliZWUyMTI1MWU3ZmRjMjYwNTZiMzBlODA2Mzc1YTU3ZjdlNzUwMmE3MTBhNjgyZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZWQ4ZDhjMTMwYzEzOTQ0NmRiMGI3ZTM3NDYzMGUwYmM2MjdmOWQ0YTg3OTZhMmI5YzBkNmU1MzBkODMxOWIifQ"
         }
       ]
     },
@@ -39,8 +55,8 @@
       "statement": "Ruff and pytest are configured in pyproject.toml: ruff uses line length 100, target py311 and rules E, F, I, UP with E501 ignored, and pytest collects from tests/ with the repository root on the import path.",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L29-L39",
-          "version": "repo-lines-v1:sha256:3dc34360231dfa12c7c0d2fc3c81950055a0f450005535cf3c84861e012eb333:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDVmYWI4NmIxMjFkYzg1YjRmNzg2NzMzOWExM2ZlZTgwNGM4YTAyZjQ3MTA2NTcyZjJiZjA2NjRkNTk1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMzFkY2U5MzcxNTg5NmE3YTJhMzRlMTAzNWFjN2YxYTBmOTcwYzc4ZTdjZGFiNWU5OGExZmViYzI0Y2ZhMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMzdhYWFhYzhhZjRmMGNiYjA4YTcxZjZlNTRjMjhmYjBhNDgxYjdlYWRlZWExMjEzNGM0NzM4NzUzNGU3ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://pyproject.toml#L28-L38",
+          "version": "repo-lines-v1:sha256:3dc34360231dfa12c7c0d2fc3c81950055a0f450005535cf3c84861e012eb333:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDVmYWI4NmIxMjFkYzg1YjRmNzg2NzMzOWExM2ZlZTgwNGM4YTAyZjQ3MTA2NTcyZjJiZjA2NjRkNTk1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMzFkY2U5MzcxNTg5NmE3YTJhMzRlMTAzNWFjN2YxYTBmOTcwYzc4ZTdjZGFiNWU5OGExZmViYzI0Y2ZhMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1OGU2YzE3NDk4NDkzMWRlOTFhZGI1ODFkNjRhNjdlZmU1YTdiNTliZWNhNTBhOWUzM2FmZjJkZTcyNmJhOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -77,11 +93,11 @@
       "statement": "SOCRATA_APP_TOKEN is optional: without it the app works but data.wa.gov API requests are rate limited, and the offline analysis fetch adds the X-App-Token header only when a token is set.",
       "evidence": [
         {
-          "resource": "repo://README.md#L100-L101",
+          "resource": "repo://README.md#L102-L103",
           "version": "repo-lines-v1:sha256:3e350823bff72fbef5b5cf7150e98defc454641846c90808321fbc04b1991182:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI5Mzk1MGYzZDRhNjU4YjE2NmM1OTY2MTM0YzM3NjE0NmMyYzhhMDhhMjg5ZjBhZjA2MjdlMDc0YzAzMTRjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ1ODczNDMyYWYzNWY4MjJjNzcwYzIzMjRiZWZlMTc1ZWZlZWM4YjM2NWQ0YjczMWJiNzFjNDU5YjlkMDU5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDIwZGYzMGJkYzA5NGQ5MzIwZmM1YTExZGZjOWE4YTMzMDgxZWI5ZDEyYjA3NmUzYWNkZWU0MmJjNGNiMzExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE4NmE0M2Y5MjNhYjAzOTIyMmFiYmUxNDY4MDgxZWM4YTE5MDg2YjU1MzI3NDkwNGU2MWRjMGViZGM2YTJmZiJ9"
         },
         {
-          "resource": "repo://README.md#L47-L49",
+          "resource": "repo://README.md#L49-L51",
           "version": "repo-lines-v1:sha256:d6e6f9bbc13ced81681e0bfb4421cd0288238c05e12197a6747bc422b795061c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE4NjJiYTViZGUwYTVkZDhmMWQxNjAwYWU4NTE2NWE1MTJmZjY1NTgxMWZhMjJjMWQxYzM3OWZiMGNhOWM0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZlNDEwZWNhMWI2MzdmMDJlYmNkMjlmMDhiN2ZmNTRlYWYyZDYzZWRiZjJiMzhmYzRjNzJlNGM2MTQ5MjhiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVjNDljNWNhZTIwZjIzMzZkMTg5ZGUxMWNkOWVkZjA4MTllZDg4NzFkOTVmNWRjYWU1MzJhMWU5ODUwY2YwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFhNjg2MGRlOTllNDgzYmI4MDRmNTFlNzg3ZDc1ZmU4MDIxYWNlMWQ2YzIwYTJjZTM4NzFjYTZjNDIwY2JjYiJ9"
         },
         {
@@ -95,7 +111,7 @@
       "statement": "ANTHROPIC_API_KEY and OPENAI_API_KEY are reserved: they are read into Settings and exposed through has_anthropic_key or defined as attributes, but no other code path uses them and they have no runtime effect.",
       "evidence": [
         {
-          "resource": "repo://README.md#L51-L52",
+          "resource": "repo://README.md#L53-L54",
           "version": "repo-lines-v1:sha256:06c31a7306c0dee3488565446baa7b7f4739d9af9e16753d2eac7dcea21a9bd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY2MDJhZmZkMjI1ODQzNGY3ODBhNzgyMmIzMGU2MThjZWNkMWM0ZWExMjkzM2Y4ZDAxYzQ4ODJiYjBjOTJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTczOWUzN2IyMGYzYWUwZDI3ODdhYTQ5ZThhN2IyZTYyMmJmNmFjYWNkNzU4NzY4ZDg4ZWU4ODA4NzdmMWZmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk4NTVlYjk5ZTU1NzE5Zjk4ZDFkMzhlMGFkNjlkOTM4NzcxMDVjYjRhNzMwNWUzNjU5MTM1OTY1YmUwMjNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc3NGExZjJlZDA3YjkxOTc1NGVmZGUzYWJhMmVhZmRhMzNhNmIwZDgwMjg5MGU4YzIxNjBiMzY3MWY4NjdlYSJ9"
         },
         {
@@ -113,7 +129,7 @@
       "statement": "The application reads secrets only from environment variables and never accesses st.secrets; the README's Streamlit Community Cloud instructions therefore rely on the hosting platform exposing the secrets entered under Advanced settings to the process as environment variables.",
       "evidence": [
         {
-          "resource": "repo://README.md#L85-L103",
+          "resource": "repo://README.md#L87-L105",
           "version": "repo-lines-v1:sha256:29123b2b56742bf9227a289016bb7881f2a6db94173295105d2c6447f68758bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMmUyYjMyMmRmMTkzYzEzN2ZlNTBlZDQ0NmVjNzQ2ZGVhY2Y1ODhjOTdiMzc0MDJkYWEzNjJhOGIzYjllZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNjNhNDNiNjVmNGM0ZGYxYjIyNmM3Zjk3NjdmYThmYTczOGVkZDMzNGU1NzMyNmJjMDNmODFiYjRhNjRiOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NTUwZWQ2ZDVmMDY4M2NlNDI4MmNkNzdkZDYxNTBjNWQ0MTk5YmYzZmUzMDNhMjg2YmYzMjhkOGI0NWU5YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OTQ2YjQxNmZlMTRmYjNjZmMwMmRhNTY4Y2Q4OGFhYjIwYjQ5OGNmY2M0MWZjNTA4MThhNGNiYzM3OTc2OWUifQ"
         },
         {
@@ -145,7 +161,7 @@
           "version": "repo-lines-v1:sha256:1074599c26692cce1fb4c9afffb25dac25bfa5e5001506f4a7af955c0f699182:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA3NDU5OWMyNjY5MmNjZTFmYjRjOWFmZmZiMjVkYWMyNWJmYTVlNTAwMTUwNmY0YTdhZjk1NWMwZjY5OTE4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA3NDU5OWMyNjY5MmNjZTFmYjRjOWFmZmZiMjVkYWMyNWJmYTVlNTAwMTUwNmY0YTdhZjk1NWMwZjY5OTE4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIzODA5Njc0ZDRhZWU3MWQ1MzY1M2MwYjRkMWQwMDhlNjZiNzBhNWIzYzFlMDUwNzc4MzU3MTc0ZWRkNzA2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE5NzQ0NGY5ZGI4YTUwOWNlNDljZGFkOGU1ZDQ3MDFiMjZkZmU2MzdlZTJiNjlkYzY1NWU3MzgzNWE1MTc2OSJ9"
         },
         {
-          "resource": "repo://README.md#L85-L103",
+          "resource": "repo://README.md#L87-L105",
           "version": "repo-lines-v1:sha256:29123b2b56742bf9227a289016bb7881f2a6db94173295105d2c6447f68758bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMmUyYjMyMmRmMTkzYzEzN2ZlNTBlZDQ0NmVjNzQ2ZGVhY2Y1ODhjOTdiMzc0MDJkYWEzNjJhOGIzYjllZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNjNhNDNiNjVmNGM0ZGYxYjIyNmM3Zjk3NjdmYThmYTczOGVkZDMzNGU1NzMyNmJjMDNmODFiYjRhNjRiOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NTUwZWQ2ZDVmMDY4M2NlNDI4MmNkNzdkZDYxNTBjNWQ0MTk5YmYzZmUzMDNhMjg2YmYzMjhkOGI0NWU5YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OTQ2YjQxNmZlMTRmYjNjZmMwMmRhNTY4Y2Q4OGFhYjIwYjQ5OGNmY2M0MWZjNTA4MThhNGNiYzM3OTc2OWUifQ"
         }
       ]
@@ -182,19 +198,19 @@
     },
     {
       "id": "claim_8c72a4b71b634f0d9baed66b2d40119c",
-      "statement": "The dev container uses the mcr.microsoft.com/devcontainers/python:1-3.11-bookworm image, installs packages.txt only if present, installs requirements.txt with pip3 install --user and then streamlit, and therefore does not install the dev extras (pytest, ruff).",
+      "statement": "requirements.txt is generated from uv.lock with `uv export --format requirements-txt --no-dev --no-hashes --no-emit-project -o requirements.txt` and serves Streamlit Community Cloud and the dev container; because it is exported with --no-dev it lists the full transitive runtime dependency closure and no dev extras.",
       "evidence": [
         {
-          "resource": "repo://.devcontainer/devcontainer.json#L20-L20",
-          "version": "repo-lines-v1:sha256:00f02676e1e0802d64eb997a2b211765d0c9d9ad0448addf56ec832c41947ae9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmMDI2NzZlMWUwODAyZDY0ZWI5OTdhMmIyMTE3NjVkMGM5ZDlhZDA0NDhhZGRmNTZlYzgzMmM0MTk0N2FlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmMDI2NzZlMWUwODAyZDY0ZWI5OTdhMmIyMTE3NjVkMGM5ZDlhZDA0NDhhZGRmNTZlYzgzMmM0MTk0N2FlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EyZWJmY2QzMTA2ZDU1ZDlmNWVmODY3MGVmOTkxZjk5YTJhOTBhMTJmODdmMTZhOTQwNjFkYjUwNGMzYWY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA1ZTYxM2M2OWMzZWYwNWY2ZGI0NDNmYTQzOGI4NGJkNTFiYmIyMGM3NDZiYTM3NTU1YzZiYTZiZWVhNzEyNSJ9"
+          "resource": "repo://README.md#L35-L39",
+          "version": "repo-lines-v1:sha256:ebd9fe55865c233a856414c5ee79fffe6ed2d94a65ad3ac7d2c0f77f92b6445c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIyNzI4NGE0ZGIwMGQ1ZTQxMzc2MWZmNjE2MWMzYjYzNWM3MDQyYWFlNmY0NjBiOWJjZjM2YTNhYzc1ZjJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGExYzMyM2E0YTIzNzRmMjM0OTNkMjNiNmE1NmUwMDM1ZDIwMjlmMmIxNmQ4ZjYzZDE5M2UyYTc4ZmQzOTVkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFkMmFjNDgxM2E2MzkxYzlmZGRkNzRhYjQyODg2NDEyOGNhODM2ODJlZTQ3MzBiNTdjNzE2ZDg1ZGJhMGQ1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFhNzE0ZTcwYzI0NzZmODI5OTYxYzkyNWExZGVlMzgyYWI5NjlmZDFkMjI5NWJlMmZkNzFlOWRiMWJkZDVjZiJ9"
         },
         {
-          "resource": "repo://.devcontainer/devcontainer.json#L4-L4",
-          "version": "repo-lines-v1:sha256:93f5397435aac18336d302dca5a900b2af92ec8f7430d49ceacd7bd743cc979e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNmNTM5NzQzNWFhYzE4MzM2ZDMwMmRjYTVhOTAwYjJhZjkyZWM4Zjc0MzBkNDljZWFjZDdiZDc0M2NjOTc5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNmNTM5NzQzNWFhYzE4MzM2ZDMwMmRjYTVhOTAwYjJhZjkyZWM4Zjc0MzBkNDljZWFjZDdiZDc0M2NjOTc5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQwM2Q3NWM1NmU4MTk4NWRkZWQ0MTYyZGEwMDQ5MWI4N2EwMDE3ZDkxNzhhM2QzZDk4ZmFiMDI0NDQyZjE4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYzNDMyNGE0ZjdmOWZhNTY3NzY3YWE0MjRkODI5MDNiN2QyZjU1NjNmZjE1YWNmM2IxODUyMDBkNGJjNmZkNSJ9"
+          "resource": "repo://requirements.txt#L1-L2",
+          "version": "repo-lines-v1:sha256:11d80b00581c6d13a83fb04a588f394905fba86dc5305651d2fbe251469453a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlYWE5YjM2MmM1NjBjZDdiMzFhMDg5YWFlM2Q0NWZhOGNhOTM3NTY2ZDc0MjQ5YmViMWFmZmQxODMzMDFiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg1MzNkN2UzMjk2YThkNTJmNjZlMTI1NWM4ZTBlMWNlYTBjN2M0MTQ1MTQxMjA2NzJlZmJlNDNlMmMzY2RlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU4OGU0NDQwMzUzMzM3YjU2ZjI3NDI0ZDdkNzdlZWUwMmNmYmE5MjFlNjFhZmE4MTY5YmEyMzVmMWFiNzZkYyJ9"
         },
         {
-          "resource": "repo://requirements.txt#L1-L8",
-          "version": "repo-lines-v1:sha256:34b0733655abafc66cb87351a3d9a2b54a66ac65bc8573d77cff1299e3f5da91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgzMzE1ZGRlZjMxYjc2YzkzYmRlZTllNjU2YmFhY2E1MmNlZmRiMjYzMDQwY2Q4MGM2NDdjM2Q5YjJlZGEyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ2NjY4ZWViYWRmY2JhZGI4YmMxNzViNjA1ODdhNjVjMWYxNGE4MzVkMjNmOTgwNDA1ZDQzMDdkYzRjODRkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://requirements.txt#L142-L143",
+          "version": "repo-lines-v1:sha256:bcb25b66d65f65a1a0e6b97bdfefb15e86dd597c11eeedf811713984ead7888d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM4YzczMzUyYzhhNGVkYTk0YTBlZWI5N2ZhOTU2YWI3NmQ3NDEyNjEwOGE2OTA2ZWQzZDY3ZmZkMmQ1NjlhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM2YzE5NzEzMjI1ZmFhZDBkYjBkMmEzYzMzZDliMzNmYjcxNjk3ODcxNDcxNTE4MTBiNzA4ZGVjM2NlMDQyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZhMjQzMTQ3YjYyN2RiNTRhMjEwNTY5MDljMGRmNzdkNTQ0NTQwMWY5N2E5YTE5YjBiZjc4MmE1NjA2YmY5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY1NTc0MmRjNzYwMzc2YTViN2JiM2RkNmM3YmQwNTkxN2U0ZWE0ZjgxYWJmNjEyNjk3YWVmN2I2MDdlZjhkOSJ9"
         }
       ]
     },
@@ -282,11 +298,15 @@
     },
     {
       "id": "claim_a9f232dc03794908835d579ee67acc5b",
-      "statement": "Dependabot is configured only for the github-actions ecosystem, checking weekly with a 7-day default cooldown, so SHA pin bumps arrive as reviewable pull requests and Python dependencies are not tracked by Dependabot.",
+      "statement": "Dependabot has two update entries. The uv ecosystem (directory /) checks weekly, groups minor and patch updates into one group and ignores semver-major updates. The github-actions ecosystem (directory /) checks weekly with a 7-day default cooldown that excludes PSD401/.github/* from the cooldown. There is no pip ecosystem entry.",
       "evidence": [
         {
-          "resource": "repo://.github/dependabot.yml#L1-L9",
-          "version": "repo-lines-v1:sha256:55e3d8398713acb56cd34091017123d75339c06b932bd30c0264ac72aaf14c97:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwOTUyMGExNmVlYmFhNzAzMDE5M2YzYWNkNGU4ZGQ2Y2UxNjBlODJmYTBiY2Q5OGFjZmY0YjZhYWMwZWMzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxNmQxYTJkMDdhYWRhMzlmYjY0MDdmYWRhZTFiZWRjYmU5NDNhNTZlNjBlNzJjZGE4ODExOWMyMmZjNWI3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.github/dependabot.yml#L14-L26",
+          "version": "repo-lines-v1:sha256:c9d2a464ab0cba279512ab6f518cbbe4bbe7032c41a89d024b9d3a53ed4731af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZjM5YmFkYmJhMzU5ZGIxMmNlN2EwMDhlYTdkZGUzMjQ5YmZkNDZhZjk1NTViZTliMDdkMzJiNTQ3ODg2YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MGM0NDkwYTYzMWQ2NzU2ZTUyOTQ3YWQyMDczZjUyYzY0NjAxZTdhOTYzNDEwNDBjYzFiNzY4M2ZjMGQxYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZGY2NzZlYmM4OThmYWNlYmZjMWJkZDhjNjM1ODYzYzNkMTI1NmRmYzkxOWViMTJmZjEyODBhYmE2OGU4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNGZhMzIzMjdlZDA1YTI1ZGRiNmZjMzY3NjQ2Y2MzNzEyNWYzMTUwNmJkOTVlOTg1YzE4MzNkYTBkODAzYzcifQ"
+        },
+        {
+          "resource": "repo://.github/dependabot.yml#L28-L38",
+          "version": "repo-lines-v1:sha256:f53825685a4bfe3d9568aff3a109ac0a5df3376b9073a2045ff0078573767f70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NmRmNmFlYTk0NjQxNjU2OGE1MDJiMDI2MGM4MDZmN2FkZmY3NGVhMzQyMjIxNDZjNjY5Y2I3MzJhNjlmYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOTI0Mjg3N2RlMzk2OTJhZDkwMDUxMzg0YTc3ZDRhY2I5NzhjODMzZWNmZmZkOGJlYzA5ZTUzNzFlZTBlYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MmEzZTg4OWIwNTI5NGViY2ViNDgyNGNiZDk4YjVlZDg5OTY2ODFmNTFlZTM1YTZiMWVkMWZmMjEzNWM0MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -306,7 +326,7 @@
     },
     {
       "id": "claim_125a242cabf141d5a74ba8d66e0e85f1",
-      "statement": "No GitHub Actions workflow in the repository runs pytest or ruff, so tests and lint must be run locally with the validation commands pytest tests/ -q and ruff check .",
+      "statement": "No GitHub Actions workflow in the repository runs pytest or ruff, so tests and lint must be run locally with `uv run pytest tests/ -q` and `uv run ruff check .`.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude-review.yml#L1-L17",
@@ -319,6 +339,10 @@
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L1-L25",
           "version": "repo-lines-v1:sha256:535bc087a49516a6da39302b4908b2294cb445cd9939ecf2de230bb443987eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml#L1-L28",
+          "version": "repo-lines-v1:sha256:32c6cf34d48b8d34f422ad272510f7d42267014e85ffa8921a4724884d6bf222:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0Njc0NmFlMjU3MzBhZjRhMzI5MjkxMTM1MmE2Y2ZlNDhmMzY4NmNhZWUwNjZlMDAwZGE4YWUxMjJhZGRjNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1ZDU3MTA2YTM2MmViMDAwZGFmM2RhNDY3NGM4MmI1MThmZjVhMmUyZjY3ZWU4ZTc1N2EzMzNjMmFmNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
@@ -339,10 +363,66 @@
           "version": "repo-lines-v1:sha256:ab53953bfb72c1262bbae2eaca72cabf1af49927a0bba1157b2d5bdb285c4bd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1Mzk1M2JmYjcyYzEyNjJiYmFlMmVhY2E3MmNhYmYxYWY0OTkyN2EwYmJhMTE1N2IyZDViZGIyODVjNGJkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI1Mzk1M2JmYjcyYzEyNjJiYmFlMmVhY2E3MmNhYmYxYWY0OTkyN2EwYmJhMTE1N2IyZDViZGIyODVjNGJkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_8b899002776b4a149b2ed4dbb18f3ee4",
+      "statement": "pyproject.toml has no [build-system] table; a comment there records that the editable install was removed because hatchling found no package to build, so the repository is treated as a flat Streamlit app and `pip install -e` is not the setup path.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L25-L26",
+          "version": "repo-lines-v1:sha256:975a0cc8385ce9068a2f7eb767d02a1569a1db60287d72241842c7c144ef8d71:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZjNDY1MTQ0MDJjOThlY2NiMGZlNGIyYjRmZGE3NWVlYWNmOTk4NzU1YTM5ZTU0NDE4MzE0ZDdhOTMzZTQwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNjZTFiOGM1MGZjYTVlMTQ4MzNmZGQ4Y2NmZmU0OWExMGM4NWYxYzliYmNhYTExNzk2MmE0Nzc1YzZmOTVlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM5YTdmOWFkM2UxYjU2ODIzZjQ0MmQ3NzNhNWFmODExOWNmMTgwMWFlYWE2YzE4MTdiYTcxODY0NmFlYWVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNhMzY2OTNlNzRlZGJmOTk2M2I5NTM0MTk2ODI0NGFhYmRiYTcwNzE3MmU5YmJhNjg0ZGY5NzkwN2JhMzk1NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09359d6f312946be982e74390e96eb63",
+      "statement": "The dev container uses the mcr.microsoft.com/devcontainers/python:1-3.11-bookworm image; its updateContentCommand installs packages.txt only if present, installs requirements.txt with pip3 install --user and then streamlit, so the container does not install the dev group (pytest, pytest-cov, ruff).",
+      "evidence": [
+        {
+          "resource": "repo://.devcontainer/devcontainer.json#L20-L20",
+          "version": "repo-lines-v1:sha256:00f02676e1e0802d64eb997a2b211765d0c9d9ad0448addf56ec832c41947ae9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmMDI2NzZlMWUwODAyZDY0ZWI5OTdhMmIyMTE3NjVkMGM5ZDlhZDA0NDhhZGRmNTZlYzgzMmM0MTk0N2FlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmMDI2NzZlMWUwODAyZDY0ZWI5OTdhMmIyMTE3NjVkMGM5ZDlhZDA0NDhhZGRmNTZlYzgzMmM0MTk0N2FlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EyZWJmY2QzMTA2ZDU1ZDlmNWVmODY3MGVmOTkxZjk5YTJhOTBhMTJmODdmMTZhOTQwNjFkYjUwNGMzYWY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA1ZTYxM2M2OWMzZWYwNWY2ZGI0NDNmYTQzOGI4NGJkNTFiYmIyMGM3NDZiYTM3NTU1YzZiYTZiZWVhNzEyNSJ9"
+        },
+        {
+          "resource": "repo://.devcontainer/devcontainer.json#L4-L4",
+          "version": "repo-lines-v1:sha256:93f5397435aac18336d302dca5a900b2af92ec8f7430d49ceacd7bd743cc979e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNmNTM5NzQzNWFhYzE4MzM2ZDMwMmRjYTVhOTAwYjJhZjkyZWM4Zjc0MzBkNDljZWFjZDdiZDc0M2NjOTc5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNmNTM5NzQzNWFhYzE4MzM2ZDMwMmRjYTVhOTAwYjJhZjkyZWM4Zjc0MzBkNDljZWFjZDdiZDc0M2NjOTc5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQwM2Q3NWM1NmU4MTk4NWRkZWQ0MTYyZGEwMDQ5MWI4N2EwMDE3ZDkxNzhhM2QzZDk4ZmFiMDI0NDQyZjE4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYzNDMyNGE0ZjdmOWZhNTY3NzY3YWE0MjRkODI5MDNiN2QyZjU1NjNmZjE1YWNmM2IxODUyMDBkNGJjNmZkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c06cf181cf5444996669702d098a666",
+      "statement": "The requirements-sync workflow runs on pull_request, regenerates requirements.txt from uv.lock with `uv export --locked` and fails the check when git diff shows the committed requirements.txt differs. Dependabot's uv entry updates only uv.lock, so this check stops a dependency update from merging without its regenerated requirements.txt.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L8-L11",
+          "version": "repo-lines-v1:sha256:b14c209be68d64fe585a0dd607866ea9aad105f77db1c7d7779df83b50a3bd7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4NmVhM2MwYWQ1Zjk0ZjE3NzZjNDM4YWMyYWQ3NDdlMzNlMjljYzYxN2ZiZTFhMGNjMDA1OTQ3OTFhNWJlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZhNWU5MGQ2YjA1YzBlM2UwMjk5NzkzMTBkMDkxMzViYTI3ZWRiZmYyYzhkODAzNThlM2YyNWQ3NWZjMjM5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE3MzQ4YzJjZDBjMzgzYmM0ZTUyYjFkNDE5NWFkMjYwNDlkNzMzYmZmNzI2ZTk3NjM2ZTRiYmQ1YmVjMzNjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMwMmQ5YzllMzAxNmNkZTM3NjAwMDE1OTg2YmM1YzRiNzYyZDFhZWNiZDFmYzEwYTVhYjk0OTE2MTY2YzQyMyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml#L1-L4",
+          "version": "repo-lines-v1:sha256:cab319d508b0f05c24397bfefb862661d38bb09d085041dabade3de9063ef6e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ2NzQ2YWUyNTczMGFmNGEzMjkyOTExMzUyYTZjZmU0OGYzNjg2Y2FlZTA2NmUwMDBkYThhZTEyMmFkZGM0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEwNWM1NmRmZDhkMTA5NGVkYzBkOTM2YmY1Yzg5YWY3NGM2OTM5ZTE0NGRlYTQ4MjMzNGEzOWI3NDA1ZmE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FkMDE4NTBjMmUzZDBiMzkxYjdkODM2NTBlNmY5MGM5ZDBlZjRhMWZkMjY3OGNlNzUxNzBiZTlmZDQ1NDQxYyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml#L22-L28",
+          "version": "repo-lines-v1:sha256:136c358f81778510676cd554c4ef67d9a6f7ee418c37d931d7a4914fd1352b35:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE4MWJmNjRmNmUyYWQzNTBmZTI4NGM3NzhhYWUyNmNmYTNmYTQyZDBkN2MxN2VlNmE2MDBmNzM4ZGE1MWEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgwMDVkNTcxMDZhMzYyZWIwMDBkYWYzZGE0Njc0YzgyYjUxOGZmNWEyZTJmNjdlZThlNzU3YTMzM2MyYWY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJmMjJkODdjNTBlZDNhNjRkODU4MjA3YTc5ZGQ2MjAzMWU5NjFmNTc0OTZiZDg1MDcxZTRkMmQzNGJmNzRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml#L7-L8",
+          "version": "repo-lines-v1:sha256:0468ed62e5bbca9f489018daa29cff0b71db540e4636a5a83648249f456d906a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhODYxMTcyZTY0ZGVmN2E1NTAxN2ZlZDc5YzgyMTY4YzA2ZTc5ZGM2ZWE0YjQ4NWIwZmQ3ZjU3MDFjZDE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFiYTUwNjM3NzRmOGMwNmEwMTVhYTRjYWRlMDMwNjc1MDkxYTgxZGNkOTk2NWE1MzQ4N2U3MWNhNTNkZGExMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93c6550611624ae2af7c94f6dc45ae74",
+      "statement": "The requirements-sync workflow runs on ubuntu-latest with a 5-minute timeout, requests only contents read, passes no secrets, and pins actions/checkout and astral-sh/setup-uv to commit SHAs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml#L10-L21",
+          "version": "repo-lines-v1:sha256:2aa57a0ef14cf0728ac363bbc0ca63a5f815f7f226e7472440a069bf350d2c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ODc5NDJjMjEwZTE0OTg4YmJhYjY1OTAxNmQwOWY2Y2EwYmI2YTkwZmFhNzM0Mjc5YTY0NzBlMzlhNGQ2MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNmYwMzYyYzhlZDcwYzIxYTFiYzYxNzFkNmVlMDA3MTMyMjQ4ZjM0YmJmOTAxYTYyZmQ5ZTM0ODI2NGU3OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZTdmYmJkZDIxNjI5MmZiOWZjNTRjMDBmOGI0Njk5MDIwN2M3OWIwMjkyZmExMTgwNDVkZDJhNzg4ZjdmZWYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-30T08:14:53.212Z"
+    "at": "2026-12-21T08:12:55.773Z"
   }
 }
