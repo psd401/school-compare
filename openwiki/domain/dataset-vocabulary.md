@@ -14,8 +14,8 @@ openwiki:
     - Two student-group names use older spellings in older years.
   validation_commands: ["pytest tests/test_grade_levels.py -q"]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-14T08:15:03.155Z
+  - by: openwiki/0.9.0
+    at: 2026-12-28T08:12:39.228Z
 sources:
   - id: openwiki-source-e119253b3c3737247dc63f2a
     resource: repo://.openwikiignore
@@ -33,11 +33,13 @@ sources:
     resource: repo://pages/2_explorer.py
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-08bfe1720e575ccaefec929d
+    resource: repo://src/chat/prompts.py
   - id: openwiki-source-90d95d5c334bf37ccc2f78ee
     resource: repo://src/chat/tools.py
   - id: openwiki-source-d0511882044cf63d6ecbe87a
     resource: repo://tests/test_grade_levels.py
-generated: { by: "openwiki/0.7.2", at: "2026-12-14T08:15:03.155Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:12:39.228Z" }
 ---
 
 # Dataset IDs and query vocabulary
@@ -79,6 +81,7 @@ Default school years are literals at call sites. `Settings.DEFAULT_YEAR` is not 
 
 - **Chat tool defaults** in `src/chat/tools.py`: `get_assessment_data` 2023-24, `get_demographics` 2024-25, `get_graduation_data` 2023-24, `get_staffing_data` 2023-24, and `get_spending_data` `24-25` in the short `YY-YY` form. The same literals appear as fallbacks in each handler (for example, `tool_input.get("school_year", "2023-24")`).
 - **Pages**: `pages/1_comparison.py` and `pages/2_explorer.py` take the year list from `client.get_available_years()`. When that list is empty they fall back to the literal `["2023-24"]`. Otherwise the first entry is the default. Explorer also honours a `year` deep link when it is in the list.
+- **Homepage and chat prompt**: `app.py` hard-codes `schoolyear='2024-25'` in its district and school queries, and `SYSTEM_PROMPT` in `src/chat/prompts.py` states "Available years: 2014-15 through 2024-25". Neither reads a settings constant, so both move with each new school year.
 - **README** "Data Availability by Year" table: assessment and graduation 2023-24, demographics, staffing and spending 2024-25. It disagrees with the chat tool for staffing, which defaults to 2023-24 in code. Treat the README table as documentation that can lag the code.
 - **`Settings.DEFAULT_YEAR = "2023-24"` and `Settings.MAX_COMPARISON_ENTITIES = 5`** are defined in `config/settings.py` and read by nothing in the repository. A search for both names finds only their definitions. Changing them alone does not change behavior. The Comparison cap of five is a literal in `pages/1_comparison.py`. Treat both settings as statements of intent until a caller reads them.
 
@@ -125,8 +128,7 @@ The LLM settings are `LLM_MODEL = "gemini-3-flash-preview"`, `LLM_MAX_TOKENS = 4
 
 ## Change navigation
 
-<!-- openwiki: broken internal link [../workflows/new-school-year-refresh.md] file "../workflows/new-school-year-refresh.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- **Adding a school year**: follow [New school-year refresh](../workflows/new-school-year-refresh.md). In this vocabulary the affected pieces are the dataset IDs in `DATASET_IDS` and `config/datasets.yaml`, the `ASSESSMENT_DATASETS` map in `analysis/fetch.py`, the alias cut-offs in `STUDENT_GROUP_YEAR_ALIASES`, and the per-tool year literals in `src/chat/tools.py`.
+- **Adding a school year**: follow [New school-year refresh](../workflows/new-school-year-refresh.md). In this vocabulary the affected pieces are the dataset IDs in `DATASET_IDS` and `config/datasets.yaml`, the `ASSESSMENT_DATASETS` map and `_sanity_check_ids` in `analysis/fetch.py`, the alias cut-offs in `STUDENT_GROUP_YEAR_ALIASES`, the per-tool year literals in `src/chat/tools.py`, the page fallbacks and the `year` list in `pages/`, the literal `2024-25` filters in `app.py`, the year range in `SYSTEM_PROMPT` in `src/chat/prompts.py`, the README Data Availability table, and the snapshots in `tests/test_grade_levels.py`.
 - **Adding a student group**: put the literal API spelling in the core or extended list, and add a label to `STUDENT_GROUP_LABELS` only if the spelling needs tidying. Then update the `student_group` description in the `get_assessment_data` schema in `src/chat/tools.py`, and check [Chat agent](../workflows/chat-agent.md). If the spelling changed across years, add an alias entry too.
 - **Adding a grade**: add the zero-padded code to `GRADE_LEVELS` and a label to `GRADE_LABELS`, and update the `grade_level` enum in `src/chat/tools.py`. Keep numeric order, because the test checks it.
 - **Adding a subject**: subject values are hard-coded in several places rather than read from one constant. These are the Comparison and Explorer selectors, the `create_achievement_comparison` default in `src/viz/charts.py`, and the `get_assessment_data` enum in `src/chat/tools.py`. Keep them in sync. See [Streamlit pages](../workflows/streamlit-pages.md#subject-selectors) and [Chat agent](../workflows/chat-agent.md#extension-recipes).

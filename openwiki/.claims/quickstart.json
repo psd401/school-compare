@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cff01936def110e839d10c9010c5d7c594191b83645badac90ee00661a825a64",
+  "pageVersion": "sha256:52d3a5af25516b9902f6acd318e8b7701b867f71b915aa28454a9958a4326410",
   "claims": [
     {
       "id": "claim_e9185c6c88bc457b89fdf4722a252653",
@@ -30,29 +30,37 @@
     },
     {
       "id": "claim_a826ee72a4564e67b5784a66e23765f2",
-      "statement": "The validation commands are pytest over tests/ (testpaths tests, pythonpath '.') and ruff check . with line length 100, target py311, rules E, F, I, UP and E501 ignored; dev extras provide pytest, pytest-cov and ruff.",
+      "statement": "The validation commands are pytest over tests/ (testpaths tests, pythonpath '.') and ruff check . with line length 100, target py311, rules E, F, I, UP and E501 ignored; the dev dependency group (PEP 735 [dependency-groups]) provides pytest, pytest-cov and ruff and is installed by uv sync.",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L18-L39",
-          "version": "repo-lines-v1:sha256:1b3f2fbedcdd3fc905f111a2a9b4a3b1366b7a77acb2474f509decf37923c9db:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MjE4ZGM0Y2U5NzFjYmUzZDM4ZDc3NDMwZTYzOTkxODg4NGRkNzdkNzE4NGM3YjkzZGZkYzJlOTk4NjkxYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMzFkY2U5MzcxNTg5NmE3YTJhMzRlMTAzNWFjN2YxYTBmOTcwYzc4ZTdjZGFiNWU5OGExZmViYzI0Y2ZhMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5N2U1ZGQ1ZmVjZDkwZGRlYjNkYWY3ZThiOTU4ZjQxZDEwYWM4YWQ5N2MxODU3OTkyYWNkNDg5MDM4ZjQ2ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://pyproject.toml#L18-L38",
+          "version": "repo-lines-v1:sha256:09d0e1c8ccb439be2180699d33ed729cab3946fca313d033966754112b9868cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYjc0OTliMWNlMWM0ZjRiMjUyN2YzYTMyODRjYWM2YjZhMWUzYmY0OTg4YjU2Nzk4MmMzZGM4ZTlhMTdmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMzFkY2U5MzcxNTg5NmE3YTJhMzRlMTAzNWFjN2YxYTBmOTcwYzc4ZTdjZGFiNWU5OGExZmViYzI0Y2ZhMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5N2U1ZGQ1ZmVjZDkwZGRlYjNkYWY3ZThiOTU4ZjQxZDEwYWM4YWQ5N2MxODU3OTkyYWNkNDg5MDM4ZjQ2ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_4d0ab111bdbf4340a26c3713fa7e2f83",
-      "statement": "No GitHub Actions workflow runs pytest or ruff; CI workflows cover Claude review, security scanning and the scheduled OpenWiki update, so tests and lint must be run locally before pushing.",
+      "statement": "No GitHub Actions workflow runs pytest or ruff. The five workflows are Claude review on pull requests, security scanning, the OpenWiki update (push to main, weekly schedule, manual dispatch), requirements-sync (checks requirements.txt against uv.lock) and Dependabot auto-merge, so tests and lint must be run locally before pushing.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude-review.yml",
-          "version": "repo-file-v1:sha256:5da26cc5b89f8d114870aec1a54455bd7e52b08a31782e5fa9572aba8caa0d46"
+          "version": "repo-file-v1:sha256:b8fc292a8f00018eec07a250d14ea56921cb22035c2c2bd9908ede2f326a0c2c"
+        },
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:ad1d40810536740f920c330bacfe28ddb84bab34396452e3511a21c8a13eae89"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L1-L25",
-          "version": "repo-lines-v1:sha256:535bc087a49516a6da39302b4908b2294cb445cd9939ecf2de230bb443987eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:13236d5e7849c153a4ddd6bfe1ebaaa82d2cf6411f1d48fffd78c2781cd21ba1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml",
+          "version": "repo-file-v1:sha256:cdfbb098dd9ce6aa461ac191a6433de41df5bd281dc14c7065ae3eef3f83c875"
         },
         {
           "resource": "repo://.github/workflows/security-scan.yml",
-          "version": "repo-file-v1:sha256:e79363f189e8b502f428059cf592fb3b3dfabc95d6faca9047bd0b22ada647ff"
+          "version": "repo-file-v1:sha256:dacfd4c596f25a2d628eee3418ab04a3c282c67cd2defc533a09d60adba00e88"
         }
       ]
     },
@@ -241,10 +249,30 @@
           "version": "repo-lines-v1:sha256:19023197f8de712ff65a6cea90e0ddab0fb87b6667eddae0878bd1469ae6565c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ4MzZlZDdlMDA1Mzc3NWEwYTk2NmNlODYxMzRiMjM0N2Q4NTFhN2IwMmY0ODEyYmViMmM1OWQxYzY4ZDUyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNiM2Q0YTQ2NjliZGM3YTQwZDk4MDc3MzVkZjYwOGJmZTMxZDM4NjA2N2M5OTliNzUwYWFjNjMyYzFiNmQzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI4NTllNTVlNGIyZDI2MmI1NDY0YmU5N2RlYzIxM2FhZWIxZTVjY2QwMGQ0MTAyMGRkYWQ0MTNlZGI3NzZlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjljZmFmYWEwYWRjYTI5NTQwZWMzZDIzOTkzYWQ1ZDYzYjhiMTA2MGFlNzk4NTk1OGM5MGY1OWY1NDgxZDE2NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0ebf040eb33c4cda961117cfa6c1a2c2",
+      "statement": "pyproject.toml has no [build-system] table, so the project is not installed as a package: setup uses uv sync (not pip install -e), because an editable install failed when the build backend found no package to build.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L25-L27",
+          "version": "repo-lines-v1:sha256:258e6c174984931de91adb581d64a67efe5a7b59beca50a9e33aff2de726ba9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZjNDY1MTQ0MDJjOThlY2NiMGZlNGIyYjRmZGE3NWVlYWNmOTk4NzU1YTM5ZTU0NDE4MzE0ZDdhOTMzZTQwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM5YTdmOWFkM2UxYjU2ODIzZjQ0MmQ3NzNhNWFmODExOWNmMTgwMWFlYWE2YzE4MTdiYTcxODY0NmFlYWVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU3ZTY2ODA0MjVjMWI2OGMzODc2ODQ3YmY5MzVlNzg3NDhkYzU3YjNlOTNiNjYyYTk1NzRkNDFiMzU3MmM3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44bf2e9fb1fd40928fce5532943cc600",
+      "statement": "requirements-sync runs uv export --locked on pull requests and fails the check when the regenerated requirements.txt differs from the committed file, so requirements.txt must be regenerated after any uv.lock change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/requirements-sync.yml",
+          "version": "repo-file-v1:sha256:cdfbb098dd9ce6aa461ac191a6433de41df5bd281dc14c7065ae3eef3f83c875"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-11-30T08:14:53.212Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:12:39.228Z"
   }
 }

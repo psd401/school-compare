@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9d46701508a57d596679021a81fb69edff6a687378e497b47b4e95a0016ce135",
+  "claims": [
+    {
+      "id": "claim_27dfc932f85640888519ef1692ffc285",
+      "statement": "config/settings.py DATASET_IDS maps keys to Socrata IDs, with assessment (x73g-mrqp) commented as through 2023-24 and assessment_2024_25 (h5d9-vgwi) as 2024-25 onward, and graduation and graduation_2024_25 following the same split; the _YYYY_YY key suffix is a naming convention that no code or test enforces.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c43ba34751f47ad9368483dd3a865b0",
+      "statement": "config/datasets.yaml repeats the dataset IDs with names, descriptions and field lists, and no visible Python file opens it; the only reference is a comment in config/settings.py saying DATASET_IDS is loaded from it, so it must be kept in sync by hand.",
+      "evidence": [
+        {
+          "resource": "repo://config/datasets.yaml",
+          "version": "repo-file-v1:sha256:6d6006b7e545f2f5e72987e7bdfefbca54de6410530c7b319530633ba362d732"
+        },
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e40a1b8a8ce4357bd4dbe85ebafed9a",
+      "statement": "analysis/fetch.py ASSESSMENT_DATASETS maps each school year from 2021-22 through 2024-25 to one Socrata dataset ID, and benchmarks.py derives its year series from this map, so the offline analysis learns a new year only from this entry.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/benchmarks.py",
+          "version": "repo-file-v1:sha256:ce74daa8ce0277dc9d6afbdd8f3c92059cc7c3ab7409559f9f9501a6bfd821b3"
+        },
+        {
+          "resource": "repo://analysis/fetch.py",
+          "version": "repo-file-v1:sha256:d327252a5a99850bb7ce787b973f2bdd0026a78193cdadf0688abc3b717be079"
+        }
+      ]
+    },
+    {
+      "id": "claim_b274e47f23f54f85b3dba995bf65e838",
+      "statement": "_sanity_check_ids() in analysis/fetch.py compares only the 2023-24 and 2024-25 entries of ASSESSMENT_DATASETS against DATASET_IDS assessment and assessment_2024_25, raises RuntimeError on mismatch, and runs at the start of assessment(), so 2021-22, 2022-23 and any new year are not checked.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py",
+          "version": "repo-file-v1:sha256:d327252a5a99850bb7ce787b973f2bdd0026a78193cdadf0688abc3b717be079"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bc6aba733a34808a6f5f9b99f04f814",
+      "statement": "assessment() in analysis/fetch.py returns the cached CSV under out/ whenever it exists and refresh is false, so editing ASSESSMENT_DATASETS has no effect on output until the analysis is run with --refresh.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/README.md",
+          "version": "repo-file-v1:sha256:92feb9ef71361c968f2dc49f202f2c573070f3782e12f64b23fce37a7aa44c78"
+        },
+        {
+          "resource": "repo://analysis/fetch.py",
+          "version": "repo-file-v1:sha256:d327252a5a99850bb7ce787b973f2bdd0026a78193cdadf0688abc3b717be079"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ae0a8be822d4d27afef5eb298d2a559",
+      "statement": "STUDENT_GROUP_YEAR_ALIASES in config/settings.py sets the last school year using the older spelling for Two Or More Races (2022-23, TwoorMoreRaces) and Native Hawaiian/Pacific Islander (2023-24), and student_group_for_year returns the older spelling when the requested year is less than or equal to the cut-off using plain string comparison, which is only correct because years use the fixed YYYY-YY form.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        },
+        {
+          "resource": "repo://tests/test_grade_levels.py",
+          "version": "repo-file-v1:sha256:5885f6da1d715d1ad6d2c841a6ba9fb1db8d7181fcccec00255008898bc59c7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e49207ef43e94782b31533a24a2b509a",
+      "statement": "The analysis fetch.YEAR_ALIASES map is separate from the app's STUDENT_GROUP_YEAR_ALIASES: it covers only Two Or More Races for 2021-22 and 2022-23, so a group respelling must be recorded in both places when it affects the benchmark series.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/fetch.py",
+          "version": "repo-file-v1:sha256:d327252a5a99850bb7ce787b973f2bdd0026a78193cdadf0688abc3b717be079"
+        },
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6e4e719abf34404bd10cb624466f829",
+      "statement": "pages/1_comparison.py and pages/2_explorer.py take the School Year options from client.get_available_years(), fall back to the literal 2023-24 only when that list is empty, and derive the spending year by slicing the school year string (school_year[2:]) to the YY-YY form.",
+      "evidence": [
+        {
+          "resource": "repo://pages/1_comparison.py",
+          "version": "repo-file-v1:sha256:680afa1cf6e83b675c5c82c7140aad0180405b0ef7ce1885391c8e0b157f7435"
+        },
+        {
+          "resource": "repo://pages/2_explorer.py",
+          "version": "repo-file-v1:sha256:85d83fa29dbe1c1b76213721b86543483b83bd1b8dca6fe1ea2326a97ee263b1"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fdfb95d6e724b41936916043d007d0b",
+      "statement": "Each chat tool in src/chat/tools.py has its own default: get_assessment_data, get_graduation_data and get_staffing_data fall back to 2023-24, get_demographics to 2024-25, and get_spending_data to the short form 24-25; the JSON schema default and the tool_input.get fallback are separate literals that both must be changed.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py",
+          "version": "repo-file-v1:sha256:7bc5841d1562d034d855a35bd6d02884a0b09b54c791670f8eb9d4ae905b6b4d"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cbf1255bea94d8b94a2632f0aa14d8e",
+      "statement": "tests/test_tools.py checks the tool count, the tool names and conversion of schemas and output formatting but does not assert any year default, so a stale default in src/chat/tools.py is not caught by the offline test suite.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/tools.py",
+          "version": "repo-file-v1:sha256:7bc5841d1562d034d855a35bd6d02884a0b09b54c791670f8eb9d4ae905b6b4d"
+        },
+        {
+          "resource": "repo://tests/test_tools.py",
+          "version": "repo-file-v1:sha256:93a3cc08e3afc35448f3753d24910c41f664fe79ce7f3c777b8d10e8179721b1"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dd7ca65c5b64d23921f914724bdbfb8",
+      "statement": "SYSTEM_PROMPT in src/chat/prompts.py hard-codes year ranges by hand: spending available 2014-15 through 2024-25 and the current-data line lists 2021-22 through 2024-25.",
+      "evidence": [
+        {
+          "resource": "repo://src/chat/prompts.py",
+          "version": "repo-file-v1:sha256:3a7cce70dab044dc7d3258a62ee0026b6b55d7dd8cef6d8cc960fe575fa02688"
+        }
+      ]
+    },
+    {
+      "id": "claim_db1065544e4e44828198dfe98574fc28",
+      "statement": "app.py _get_homepage_stats() hard-codes schoolyear='2024-25' in three enrollment queries and returns fallbacks of 295 districts, 2,400 schools and 1,100,000 students when a query returns no rows or raises an exception, so a stale year shows fallback-like numbers without an error.",
+      "evidence": [
+        {
+          "resource": "repo://app.py",
+          "version": "repo-file-v1:sha256:651f0279e3cd8ef05aec1e43e17ef57aa0b28617d171a034cfd402af48fc95d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_158138b6bdb14a8d8619e0a3bf5c2790",
+      "statement": "The README Data Availability by Year table lists default years per metric, and its staffing row (2024-25) disagrees with the chat tool default for get_staffing_data (2023-24), so the table can lag the code.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:2c00e6b418a445e5604a2c255d367effdcf99cb1fcc4fc6612fa2c42f4f355ef"
+        },
+        {
+          "resource": "repo://src/chat/tools.py",
+          "version": "repo-file-v1:sha256:7bc5841d1562d034d855a35bd6d02884a0b09b54c791670f8eb9d4ae905b6b4d"
+        }
+      ]
+    },
+    {
+      "id": "claim_10770efa672b40448bc995c9be6940d2",
+      "statement": "Settings.DEFAULT_YEAR is set to 2023-24 in config/settings.py but no code in the visible repository reads it, so changing it has no effect on any page or tool.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        }
+      ]
+    },
+    {
+      "id": "claim_6db7255eccc14edd86a81a5759b46008",
+      "statement": "tests/test_grade_levels.py checks GRADE_LEVELS and student groups against hard-coded snapshots copied from the 2023-24 and 2024-25 datasets (API_GRADE_VALUES and API_STUDENT_GROUPS_2024_25); the group snapshot is the only one, and no test checks the 2023-24 group list or any dataset ID.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_grade_levels.py",
+          "version": "repo-file-v1:sha256:5885f6da1d715d1ad6d2c841a6ba9fb1db8d7181fcccec00255008898bc59c7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_28693433a50f42be98781eb9e015cc96",
+      "statement": "A wrong year or grade literal fails silently: Socrata returns zero rows for a $where clause that matches nothing, and the chat tool reports this only as a not-found message, as with the 'No assessment data found' branch in execute_tool; the grade-code note in config/settings.py states that the label 3rd Grade matches zero rows.",
+      "evidence": [
+        {
+          "resource": "repo://config/settings.py",
+          "version": "repo-file-v1:sha256:7acef551687440d4b6454d48ba4efcee98eb11fdb2d973f79c273ff59657ab62"
+        },
+        {
+          "resource": "repo://src/chat/tools.py",
+          "version": "repo-file-v1:sha256:7bc5841d1562d034d855a35bd6d02884a0b09b54c791670f8eb9d4ae905b6b4d"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cf16eafc0e14265a0a8afbc90934625",
+      "statement": "The offline validation for a school-year refresh is pytest tests/test_grade_levels.py tests/test_tools.py -q, which is offline and mocks the client, so a passing run does not prove that the new year's datasets return rows.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_grade_levels.py",
+          "version": "repo-file-v1:sha256:5885f6da1d715d1ad6d2c841a6ba9fb1db8d7181fcccec00255008898bc59c7e"
+        },
+        {
+          "resource": "repo://tests/test_tools.py",
+          "version": "repo-file-v1:sha256:93a3cc08e3afc35448f3753d24910c41f664fe79ce7f3c777b8d10e8179721b1"
+        }
+      ]
+    },
+    {
+      "id": "claim_c060d3c177c642fcb553264c1eee3dd8",
+      "statement": "The benchmark analysis must be re-pulled with python analysis/benchmarks.py all --refresh only after OSPI publishes the new year and its dataset is added to ASSESSMENT_DATASETS, as stated in the analysis README.",
+      "evidence": [
+        {
+          "resource": "repo://analysis/README.md",
+          "version": "repo-file-v1:sha256:92feb9ef71361c968f2dc49f202f2c573070f3782e12f64b23fce37a7aa44c78"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b2cb527ecd442d193da53cc76b7cbcb",
+      "statement": "The src/data/ package (Socrata client, models and combined batch loaders, including year routing) is excluded from this wiki by the data/ pattern in .openwikiignore, so how a year string is routed into queries and what get_available_years and validate_datasets check cannot be verified from readable source and must be checked by a maintainer.",
+      "evidence": [
+        {
+          "resource": "repo://.openwikiignore",
+          "version": "repo-file-v1:sha256:7b93055450c17f6ea52f5b0af09386d49ffcb8e281db26aad537d43e93789fde"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:12:39.228Z"
+  }
+}
