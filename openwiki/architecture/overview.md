@@ -3,6 +3,16 @@ type: Architecture Overview
 title: WA School Compare architecture overview
 description: How the Streamlit app, page scripts, shared data client boundary, chart helpers, Gemini chat agent and offline analysis fit together, including caching, session state, failure fallbacks and the district-only spending constraint.
 tags: [streamlit, architecture, socrata, ospi, gemini, plotly, session-state]
+relatedPages:
+  - ../workflows/new-school-year-refresh.md
+  - ../domain/dataset-vocabulary.md
+  - ../workflows/streamlit-pages.md
+  - ../workflows/chat-agent.md
+  - ../concepts/data-suppression-and-missing-values.md
+  - ../operations/deployment-and-ci.md
+  - ../quickstart.md
+  - ../testing/testing.md
+  - ../domain/improvement-benchmarks-analysis.md
 openwiki:
   roles: [architecture]
   change_kinds: [lifecycle, data-flow]
@@ -11,8 +21,8 @@ openwiki:
   test_paths: [tests/test_combined.py, tests/test_data_resilience.py, tests/test_tools.py, tests/test_grade_levels.py]
   validation_commands: ["pytest tests/ -q"]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-14T08:15:03.155Z
+  - by: openwiki/0.9.0
+    at: 2026-12-28T08:12:39.228Z
 sources:
   - id: openwiki-source-17dded95897e01ee430228e3
     resource: repo://app.py
@@ -48,7 +58,7 @@ sources:
     resource: repo://tests/test_grade_levels.py
   - id: openwiki-source-329d3340727cbc5339354e77
     resource: repo://tests/test_tools.py
-generated: { by: "openwiki/0.7.2", at: "2026-12-14T08:15:03.155Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:12:39.228Z" }
 ---
 
 # Architecture overview
@@ -103,7 +113,6 @@ flowchart LR
 | Pages | `pages/1_comparison.py`, `2_explorer.py`, `3_chat.py`, `4_correlations.py` | One script per page; see [Streamlit pages](../workflows/streamlit-pages.md) and [Chat agent](../workflows/chat-agent.md) |
 | Charts | `src/viz/charts.py` | `create_*` and helper functions that build Plotly figures from dicts, lists, DataFrames or model dataclasses. No Streamlit or data-client calls |
 | Chat | `src/chat/` | `ChatAgent` (Gemini function-calling loop), `tools.py` (tool schemas and `execute_tool`), `prompts.py` (system prompt) |
-<!-- openwiki: broken internal link [../workflows/new-school-year-refresh.md] file "../workflows/new-school-year-refresh.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 | Config | `config/settings.py`, `config/datasets.yaml` | Settings from environment, `DATASET_IDS`, grade and subgroup vocabulary. See [Dataset vocabulary](../domain/dataset-vocabulary.md) and, for dataset IDs and year defaults that change each school year, [New school-year refresh](../workflows/new-school-year-refresh.md) |
 | Data access | `src/data/{client,models,combined}.py` | `OSPIClient`, dataclasses, district and school batch frames. Excluded from this wiki by `.openwikiignore` (pattern `data/`); not inspected |
 | Offline analysis | `analysis/`, `docs/` | Not imported at runtime. See [Improvement benchmarks](../domain/improvement-benchmarks-analysis.md) |
@@ -203,10 +212,8 @@ The `analyze_correlation` tool uses the same district batch (`get_all_district_d
 
 - `pyproject.toml` requires Python 3.11 or later. Runtime dependencies are `streamlit`, `pandas`, `plotly`, `sodapy`, `google-genai`, `python-dotenv`, `pyyaml` and `openpyxl`. The `dev` dependency group (a PEP 735 `[dependency-groups]` table, not an extra) adds `pytest`, `pytest-cov` and `ruff`. The file has no `[build-system]` table because the project is a flat Streamlit app run from source, not an installable package.
 - `config/settings.py` reads `SOCRATA_APP_TOKEN`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`. `GOOGLE_API_KEY` gates the Chat page and configures the Gemini client. The Anthropic and OpenAI keys are reserved: no code outside `Settings` references them. How `SOCRATA_APP_TOKEN` is applied is inside `src/data` and is not verified here.
-<!-- openwiki: broken internal link [../workflows/new-school-year-refresh.md] file "../workflows/new-school-year-refresh.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - `config/datasets.yaml` is a documentation mirror. The comment in `settings.py` says `DATASET_IDS` is loaded from it, but no Python file in the repository reads it. `DATASET_IDS` in `config/settings.py` is the map the code uses. Keep both in sync when a dataset changes, as described in [Dataset vocabulary](../domain/dataset-vocabulary.md) and [New school-year refresh](../workflows/new-school-year-refresh.md).
-<!-- openwiki: broken internal link [../workflows/new-school-year-refresh.md] file "../workflows/new-school-year-refresh.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Year defaults are not centralized. `Settings.DEFAULT_YEAR` is `"2023-24"`, but no code references it. The Comparison and Explorer pages hard-code `"2023-24"` as the fallback year list when no years are available, and the chat tools default to `"2024-25"` (full form) or `"24-25"` (short form). Changing the school year therefore means editing each of these literals; see [New school-year refresh](../workflows/new-school-year-refresh.md).
+- Year defaults are not centralized. `Settings.DEFAULT_YEAR` is `"2023-24"`, but no code references it. The Comparison and Explorer pages hard-code `"2023-24"` as the fallback year list when no years are available. The chat tools hard-code their own defaults in both the schema and `execute_tool`: `2023-24` for assessment, graduation and staffing, `2024-25` for demographics, and the short form `24-25` for spending. The homepage stats in `app.py` query `2024-25` directly, and the year ranges quoted in `SYSTEM_PROMPT` are plain text. `STUDENT_GROUP_YEAR_ALIASES` holds its own cut-off years. Changing the school year therefore means editing each of these literals; see [New school-year refresh](../workflows/new-school-year-refresh.md).
 - Deployment and the CI setup are covered in [Deployment and CI](../operations/deployment-and-ci.md). For a first local run, see [Quickstart](../quickstart.md).
 
 ## Tests that matter
@@ -220,8 +227,7 @@ The `analyze_correlation` tool uses the same district batch (`get_all_district_d
 
 - Read this page first when a change spans more than one page, touches caching, or crosses the data/UI boundary.
 - Adding a metric end to end touches `src/data/combined.py` (`METRICS` and `SCHOOL_METRICS`), the enum lists in `analyze_correlation`, and the Correlations page text if it lists counts.
-<!-- openwiki: broken internal link [../workflows/new-school-year-refresh.md] file "../workflows/new-school-year-refresh.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-- Adding a dataset or school year means updating `DATASET_IDS` and `config/datasets.yaml` together, then following [Dataset vocabulary](../domain/dataset-vocabulary.md). The year-default literals listed under Runtime configuration must be updated too; the step-by-step procedure is in [New school-year refresh](../workflows/new-school-year-refresh.md).
+- Adding a dataset or school year means updating `DATASET_IDS` and `config/datasets.yaml` together, then following [Dataset vocabulary](../domain/dataset-vocabulary.md). The school-year roll-over touchpoints are `DATASET_IDS`, the year literals in `pages/1_comparison.py`, `pages/2_explorer.py`, `src/chat/tools.py` and the `app.py` homepage query, the year ranges in `src/chat/prompts.py`, and the `STUDENT_GROUP_YEAR_ALIASES` cut-offs. The step-by-step procedure is in [New school-year refresh](../workflows/new-school-year-refresh.md).
 - Each page builds its own sidebar and status widgets. For the page-by-page pattern see [Streamlit pages](../workflows/streamlit-pages.md).
 - Narrow validation: `pytest tests/test_combined.py tests/test_data_resilience.py -q`. Run `pytest tests/ -q` for the full set.
 

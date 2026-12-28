@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3d20a78d4a8a0efd570a5816967318eac20c0031bd5c93c5ed51d719ba853aa1",
+  "pageVersion": "sha256:4ba076d96fbbccacba8bbb305d79bb4b1d322d31dc7a9cfdbf2cbca49138ce43",
   "claims": [
     {
       "id": "claim_024f132a4a84422b916e20c96cfcf818",
@@ -321,10 +321,28 @@
           "version": "repo-lines-v1:sha256:e73fa09ca45804231382fe66d34799db92d185ef23fda9f24c53a50c5e033931:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMzODAxY2VlYjcyMmI2MTdiNmM3M2JkNmFiOTk3ODdjZThjZjk5NjExNTE3NDJjM2VlNGY2YTY3MzM4YjA5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRjMjMwZGY0N2Y0MzRkOWM2ODBhYTU4Zjk2OGE1ZjkwMTBhZDQ0NDViNjQ5YjQzZTRhODZmZDIyNGUyODJjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0MTIxYzNkMjVhMTNjNTE0NWM4ODM5Yzk1NTg5MDY4NGIxY2RjY2Q2NDRmZmEzYzdjMWViMzY4ZTdkM2JjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_1154d71abf954093a27c19f6ab9c3802",
+      "statement": "The app's homepage queries in app.py and the SYSTEM_PROMPT year range in src/chat/prompts.py are hard-coded to the 2024-25 school year (\"Available years: 2014-15 through 2024-25\"); neither reads a settings constant, so each new school year requires editing these literals too.",
+      "evidence": [
+        {
+          "resource": "repo://app.py#L35-L51",
+          "version": "repo-lines-v1:sha256:d73f0c2fd6ed1618e49d757cc2caf3ef15098fc391581d09450125d3fbc35798:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYjk4M2ZiMmZiNjI2ODRjYjI2MDMxODgzYjBiNGI0OGIwZWMwNzFmNzZkNWY5OWUzNjJiMzMxMzM1YzBjNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYjk4M2ZiMmZiNjI2ODRjYjI2MDMxODgzYjBiNGI0OGIwZWMwNzFmNzZkNWY5OWUzNjJiMzMxMzM1YzBjNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMjUwM2JkNGU2OWIwZTIwYWQ0MjkyMjJhMTA1NTY5YmU2Mjk3ZDI4OWRmYjE1Yjg4NzA1ODNjNDM5ZTg1NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMjNhYTJkYmI0ODZhZmU5N2Y0MjI5MmFhYTgyODc4NTVlMzk2N2I4OWE4NzY1YzIwY2E3NmIzN2FjZDY2NWYifQ"
+        },
+        {
+          "resource": "repo://config/settings.py#L28-L30",
+          "version": "repo-lines-v1:sha256:f44ecc8223405efe1ac378af5c1698e979e3b64d920f32e849f12d263180b53b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhZGY4ZmU5OWE3M2NkZGNmYzBhN2RkYzc3OGEzOGJlZGZmYjJiMjE1NjZjMjY2OWNlMmNkYjM2OWFiOTIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhY2M1ZmIyY2ZhNjQ5MzRjY2MyYmUxNzQ1Njc2MGM0MTA1ZTZjNTBkZjU5NDVkYWVkNmRlYmIxODZiNzk2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjUyNTE5OGUzMjBmMDFjNTZmOWE5OGUxMDQyMmVlN2ZlYTc0NDViOGMzZWQyMjA5MjI5ODRjOGM3YmVlMWIxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YwYjFmYzZhZjQxODk1NzkxZmVjYjU3ZDU1ZmIzYjEyODgyYTI4MjMxZTBlYTg3M2Q5MjRlZmRmY2U3NDIyYSJ9"
+        },
+        {
+          "resource": "repo://src/chat/prompts.py#L17-L17",
+          "version": "repo-lines-v1:sha256:45c2b1ec18c588fa76d484db606b4988004aae49c9f1dc6f4c1c5db48d04dc32:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVjMmIxZWMxOGM1ODhmYTc2ZDQ4NGRiNjA2YjQ5ODgwMDRhYWU0OWM5ZjFkYzZmNGMxYzVkYjQ4ZDA0ZGMzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVjMmIxZWMxOGM1ODhmYTc2ZDQ4NGRiNjA2YjQ5ODgwMDRhYWU0OWM5ZjFkYzZmNGMxYzVkYjQ4ZDA0ZGMzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJmMmMzNzRkZjg1ZDFmMzQxMWEyNWJhZmZjMzkyZjc2NDU3NTRiMjE2OWFhN2E3ZTE2MGJhNGI5ZDJlMTk2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE4OWVkMTdkMTAzMjMyMDI0YjNhOGI3MWYxN2M5YTU5M2QxY2UxY2IyZjg2YmY0MzM4NzIwZDU0NGUzMjU5NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-12-14T08:15:03.155Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-28T08:12:39.228Z"
   }
 }

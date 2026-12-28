@@ -47,10 +47,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-373640cd8a0886cee69db282
     resource: repo://requirements.txt
-generated: { by: "openwiki/0.7.2", at: "2026-12-21T08:12:55.773Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:12:39.228Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-12-21T08:12:55.773Z
+  - by: openwiki/0.9.0
+    at: 2026-12-28T08:12:39.228Z
 ---
 
 # Setup, deployment and CI
@@ -126,7 +126,7 @@ All workflows live in `.github/workflows/`. Three of them are thin callers of re
 
 | Workflow | Triggers | Permissions | Secrets passed |
 |---|---|---|---|
-| `claude-review.yml` | pull request `opened`, `synchronize`, `ready_for_review`, `reopened`; skipped when the actor is `dependabot[bot]` | `contents`, `pull-requests` and `issues` read; `id-token: write` | `BEDROCK_API_KEY` |
+| `claude-review.yml` | pull request `opened`, `synchronize`, `ready_for_review`, `reopened`; skipped when the actor is `dependabot[bot]` | `contents` read, `pull-requests` write, `issues` read | `BEDROCK_API_KEY` |
 | `security-scan.yml` | pull request, push to `main`, cron `0 9 * * 1` (Mondays 09:00 UTC), manual dispatch | `contents: read` | none |
 | `openwiki-update.yml` | push to `main`, cron `0 8 * * 1` (Mondays 08:00 UTC), manual dispatch | `contents: write`, `pull-requests: write` | `BEDROCK_API_KEY`, `PSD_AUTOMATION_APP_PRIVATE_KEY` |
 | `dependabot-auto-merge.yml` | pull request, only when the author is `dependabot[bot]` | job-level `contents` and `pull-requests` write; workflow-level permissions are empty | none |
@@ -134,11 +134,11 @@ All workflows live in `.github/workflows/`. Three of them are thin callers of re
 
 Details that matter when changing these files:
 
-- **Requirements sync.** `requirements-sync.yml` runs on `ubuntu-latest` with a 5-minute timeout. It checks out the repository with `actions/checkout` (pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1` with a `# v7.0.1` comment, `persist-credentials: false`) and sets up uv with `astral-sh/setup-uv` (pinned to `1c37ad07a6a961277cf70c0d37d6f313000f5884` with a `# v10.3.0` comment). It then runs `uv export --locked --format requirements-txt --no-dev --no-hashes --no-emit-project -o requirements.txt` and `git diff --exit-code requirements.txt`. On a difference it emits an error annotation on `requirements.txt` and exits 1, telling the author to run the export command from the file header and commit the result. The workflow uses no secrets.
-- **Pinning.** `claude-review.yml`, `security-scan.yml` and `openwiki-update.yml` each call `PSD401/.github` at commit `406c3d2a3881c95086e2b92981b95992e78344d8` with a `# v1.21.0` comment, not a branch. `dependabot-auto-merge.yml` pins `fee7c33b6f3f1d4cb522d9a1241862da643d3874` with `# v1.23.0`, so the pins are not all at the same release.
-- **Claude review.** The caller must grant `id-token: write` because the org default token is read-only and reusable workflows cannot elevate it. Dependabot-triggered callers cannot grant that permission and would fail at startup, so the caller skips them; the reusable workflow also self-guards.
-- **OpenWiki update.** Runs share the concurrency group `openwiki` with `cancel-in-progress: true`, so a newer run cancels a superseded one. The reusable workflow receives `base_branch: main`. This is the workflow that regenerates this wiki.
-- **Dependabot auto-merge.** The caller enables squash auto-merge for Dependabot pull requests. Its header comment says the reusable workflow merges only patch updates to development dependencies and patch or minor bumps of the shared PSD401 workflows once required checks pass; every other Dependabot pull request waits for a person. The Dependabot update entries themselves are described in [Dependency management](#dependency-management).
+- **Requirements sync.** `requirements-sync.yml` runs on `ubuntu-latest` with a 5-minute timeout. It checks out the repository with `actions/checkout` (pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1` with a `# v7.0.1` comment, `persist-credentials: false`) and sets up uv with `astral-sh/setup-uv` (pinned to `36300bab3f61b84e19f32b6bd26b7897f3c7e951` with a `# v10.4.2` comment). It then runs `uv export --locked --format requirements-txt --no-dev --no-hashes --no-emit-project -o requirements.txt` and `git diff --exit-code requirements.txt`. On a difference it emits an error annotation on `requirements.txt` and exits 1, telling the author to run the export command from the file header and commit the result. The workflow uses no secrets.
+- **Pinning.** Every reusable-workflow call pins `PSD401/.github` to a full commit SHA with a version comment, never a branch. `security-scan.yml`, `openwiki-update.yml` and `dependabot-auto-merge.yml` all use `498efc8d277028669f871439e34e0a1998e8e61c` with `# v1.25.0`. `claude-review.yml` uses `599c4f15b9441b76f34bd20a8fbfc427517c3f7c` with `# v1.28.4`, so it is pinned to a later release than the other callers.
+- **Claude review.** The caller grants `pull-requests: write` because the reusable workflow posts the review; the file's comment says the caller must grant it. It grants `contents: read` and `issues: read` and no other permission. Dependabot-authored pull requests are skipped by the `if:` condition because they cannot read the `BEDROCK_API_KEY` Actions secret.
+- **OpenWiki update.** Runs share the concurrency group `openwiki` with `cancel-in-progress: true`, so a newer run cancels a superseded one. The caller grants `contents: write` because the org default token is read-only. The reusable workflow receives `base_branch: main`. This is the workflow that regenerates this wiki.
+- **Dependabot auto-merge.** The caller passes `merge_method: squash` and `psd_reusable_pins: true` to the reusable workflow. The workflow-level `permissions` block is empty; the job grants `contents: write` and `pull-requests: write`. Its header comment says the reusable workflow merges only patch updates to development dependencies and patch or minor bumps of the shared PSD401 workflows once required checks pass; every other Dependabot pull request waits for a person. The Dependabot update entries themselves are described in [Dependency management](#dependency-management).
 - **No pytest in CI.** No workflow runs `pytest` or `ruff`. Run the tests and lint locally with `uv run pytest tests/ -q` and `uv run ruff check .` before pushing; see [Testing](../testing/testing.md).
 
 ## Troubleshooting pointers
