@@ -93,7 +93,7 @@ plotly==6.9.0
     # via school-compare
 protobuf==7.37.0
     # via streamlit
-pyarrow==25.0.1
+pyarrow==26.0.1
     # via streamlit
 pyasn1==0.6.5
     # via pyasn1-modules
